@@ -1222,6 +1222,23 @@ select.x-sel[data-pro="hela"] { width:100%;max-width:none }
 #v-tuote.x-hifi .x-pdf a:hover { color:var(--ink) }
 #v-tuote.x-hifi .x-pdf a:hover .x-pdm { color:var(--mu) }
 #v-tuote.x-hifi .x-pdf a:hover .x-pdn { text-decoration-color:var(--act) }
+/* Kierros 28: postinumero asennuksen kohdalla */
+.x-pno { margin:0 0 16px }
+.x-pno [hidden] { display:none !important }
+.x-pno .x-pno-f { max-width:240px }
+.x-pno .x-pno-h { margin:0 }
+.x-pno .x-pno-f + .x-pno-st { margin-top:8px }
+.x-pno-st { margin:0;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px }
+.x-pno-st .x-what { display:inline-flex;margin:0 }
+.x-pno-st.x-pno-no > span { font-weight:650 }
+.x-pno-book { margin:8px 0 16px }
+.x-pno-hanke { margin:8px 0 0 }
+
+.pc.x-pc-off { cursor:not-allowed;opacity:.5 }
+.x-droom .x-err { margin:8px 0 0;color:#b4232a;font-weight:650;font-size:14px }
+.x-droom .x-dnote { margin:8px 0 0 }
+.x-droom .x-dmuu { margin:12px 0 0;max-width:360px }
+.pc.x-pc-wait { opacity:.6 }
 
 /* mobiili */
 .x-mbar { display:none }
@@ -7209,6 +7226,391 @@ var _rtR27 = renderTuote; renderTuote = function () {
   if (t !== n.textContent) n.textContent = t;
 };
 renderTuote();
+/* Kierros 28: postinumero asennuksen kohdalla (Henrin palaute 23.11.2026). Postinumero kysytään siellä, missä asennusta tarjotaan ensimmäisen kerran:
+   ikkunan ja oven lisävarusteet, usean ikkunan muokkaus, ostoskorin asennus kaikille, mittauskäynti ja verkkotapaaminen. Se muistetaan koko
+   ostoskorille ja tulee valmiiksi tilauksen toimitusosoitteeseen. Jos Kaski ei asenna alueelle, Kaski asentaa ei ole valittavissa, jo valittu
+   asennus vaihtuu itse asennettavaksi ilmoituksen kera, eikä asennusta ole summissa eikä tarjouksessa. Kotikäyntiä ei estetä (kysymys 41 auki). */
+
+/* Asennuksen saatavuus. Protossa on esimerkkisääntö postinumeron alusta: 22 Ahvenanmaa, 65 Vaasan seutu, 96-99 Lappi.
+   Tämä EI ole oikea lista. Tuotannossa saatavuus tulee Kaskipuun postinumerolistasta (asennus saatavilla 1 671 postinumeroon, ei 1 378:aan)
+   tai Kasken rajapinnasta (kysymys 35 Kaskipuulle). */
+var NOINST28 = ['22', '65', '96', '97', '98', '99'];
+function pnoValid(v) { return /^\d{5}$/.test(v || ''); }
+function instAvail(v) { return pnoValid(v) && NOINST28.indexOf(v.slice(0, 2)) < 0; }
+var PNO28 = '', PNOKEY = PKEY + '-pno', pnoSwitched = false, pnoPend = null, pnoAskH = false, pnoView = null, PW = [];
+try { if (PERSIST) PNO28 = sessionStorage.getItem(PNOKEY) || ''; } catch (x) {}
+if (!pnoValid(PNO28)) PNO28 = '';
+function pnoYes() { return !!PNO28 && instAvail(PNO28); }
+function pnoNo() { return !!PNO28 && !instAvail(PNO28); }
+var PNOHINT = {
+  inst: 'Kaski asentaa osassa Suomea. Postinumerosta näet, asentaako Kaski alueellasi.',
+  mass: 'Kaski asentaa osassa Suomea. Postinumerosta näet, asentaako Kaski alueellasi.',
+  hanke: 'Postinumerosta näet, asentaako Kaski alueellasi. Jos asentaa, valitsemme asennuksen kaikille tuotteille.',
+  book: 'Postinumerosta näet alueesi vapaat ajat ja sen, asentaako Kaski alueellasi.'
+};
+function pnoStatus(ctx) {
+  var v = PNO28;
+  if (ctx === 'book') return pnoYes() ? 'Asennus on saatavilla postinumeroon ' + v + '.' : 'Kaski ei asenna postinumeroon ' + v + ', joten tarjouksessa ei ole asennusta. [Kaskipuu vahvistaa, tehdäänkö kotikäyntejä alueille, joille Kaski ei asenna.]';
+  if (pnoYes()) return 'Asennus on saatavilla postinumeroon ' + v + '.';
+  return 'Kaski ei asenna postinumeroon ' + v + (pnoSwitched ? ', joten valinnaksi vaihtui Asennan itse. ' : '. ') + 'Voit tilata tuotteet kotiovelle ja asentaa itse.';
+}
+function pnoWidget(ctx, view, host, before) {
+  if (!host) return null;
+  var id = 'x-pno-' + view, el = D.createElement('div');
+  el.className = 'x-pno x-pno-' + ctx;
+  el.innerHTML = '<div class="f x-pno-f"><label class="xs b" for="' + id + '">Postinumero</label>'
+    + '<input id="' + id + '" class="in num" inputmode="numeric" maxlength="5" autocomplete="postal-code" aria-describedby="' + id + '-h">'
+    + '<p class="xs mu x-pno-h" id="' + id + '-h"></p></div>'
+    + '<p class="sm x-pno-st" role="status"><span></span><button type="button" class="x-what x-pno-ch">Vaihda postinumero</button></p>';
+  host.insertBefore(el, before || null);
+  var w = { ctx: ctx, view: view, el: el, inp: el.querySelector('input'), edit: !PNO28 };
+  w.inp.addEventListener('input', function () {
+    var v = w.inp.value.replace(/\D/g, '').slice(0, 5); if (v !== w.inp.value) w.inp.value = v;
+    if (pnoValid(v)) { fieldErr(w.inp, ''); w.edit = true; setPno(v); } else renderPnoW(w);
+  });
+  function done() { var v = w.inp.value; if (v && !pnoValid(v)) fieldErr(w.inp, 'Postinumerossa on viisi numeroa.'); }
+  w.inp.addEventListener('change', done);
+  w.inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); done(); } });
+  el.querySelector('.x-pno-ch').addEventListener('click', function (e) {
+    e.preventDefault(); e.stopPropagation();
+    w.edit = true; w.inp.value = PNO28; renderPnoW(w); w.inp.focus(); w.inp.select();
+  });
+  PW.push(w);
+  return w;
+}
+function renderPnoW(w) {
+  if (!w) return;
+  var showF = w.edit || !PNO28;
+  w.el.querySelector('.x-pno-f').hidden = !showF;
+  if (showF && PNO28 && !w.inp.value && D.activeElement !== w.inp) w.inp.value = PNO28;
+  var h = w.el.querySelector('.x-pno-h'); h.textContent = PNOHINT[w.ctx]; h.hidden = (!!PNO28 && w.inp.value === PNO28) || w.inp.getAttribute('aria-invalid') === 'true';
+  var st = w.el.querySelector('.x-pno-st'), known = !!PNO28 && (!showF || w.inp.value === PNO28);
+  st.hidden = !known; st.classList.toggle('x-pno-no', known && pnoNo());
+  st.firstChild.textContent = known ? pnoStatus(w.ctx) : '';
+  st.querySelector('.x-pno-ch').hidden = showF;
+}
+function pnoNeed(w, msg) {
+  if (!w) return;
+  w.edit = true; renderPnoW(w);
+  if (msg) { fieldErr(w.inp, msg); var er = D.getElementById(w.inp.id + '-err'); if (er && er.previousElementSibling !== w.inp) w.inp.parentNode.insertBefore(er, w.inp.nextSibling); renderPnoW(w); }
+  w.el.scrollIntoView({ block: 'center' }); w.inp.focus({ preventScroll: true });
+}
+function pnoOf(view, ctx) { return PW.filter(function (w) { return w.view === view && (!ctx || w.ctx === ctx); })[0] || null; }
+
+/* Postinumero asetetaan: muistetaan, saatavuus vaikuttaa valintoihin ja summiin heti */
+function setPno(v) {
+  if (!pnoValid(v)) return;
+  var was = PNO28; PNO28 = v;
+  try { if (PERSIST) sessionStorage.setItem(PNOKEY, v); } catch (x) {}
+  var n = 0;
+  if (pnoNo()) {
+    pnoPend = null;
+    allRows().forEach(function (r) {
+      if (!instOf(r)) return; n += r.qty || 1;
+      if (r.door) { r.door.state.inst = 'itse'; r.door = doorSnap(r.door.state); } else r.cfg.inst = 'itse';
+    });
+    if (draft && draft.inst === 'kaski') { draft.inst = 'itse'; n = n || 1; }
+    if (door && door.inst === 'kaski') { door.inst = 'itse'; n = n || 1; }
+    if (massInst === 'kaski') { massInst = null; if (massInstSec) $$('.x-mip', massInstSec).forEach(function (x, i) { x.setAttribute('aria-checked', i === 0 ? 'true' : 'false'); }); n = n || 1; }
+    instUndo = null;
+    pnoSwitched = n > 0;
+  } else {
+    pnoSwitched = false;
+    if (pnoPend) { var f = pnoPend; pnoPend = null; f(); }
+  }
+  pnoRerender();
+  if (pnoSwitched && was !== v) toast('Kaski ei asenna postinumeroon ' + v + ', joten valinnaksi vaihtui Asennan itse. Hinnasta poistui asennus.');
+}
+function pnoRerender() {
+  render();
+  if (DKEYS.indexOf(current) >= 0) renderDoor();
+  renderHanke(); renderOrder(); saveHanke();
+  renderPnoAll();
+}
+
+/* Kentät asennusvalinnan yhteyteen: ikkuna, ovi, usean ikkunan muokkaus */
+[[instW, 'lisavarusteet'], [instD, 'ovi-lisavarusteet'], [massInstSec, K5]].forEach(function (x) {
+  var s = x[0]; if (!s || !x[1]) return;
+  var pr = s.querySelector('.pair'); if (!pr) return;
+  pnoWidget(x[1] === K5 ? 'mass' : 'inst', x[1], pr.parentNode, pr);
+});
+/* Kaski asentaa vasta, kun postinumero on annettu ja asennus on saatavilla */
+window.addEventListener('click', function (e) {
+  var c = e.target && e.target.closest ? e.target.closest('.x-ip[data-inst="kaski"], .x-mip[data-mi="kaski"]') : null; if (!c || pnoYes()) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  if (pnoNo()) return;
+  var v = c.closest('.x-view'), w = v ? pnoOf(v.id.replace(/^v-/, '')) : null;
+  if (c.classList.contains('x-mip')) pnoPend = function () { massInst = 'kaski'; $$('.x-mip', massInstSec).forEach(function (x) { x.setAttribute('aria-checked', x === c ? 'true' : 'false'); }); };
+  else { var isDoor = !!c.closest('#v-ovi-lisavarusteet'); pnoPend = function () { var st = isDoor ? door : draft; if (st) st.inst = 'kaski'; }; }
+  pnoNeed(w, 'Anna postinumero ennen kuin valitset Kasken asennuksen.');
+}, true);
+function pnoCards() {
+  var no = pnoNo();
+  $$('.x-ip[data-inst="kaski"], .x-mip[data-mi="kaski"]').forEach(function (c) {
+    var p = c.querySelector('.pc-p'); if (!p) return;
+    if (!c.hasAttribute('data-p0')) c.setAttribute('data-p0', p.textContent);
+    c.classList.toggle('x-pc-off', no); c.classList.toggle('x-pc-wait', !PNO28);
+    var na = c.querySelector('.x-na');
+    if (no && !na) { na = D.createElement('span'); na.className = 'pc-d x-na'; na.textContent = 'Ei saatavilla alueellesi.'; c.insertBefore(na, p); }
+    if (na) na.hidden = !no;
+    p.textContent = c.getAttribute('data-p0');
+    if (no) { c.setAttribute('aria-disabled', 'true'); c.setAttribute('aria-checked', 'false'); } else c.removeAttribute('aria-disabled');
+  });
+  [instW, instD].forEach(function (s) {
+    if (!s) return; var n = s.querySelector('.x-inst-n'), st = s.closest('#v-ovi-lisavarusteet') ? door : draft;
+    if (n && no && st && !st.inst) n.textContent = '';
+    if (n && pnoYes() && st && st.inst === 'kaski') n.textContent = 'Hinta tarkentuu, kun Kaski on nähnyt aukon.';
+  });
+}
+var _rinR28 = renderInstNote; renderInstNote = function () {
+  _rinR28();
+  var nt = TV ? TV.querySelector('.x-instnote') : null; if (!nt || nt.hidden || !pnoYes()) return;
+  nt.textContent = nt.textContent.replace('Kaski on yhteydessä ennen maksua ja vahvistaa, että asennus onnistuu alueellasi.', 'Asennus on saatavilla postinumeroon ' + PNO28 + '. Kaski on yhteydessä ennen maksua.');
+};
+
+/* Ostoskori: asennus kaikille kysyy ensin postinumeron, eikä asennusta tarjota, jos Kaski ei asenna alueelle */
+var pnoH = null;
+var _rhiR28 = renderHankeInst; renderHankeInst = function () {
+  _rhiR28();
+  var p = WH ? WH.querySelector('.x-hinst') : null; if (!p) return;
+  if (!pnoH) pnoH = pnoWidget('hanke', 'hanke', p.parentNode, p.nextSibling);
+  if (!pnoH) return;
+  if (p.hidden) { pnoH.el.hidden = true; return; }
+  if (pnoNo()) { p.hidden = true; pnoH.el.hidden = false; }
+  else if (!PNO28) {
+    var b = p.querySelector('.x-hinstb[data-v="kaski"]'); if (b) { b.classList.remove('x-hinstb'); b.classList.add('x-hinstq'); }
+    pnoH.el.hidden = !pnoAskH;
+  } else pnoH.el.hidden = false;
+  renderPnoW(pnoH);
+};
+window.addEventListener('click', function (e) {
+  var b = e.target && e.target.closest ? e.target.closest('.x-hinstq') : null; if (!b) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  pnoAskH = true;
+  pnoPend = function () { setAllInst('kaski'); toast('Asennus on saatavilla postinumeroon ' + PNO28 + '. Kaski asentaa kaikki tuotteet.'); };
+  renderHankeInst(); renderPnoAll();
+  pnoNeed(pnoH, '');
+}, true);
+/* Lähetä itsellesi -laatikon postinumero on sama postinumero */
+(function () {
+  var ln = WH ? WH.querySelector('#lis-n') : null; if (!ln) return;
+  ln.addEventListener('change', function () { var v = ln.value.trim(); if (pnoValid(v) && !PNO28) setPno(v); });
+})();
+
+/* Mittauskäynti ja verkkotapaaminen: postinumero ennen aikoja, ja asennuksen puuttuminen näkyy estämättä kotikäyntiä */
+var pnoBook = {};
+['mittaus', 'verkkotapaaminen'].forEach(function (k) {
+  var v = VIEW[k]; if (!v) return;
+  var sec = v.querySelector('section[aria-labelledby^="s-aika"]'), ap = sec ? $$('p', sec).filter(function (p) { return /^Alueesi vapaat ajat/.test(txt(p)); })[0] : null;
+  var tsec = v.querySelector('section[aria-labelledby^="s-tapa"]');
+  if (!sec || !ap || !tsec) return;
+  ap.classList.add('x-area'); ap.textContent = ''; ap.hidden = true;
+  var ps = D.createElement('section'); ps.className = 'sec x-pnosec'; ps.setAttribute('aria-labelledby', 'x-pnoh-' + k);
+  ps.innerHTML = '<div class="lab"><h2 id="x-pnoh-' + k + '" class="t3">Mihin tuotteet tulevat?</h2></div><div></div>';
+  tsec.parentNode.insertBefore(ps, tsec);
+  var w = pnoWidget('book', k, ps.lastChild, null);
+  pnoBook[k] = { w: w, grid: sec.querySelector('.mgrid'), area: ap };
+});
+var _nsR28 = needSlot; needSlot = function (k) {
+  var b = pnoBook[k];
+  if (b && !PNO28 && current === k) { pnoNeed(b.w, 'Anna postinumero, niin näet alueesi vapaat ajat.'); return true; }
+  return _nsR28(k);
+};
+/* Tekstit, jotka lupaavat asennuksen: vaihtuvat, kun Kaski ei asenna alueelle */
+var PNOTX = [
+  ['Saat tarjouksen asennuksineen linkkinä', 'Saat tarjouksen linkkinä'],
+  ['Saat tarjouksen asennuksineen, ja Kaski', 'Saat tarjouksen, ja Kaski'],
+  ['Saat tarjouksen asennuksineen, voimassa', 'Saat tarjouksen, voimassa'],
+  ['Käytte yhdessä läpi mallit, värit ja asennuksen', 'Käytte yhdessä läpi mallit ja värit'],
+  ['Asennuksen kiinteä hinta tulee tarjoukseen.', 'Tarjouksessa ei ole asennusta.'],
+  ['Asennus sovittuna päivänä.', 'Kaski ei asenna alueellesi.'],
+  ['Tarjouksessa ovat samat tuotteet asennettuina sinun valintojesi mukaan.', 'Tarjouksessa ovat samat tuotteet sinun valintojesi mukaan.'],
+  ['Hinta asennettuna', 'Hinta'],
+  ['Kaski mittaa ja asentaa', 'Kaski mittaa'],
+  ['Asennuspäivä sovitaan kanssasi hyväksynnän jälkeen, ja toimitus on', 'Toimitus on'],
+  [', asennus [x] v', '']
+];
+function pnoTx(s) { PNOTX.forEach(function (x) { s = s.split(x[0]).join(x[1]); }); return s; }
+var pnoNodes = [];
+['mittaus', 'verkkotapaaminen', 'hanke', 'tarjous'].forEach(function (k) {
+  var v = VIEW[k]; if (!v) return;
+  var tw = D.createTreeWalker(v, NodeFilter.SHOW_TEXT, null), n;
+  while ((n = tw.nextNode())) if (pnoTx(n.nodeValue) !== n.nodeValue && !(n.parentNode.closest && n.parentNode.closest('.x-booked'))) pnoNodes.push({ n: n, t0: n.nodeValue, last: n.nodeValue });
+});
+function renderPnoTexts() {
+  var no = pnoNo();
+  pnoNodes.forEach(function (x) {
+    var cur = x.n.nodeValue; if (cur !== x.last && cur !== x.t0) x.t0 = cur;
+    var t = no ? pnoTx(x.t0) : x.t0; if (cur !== t) x.n.nodeValue = t; x.last = t;
+  });
+  if (no) $$('.x-bk-next li').forEach(function (li) { var t = pnoTx(li.textContent); if (t !== li.textContent) li.textContent = t; });
+}
+var _rbR28 = renderBooked; renderBooked = function () { _rbR28(); renderPnoTexts(); };
+/* Ostoskorin reittipainike: Kaski mittaa, kun asennusta ei ole alueella */
+var _rblR28 = renderBookLink; renderBookLink = function () {
+  _rblR28(); var a = WH ? WH.querySelector('.ysum .jr a.x-booklink') : null; if (!a || bookedKey()) return;
+  var t = pnoNo() ? pnoTx(a._t0 || a.textContent) : (a._t0 || a.textContent); if (a.textContent !== t) a.textContent = t;
+};
+function renderPnoBook() {
+  Object.keys(pnoBook).forEach(function (k) {
+    var b = pnoBook[k];
+    if (b.grid) b.grid.hidden = !PNO28;
+    if (b.area) { b.area.hidden = false; b.area.textContent = PNO28 ? 'Alueesi vapaat ajat, postinumero ' + PNO28 + '.' : 'Anna postinumero yllä, niin näet alueesi vapaat ajat.'; }
+  });
+}
+
+/* Tarjous: ei asennusrivejä eikä asennusta summassa, kun Kaski ei asenna alueelle */
+var _roR28 = renderOffer; renderOffer = function () {
+  _roR28(); if (!TJ || !tjBody) return;
+  var no = pnoNo();
+  if (tjRows.asennus) tjRows.asennus.hidden = no;
+  if (tjRows.listat) tjRows.listat.hidden = no;
+  if (tjRows.purku && no) tjRows.purku.hidden = true;
+  var add = TJ.querySelector('.x-tj-add'); if (add && no) add.hidden = true;
+  $$('tr', tjBody).forEach(function (tr) { if (/^(Tilkitys|Jätteiden)/.test(txt(tr.children[0] || tr))) tr.hidden = no; });
+  if (!no) return;
+  var hd = TJ.querySelector('.x-tj-head'); if (hd) hd.textContent = pnoTx(hd.textContent);
+  var own = TJ.querySelector('.x-tj-own'); if (own) { own.hidden = false; own.textContent = 'Kaski ei asenna postinumeroon ' + PNO28 + ', joten tarjouksessa ei ole asennusta. Voit asentaa tuotteet itse asennusohjeiden mukaan.'; }
+  var all = allRows().filter(function (r) { return r.qty > 0; });
+  var tot = totAdd(hankeTotal(all), { known: true, ex: RAHTI, ph: [] });
+  var tv = TJ.querySelector('.ysum .tot .v'); if (tv) putPrice(tv, tot);
+};
+
+/* Tilaus: postinumero valmiiksi toimitusosoitteeseen, ja sen vaihto päivittää saatavuuden */
+var _pfR28 = prefillOrder; prefillOrder = function () {
+  var v = VIEW['tilaa'], pn = v ? v.querySelector('#pn') : null;
+  if (pn && PNO28 && !pn.value.trim() && D.activeElement !== pn) pn.value = PNO28;
+  _pfR28();
+};
+(function () {
+  var pn = TV ? TV.querySelector('#pn') : null; if (!pn) return;
+  pn.addEventListener('change', function () { var v = pn.value.trim(); if (pnoValid(v) && v !== PNO28) setPno(v); });
+})();
+
+function renderPnoAll() {
+  if (current !== pnoView) {
+    pnoView = current; pnoSwitched = false;
+    PW.forEach(function (w) { w.edit = !PNO28; w.inp.value = PNO28; fieldErr(w.inp, ''); });
+    if (current !== 'hanke') pnoAskH = false;
+  }
+  PW.forEach(function (w) { if (w !== pnoH) renderPnoW(w); });
+  pnoCards(); renderPnoBook(); renderPnoTexts(); renderBookLink();
+  if (TJ && pnoNo()) { var yh = TJ.querySelector('.ysum-h'); if (yh && yh._t0) yh.textContent = 'Hinta'; }
+  /* Lähetä itsellesi ei kysy postinumeroa toiseen kertaan */
+  var ln = WH ? WH.querySelector('#lis-n') : null;
+  if (ln) {
+    if (PNO28 && !ln.value.trim() && D.activeElement !== ln) ln.value = PNO28;
+    var lf = ln.closest('.f'); if (lf && D.activeElement !== ln) lf.hidden = !!PNO28 || pnoAskH;
+  }
+}
+
+/* ---------- Oven huone ensin (Olli 23.11.2026, sääntö 17) ----------
+   Oven ensimmäinen vaihe alkaa huoneesta. Ei esivalintaa, paitsi kun ovi lisätään ostoskorin huoneesta tai riviä muokataan.
+   Huonevaihtoehdot ovityypin mukaan. Huoneisiin ei liity ovisuosituksia. */
+var DROOMS = { ulko: ['Eteinen', 'Tuulikaappi', 'Kodinhoitohuone', 'Keittiö', 'Olohuone', 'Varasto', 'Autotalli', 'Muu'], parveke: ['Olohuone', 'Makuuhuone', 'Keittiö', 'Muu'] };
+var NWIN28 = rooms.length;
+function roomIdx(name) {
+  for (var i = 0; i < rooms.length; i++) if (rooms[i].name === name) return i;
+  rooms.push({ name: name, preset: presetOf(name), gen: genitive(name) });
+  return rooms.length - 1;
+}
+DROOMS.ulko.concat(DROOMS.parveke).forEach(roomIdx);
+var drTypeG = dByClass('dr')[0] || null;
+function doorParv() { return !!(door && drTypeG && door.sel[drTypeG.k] === 1); }
+function doorHasRoom() { return !!door && typeof door.room === 'number' && door.room >= 0; }
+function doorRoomLabel() { if (!doorHasRoom()) return ''; return door.room === muuI ? (door.roomName || 'Muu') : rooms[door.room].name; }
+var drSec = null, drList = null, drMuu = null, drNote = null, drErr = null, drSig = '', drRemoved = '';
+(function () {
+  if (!WD || !door) return;
+  var first = $$('section.sec', WD).filter(function (s) { return !s.closest('aside'); })[0]; if (!first) return;
+  drSec = D.createElement('section'); drSec.className = 'sec x-droom'; drSec.setAttribute('aria-labelledby', 's-droom');
+  drSec.innerHTML = '<div class="lab"><h2 id="s-droom" class="t3">Huone</h2><p class="sm mu">Mihin huoneeseen ovi tulee? Ostoskorissa ovi näkyy tämän huoneen kohdalla.</p></div>'
+    + '<div class="s12"><div class="cl" role="group" aria-labelledby="s-droom"></div>'
+    + '<div class="f x-muu x-dmuu" hidden><label for="x-dmuu">Huoneen nimi</label><input id="x-dmuu" class="in" type="text" maxlength="30" autocomplete="off" placeholder="esim. Kuisti" aria-describedby="x-dmuu-v"><p id="x-dmuu-v" class="sm mu">Nimi näkyy ostoskorissa ja tilauksessa.</p></div>'
+    + '<p class="sm x-dnote" role="status" hidden></p><p class="x-err" role="alert" hidden>Valitse huone ennen kuin jatkat.</p></div>';
+  first.parentNode.insertBefore(drSec, first);
+  drList = drSec.querySelector('.cl'); drMuu = drSec.querySelector('.x-dmuu'); drNote = drSec.querySelector('.x-dnote'); drErr = drSec.querySelector('.x-err');
+  drList.addEventListener('click', function (e) {
+    var b = e.target.closest('button.chip'); if (!b || !door) return;
+    e.preventDefault(); e.stopPropagation();
+    door.room = +b.getAttribute('data-ri'); drRemoved = ''; drErr.hidden = true;
+    renderDoor();
+    if (door.room === muuI) drMuu.querySelector('input').focus();
+  });
+  drMuu.querySelector('input').addEventListener('input', function (e) { if (!door) return; door.roomName = e.target.value.replace(/\s+/g, ' ').trim(); renderDoorRoom(); });
+})();
+function renderDoorRoom() {
+  if (!drSec || !door) return;
+  var list = (doorParv() ? DROOMS.parveke : DROOMS.ulko).map(roomIdx);
+  if (doorHasRoom() && list.indexOf(door.room) < 0) {
+    if (door.roomFrom) list = [door.room].concat(list);
+    else { drRemoved = rooms[door.room].name; delete door.room; }
+  }
+  var sig = list.join(',');
+  if (sig !== drSig) {
+    drSig = sig; drList.innerHTML = '';
+    list.forEach(function (ri) { var b = D.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('data-ri', ri); b.textContent = rooms[ri].name; drList.appendChild(b); });
+  }
+  $$('button.chip', drList).forEach(function (b) { b.setAttribute('aria-pressed', doorHasRoom() && +b.getAttribute('data-ri') === door.room ? 'true' : 'false'); });
+  var on = doorHasRoom() && door.room === muuI, inp = drMuu.querySelector('input');
+  drMuu.hidden = !on;
+  if (on && D.activeElement !== inp && inp.value !== (door.roomName || '')) inp.value = door.roomName || '';
+  drNote.hidden = !drRemoved;
+  drNote.textContent = drRemoved ? drRemoved + ' ei ole parvekeoven huonevaihtoehdoissa, joten poistimme valinnan. Valitse huone.' : '';
+  if (doorHasRoom()) drErr.hidden = true;
+  var lab = doorRoomLabel();
+  DKEYS.forEach(function (k) {
+    var a = VIEW[k].querySelector('aside.side'), h = a ? a.querySelector('h2.t3') : null; if (!h) return;
+    if (!h.hasAttribute('data-t0')) h.setAttribute('data-t0', h.textContent);
+    var t = lab ? lab + ', ' + (doorParv() ? 'parvekeovi' : 'ulko-ovi') : (doorParv() ? h.getAttribute('data-t0').replace(/^Ulko-ovi/, 'Parvekeovi') : h.getAttribute('data-t0'));
+    if (h.textContent !== t) h.textContent = t;
+  });
+}
+window.addEventListener('click', function (e) {
+  if (!door || !drSec || current !== 'ovi') return;
+  var a = e.target && e.target.closest ? e.target.closest('.navb a.btn') : null;
+  if (!a || !WD.contains(a) || doorHasRoom()) return;
+  e.preventDefault(); e.stopPropagation();
+  drErr.hidden = false; drSec.scrollIntoView({ block: 'center' });
+  var c = drList.querySelector('button.chip'); if (c) c.focus({ preventScroll: true });
+}, true);
+/* Ostoskorin huoneesta tultaessa ja muokatessa huone on valmiina */
+var _sdaR28 = startDoorAdd; startDoorAdd = function (secId) {
+  _sdaR28(secId);
+  var s = secId ? findSec(secId) : null; drRemoved = '';
+  if (door) { if (s) { door.room = s.room; door.roomName = s.name || ''; door.roomFrom = true; } else { delete door.room; delete door.roomName; delete door.roomFrom; } renderDoor(); }
+};
+var _sdeR28 = startDoorEdit; startDoorEdit = function (rowId) {
+  _sdeR28(rowId);
+  var loc = findRow(rowId); drRemoved = '';
+  if (door && loc) { door.room = loc.sec.room; door.roomName = loc.sec.name || ''; door.roomFrom = true; renderDoor(); }
+};
+/* Ovi valittuun huoneeseen; muokkauksessa huoneen vaihto siirtää rivin */
+var doorRoomCtx = false;
+var _mnR28 = muuName; muuName = function () { return doorRoomCtx ? (door && door.room === muuI ? (door.roomName || '') : '') : _mnR28(); };
+function sameRoom(s) { return !!s && s.room === door.room && (door.room !== muuI || (s.name || '') === (door.roomName || '')); }
+var _dcR28 = doorCommit; doorCommit = function () {
+  if (doorHasRoom()) {
+    doorRoomCtx = true;
+    try {
+      var loc = dEditing ? findRow(dEditing) : null;
+      if (loc) { if (!sameRoom(loc.sec)) { loc.sec.rows.splice(loc.idx, 1); var ns = secFor(door.room, null); ns.rows.push(loc.row); dTarget = ns.id; } }
+      else { var cur = dTarget ? findSec(dTarget) : null; if (!sameRoom(cur)) dTarget = secFor(door.room, cur ? cur.id : null).id; }
+    } finally { doorRoomCtx = false; }
+  }
+  _dcR28();
+};
+/* Ikkunoiden huonelistoihin (kopioi huoneeseen, taulukon huone) vain ikkunan huoneet */
+function winRoomsOnly() {
+  $$('.x-cpr[data-ri]').forEach(function (b) { if (+b.getAttribute('data-ri') >= NWIN28) b.remove(); });
+  $$('select.x-aproom option').forEach(function (o) { if (+o.value >= NWIN28 && !o.selected) o.remove(); });
+}
+D.addEventListener('click', function () { setTimeout(winRoomsOnly, 0); });
+
+var _rnR28 = render; render = function () { _rnR28(); renderPnoAll(); renderDoorRoom(); winRoomsOnly(); };
+var _rdR28 = renderDoor; renderDoor = function () { _rdR28(); renderPnoAll(); renderDoorRoom(); };
+var _rhR28 = renderHanke; renderHanke = function () { _rhR28(); renderPnoAll(); winRoomsOnly(); };
+renderHankeInst(); renderPnoAll(); renderDoorRoom();
 })();
 
 route();
