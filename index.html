@@ -965,6 +965,205 @@ select.x-sel[data-pro="hela"] { width:100%;max-width:none }
   .pair.x-three > .x-smart { order:1 }
   .pair.x-three > .x-plast { order:2 }
 }
+/* Kierros 27: tuotesivu hi-fi harmaasävyissä. Kasken fontit stagingista (CORS sallittu), värit harmaina ilman brändipunaista, kuvat värillisinä. */
+@font-face { font-display:swap;font-family:'Ciutadella';font-style:normal;font-weight:200 850;src:url(https://kaskipuu.kinsta.cloud/app/themes/gds/build/fonts/ciutadella-vf-roman.a358cd41.woff2) format("woff2-variations"), url(https://kaskipuu.kinsta.cloud/app/themes/gds/build/fonts/ciutadella-vf-roman.a358cd41.woff2) format("woff2") }
+@font-face { font-display:swap;font-family:'Ciutadella Slab';font-weight:400;src:url(https://kaskipuu.kinsta.cloud/app/themes/gds/build/fonts/ciutadella-slab_0_0.fc48d24f.woff2) format("woff2") }
+@font-face { font-display:swap;font-family:'Ciutadella Slab';font-weight:300;src:url(https://kaskipuu.kinsta.cloud/app/themes/gds/build/fonts/ciutadella-slab_1_0.095205e8.woff2) format("woff2") }
+#v-tuote.x-hifi > .w {
+  --ink:oklch(0.2 0.006 25);--ink2:oklch(0.33 0.006 25);--mu:oklch(0.47 0.006 25);--bg:oklch(0.995 0.001 25);--sf:oklch(0.965 0.003 25);--sf2:oklch(0.94 0.004 25);--fill:oklch(0.955 0.003 25);--ln:oklch(0.9 0.004 25);--ln2:oklch(0.62 0.006 25);
+  --hd:'Ciutadella Slab', 'Roboto Slab', Georgia, serif;
+  font-family:'Ciutadella', system-ui, -apple-system, 'Segoe UI', sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--bg);
+  font-feature-settings:'kern';-webkit-font-smoothing:antialiased
+}
+#v-tuote.x-hifi .c { max-width:1344px;padding:0 32px }
+#v-tuote.x-hifi .num, #v-tuote.x-hifi .big, #v-tuote.x-hifi .x-tp, #v-tuote.x-hifi .x-tu, #v-tuote.x-hifi .sum dd, #v-tuote.x-hifi .x-opv, #v-tuote.x-hifi .in { font-variant-numeric:tabular-nums lining-nums }
+#v-tuote.x-hifi .sm { font-size:15px }
+#v-tuote.x-hifi .b { font-weight:600 }
+/* Yläpalkki */
+#v-tuote.x-hifi header.top { background:var(--bg);border-bottom:1px solid var(--ln) }
+#v-tuote.x-hifi header.top .logo { font-weight:800;letter-spacing:.14em }
+#v-tuote.x-hifi .x-logo { display:inline-flex;align-items:center;color:var(--ink);text-decoration:none }
+#v-tuote.x-hifi .x-logo svg, #v-tuote.x-hifi .x-flogo svg { display:block;width:auto;height:30px;fill:currentColor }
+#v-tuote.x-hifi .x-flogo svg { height:34px }
+#v-tuote.x-hifi header.top .nav a { font-weight:500 }
+#v-tuote.x-hifi .btn, #v-tuote.x-hifi .btn2 { border-radius:4px;font-weight:500;transition:background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out }
+#v-tuote.x-hifi .btn:active, #v-tuote.x-hifi .btn2:active { transform:translateY(1px) }
+/* Murupolku */
+#v-tuote.x-hifi .x-bc ol { list-style:none;margin:0 0 32px;padding:0;display:flex;flex-wrap:wrap;gap:4px 0;font-size:14px;color:var(--mu) }
+#v-tuote.x-hifi .x-bc li + li::before { content:'/';margin:0 10px;color:var(--ln2) }
+#v-tuote.x-hifi .x-bc li[aria-current] { color:var(--ink) }
+#v-tuote.x-hifi.pg, #v-tuote.x-hifi .pg { padding-top:32px;padding-bottom:120px }
+/* Sarakkeet: sisältö ja 384 px sivupalkki */
+#v-tuote.x-hifi .row { gap:64px }
+#v-tuote.x-hifi .side { flex:0 0 384px }
+#v-tuote.x-hifi .x-pp .main { gap:104px }
+/* Otsikot */
+#v-tuote.x-hifi h1, #v-tuote.x-hifi .x-ps h2 { font-family:var(--hd);font-weight:300;letter-spacing:-.005em;color:var(--ink) }
+#v-tuote.x-hifi .x-hero h1 { font-size:64px;line-height:1.04 }
+#v-tuote.x-hifi .x-ps h2 { font-size:40px;line-height:1.12 }
+#v-tuote.x-hifi .x-ps h2::after { content:'';display:block;width:56px;height:2px;background:var(--ink);margin-top:20px }
+#v-tuote.x-hifi .x-ps h3, #v-tuote.x-hifi .x-ps .need-h { font-family:inherit;font-size:20px;line-height:1.3;font-weight:600 }
+#v-tuote.x-hifi .eb { font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--ink2) }
+#v-tuote.x-hifi .x-hero .lead { font-size:23px;line-height:1.42;max-width:42ch;color:var(--ink) }
+#v-tuote.x-hifi .x-hero .s16 { gap:20px }
+#v-tuote.x-hifi .x-hero .s16 > p:not(.eb):not(.lead) { max-width:60ch;color:var(--ink2) }
+#v-tuote.x-hifi .x-ps { gap:28px }
+#v-tuote.x-hifi .x-ps > .s8 { gap:12px }
+#v-tuote.x-hifi .x-ps > .s8 > p:not(.sm) { max-width:62ch;color:var(--ink2) }
+/* Hero ja galleria */
+#v-tuote.x-hifi .x-hero { display:flex;flex-direction:column;align-items:stretch;gap:40px }
+#v-tuote.x-hifi .x-gal { display:flex;flex-direction:column;gap:12px }
+#v-tuote.x-hifi .x-gm { margin:0;aspect-ratio:5 / 4;background:var(--sf);border-radius:4px;overflow:hidden;display:flex;align-items:center;justify-content:center }
+#v-tuote.x-hifi .x-gm .x-himg { width:100%;height:100%;display:block;border-radius:0;background:none;mix-blend-mode:multiply;object-fit:contain;padding:24px 0;box-sizing:border-box }
+#v-tuote.x-hifi .x-gm[data-fit="cover"] .x-himg { object-fit:cover;padding:0;mix-blend-mode:normal }
+#v-tuote.x-hifi .x-gth { display:grid;grid-template-columns:repeat(4, 104px);gap:12px }
+#v-tuote.x-hifi .x-gt { appearance:none;border:0;padding:0;margin:0;cursor:pointer;aspect-ratio:4 / 3;background:var(--sf);border-radius:4px;overflow:hidden;position:relative }
+#v-tuote.x-hifi .x-gt img { width:100%;height:100%;display:block;object-fit:cover;mix-blend-mode:multiply }
+#v-tuote.x-hifi .x-gt img[data-fit="contain"] { object-fit:contain;padding:6px 0;box-sizing:border-box }
+#v-tuote.x-hifi .x-gt::after { content:'';position:absolute;inset:0;border-radius:4px;box-shadow:inset 0 0 0 1px var(--ln);transition:box-shadow .15s ease-out }
+#v-tuote.x-hifi .x-gt:hover::after { box-shadow:inset 0 0 0 1px var(--ln2) }
+#v-tuote.x-hifi .x-gt[aria-pressed="true"]::after { box-shadow:inset 0 0 0 2px var(--ink) }
+#v-tuote.x-hifi .x-gt:focus-visible { outline:3px solid var(--ink);outline-offset:2px }
+/* Lasitasot */
+#v-tuote.x-hifi .x-tlist { gap:0 }
+#v-tuote.x-hifi .x-trow { grid-template-columns:22px minmax(0,1fr) auto;column-gap:18px;row-gap:4px;padding:22px 24px;border-top:1px solid var(--ln);border-radius:4px }
+#v-tuote.x-hifi .x-trow:last-child { border-bottom:1px solid var(--ln) }
+#v-tuote.x-hifi .x-trow:hover { background:var(--sf) }
+#v-tuote.x-hifi .x-trow[aria-checked="true"] { background:var(--sf);box-shadow:inset 0 0 0 1.5px var(--ink);border-radius:4px }
+#v-tuote.x-hifi .x-trow::before { width:22px;height:22px;margin-top:2px;border:1.5px solid var(--ln2);transition:border-width .15s ease-out }
+#v-tuote.x-hifi .x-trow[aria-checked="true"]::before { border:7px solid var(--ink) }
+#v-tuote.x-hifi .x-tn { gap:12px }
+#v-tuote.x-hifi .x-tn .b { font-size:20px;font-weight:600 }
+#v-tuote.x-hifi .x-tdef { font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--ink2);border:1px solid var(--ln2);border-radius:3px;padding:1px 7px;line-height:1.5;align-self:center }
+#v-tuote.x-hifi .x-td { font-size:16px;color:var(--ink2);max-width:50ch }
+#v-tuote.x-hifi .x-tp { font-size:20px;font-weight:600;white-space:nowrap }
+#v-tuote.x-hifi .x-tu { font-size:14px;white-space:nowrap }
+#v-tuote.x-hifi .x-trow[aria-checked="false"] .x-tp { font-weight:500 }
+#v-tuote.x-hifi .x-ps > p.sm.mu { max-width:70ch }
+#v-tuote.x-hifi .x-pfor { color:var(--ink2) }
+#v-tuote.x-hifi .x-chk { list-style:none;padding:0;gap:10px }
+#v-tuote.x-hifi .x-chk li { position:relative;padding-left:32px;font-size:16px }
+#v-tuote.x-hifi .x-chk li::before { content:'';position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--ink);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10'/%3E%3Cpath d='M5.5 10.2l3 3 6-6.4' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cdefs%3E%3Cmask id='m'%3E%3Ccircle cx='10' cy='10' r='10' fill='white'/%3E%3Cpath d='M5.5 10.2l3 3 6-6.4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/mask%3E%3C/defs%3E%3Crect width='20' height='20' fill='white' mask='url(%23m)'/%3E%3C/svg%3E") center / contain no-repeat }
+#v-tuote.x-hifi .x-ps .s8:has(.x-chk) { margin-top:8px;gap:14px }
+/* Valinnat */
+#v-tuote.x-hifi .x-orow { grid-template-columns:minmax(0,1fr) 192px;grid-template-areas:"t i";gap:0 40px;padding:28px 0;align-items:start }
+#v-tuote.x-hifi .x-ot { grid-area:t;display:flex;flex-direction:column;gap:8px;max-width:600px }
+#v-tuote.x-hifi .x-ot > p:not(.x-op) { font-size:16px;color:var(--ink2) }
+#v-tuote.x-hifi .x-orow img { grid-area:i;width:192px;height:144px;object-fit:cover;object-position:50% 25%;border-radius:4px;background:var(--sf) }
+#v-tuote.x-hifi .x-orow .x-op { margin:8px 0 0;padding-top:12px;border-top:1px solid var(--ln);display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:15px }
+#v-tuote.x-hifi .x-orow .x-opl { color:var(--ink2) }
+#v-tuote.x-hifi .x-orow .x-opv { font-weight:600;font-size:16px;white-space:nowrap }
+/* Tilaustavat */
+#v-tuote.x-hifi .x-split { display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:stretch }
+#v-tuote.x-hifi .x-simg { width:100%;height:100%;min-height:420px;object-fit:cover;object-position:50% 30%;border-radius:4px;display:block }
+#v-tuote.x-hifi .x-ways { display:flex;flex-direction:column;justify-content:center }
+#v-tuote.x-hifi .x-way { display:flex;flex-direction:column;gap:10px;padding:28px 0 }
+#v-tuote.x-hifi .x-way + .x-way { border-top:1px solid var(--ln) }
+#v-tuote.x-hifi .x-way > p:not(:last-child) { font-size:16px;color:var(--ink2) }
+#v-tuote.x-hifi .x-arr { display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--ink);padding:10px 0 2px;box-sizing:border-box }
+#v-tuote.x-hifi .x-arr::after { content:'';width:16px;height:16px;background:currentColor;transition:transform .2s cubic-bezier(.22,1,.36,1);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 4l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 4l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat }
+#v-tuote.x-hifi .x-arr:hover::after { transform:translateX(3px) }
+/* Tuotekortit */
+#v-tuote.x-hifi .x-pdf { display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:24px }
+#v-tuote.x-hifi .x-pdf li { display:block;min-height:0 }
+#v-tuote.x-hifi .x-pdf a { display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;min-height:0;text-decoration:none;color:var(--ink) }
+#v-tuote.x-hifi .x-pdf img { width:100%;aspect-ratio:1 / 1.414;object-fit:cover;object-position:top;display:block;border-radius:2px;box-shadow:0 0 0 1px var(--ln), 0 1px 2px oklch(0.2 0.006 25 / .06);margin-bottom:10px;transition:box-shadow .2s ease-out, transform .2s cubic-bezier(.22,1,.36,1) }
+#v-tuote.x-hifi .x-pdf a:hover img { box-shadow:0 0 0 1px var(--ln2), 0 8px 20px oklch(0.2 0.006 25 / .1);transform:translateY(-2px) }
+#v-tuote.x-hifi .x-pdf a:hover .x-pdn { text-decoration:underline;text-underline-offset:3px }
+#v-tuote.x-hifi .x-pdn { font-weight:600;font-size:16px;line-height:1.35 }
+#v-tuote.x-hifi .x-pdm { font-size:14px;color:var(--mu) }
+#v-tuote.x-hifi .x-vh { position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap }
+/* Takuu ja UKK */
+#v-tuote.x-hifi .x-war { display:flex;flex-direction:column;gap:16px }
+#v-tuote.x-hifi .x-war p { max-width:62ch }
+#v-tuote.x-hifi .x-war dl { margin:0;border-top:1px solid var(--ln) }
+#v-tuote.x-hifi .x-war dl > div { display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:16px 0;border-bottom:1px solid var(--ln) }
+#v-tuote.x-hifi .x-war dt { font-weight:600 }
+#v-tuote.x-hifi .x-war dd { margin:0;text-align:right;color:var(--ink2);white-space:nowrap }
+#v-tuote.x-hifi .x-war p { font-size:16px;color:var(--ink2) }
+#v-tuote.x-hifi .x-faq { border-top:1px solid var(--ln) }
+#v-tuote.x-hifi .x-faq details { border-bottom:1px solid var(--ln) }
+#v-tuote.x-hifi .x-faq summary { min-height:68px;font-size:18px;font-weight:600;padding:8px 0;transition:color .15s ease-out }
+#v-tuote.x-hifi .x-faq summary:hover { color:var(--ink2) }
+#v-tuote.x-hifi .x-faq summary::after { content:'';flex:none;width:20px;height:20px;background:currentColor;transition:transform .2s cubic-bezier(.22,1,.36,1);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5l5 5 5-5' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5l5 5 5-5' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat }
+#v-tuote.x-hifi .x-faq details[open] summary::after { content:'';transform:rotate(180deg) }
+#v-tuote.x-hifi .x-faq summary:focus-visible { outline:3px solid var(--ink);outline-offset:2px }
+#v-tuote.x-hifi .x-faq details > div { font-size:16px;color:var(--ink2);padding:0 0 24px;gap:12px }
+/* Sivupalkki */
+#v-tuote.x-hifi .x-pside { gap:16px }
+#v-tuote.x-hifi .x-pbox { background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:24px 28px 28px;gap:16px }
+#v-tuote.x-hifi .x-pbox h2.t3 { font-family:var(--hd);font-weight:300;font-size:30px;line-height:1.15 }
+#v-tuote.x-hifi .x-pside label { font-size:15px;font-weight:600 }
+#v-tuote.x-hifi .x-pside .in { background:var(--fill);border:1.5px solid transparent;border-radius:6px;min-height:52px;font-size:18px;padding:0 16px;transition:border-color .15s ease-out, background-color .15s ease-out }
+#v-tuote.x-hifi .x-pside .in:hover { border-color:var(--ln) }
+#v-tuote.x-hifi .x-pside .in:focus { outline:none;border-color:var(--ink);background:var(--bg) }
+#v-tuote.x-hifi .x-pside .in:focus-visible { outline:none;box-shadow:0 0 0 3px oklch(0.2 0.006 25 / .14) }
+#v-tuote.x-hifi .x-pside .in[aria-invalid="true"] { border-color:var(--ink);border-width:2px;background:var(--bg) }
+#v-tuote.x-hifi .x-pside .f { gap:6px }
+#v-tuote.x-hifi #p-vihje { font-size:14px;color:var(--mu) }
+#v-tuote.x-hifi .x-pside .x-perr { display:flex;gap:8px;align-items:flex-start;font-size:14px;font-weight:600 }
+#v-tuote.x-hifi .x-pside .x-perr[hidden] { display:none }
+#v-tuote.x-hifi .x-pside .x-perr::before { content:'!';flex:none;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;font-weight:700;line-height:18px;text-align:center;margin-top:1px }
+#v-tuote.x-hifi .x-pbox .sum { font-size:15px;gap:6px 16px;padding:14px 0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln) }
+#v-tuote.x-hifi .x-pbox .sum dt { color:var(--mu) }
+#v-tuote.x-hifi .x-pbox .big { font-size:42px;font-weight:600;letter-spacing:-.015em }
+#v-tuote.x-hifi .x-pnote { font-size:14px;color:var(--mu) }
+#v-tuote.x-hifi .x-pbox .x-pgo { min-height:56px;font-size:18px;display:flex;align-items:center;justify-content:center }
+#v-tuote.x-hifi .x-pside .svc { border:1px solid var(--ln);background:var(--bg);border-radius:6px;padding:20px 28px;gap:6px }
+#v-tuote.x-hifi .x-pside .svc .btn2 { margin-top:8px;background:var(--bg) }
+#v-tuote.x-hifi .x-pside .svc .btn2:hover { background:var(--bg);border-color:var(--ink2) }
+@media (min-width: 768px) and (max-height: 860px) { #v-tuote.x-hifi .x-pside { position:sticky } }
+@media (min-width: 768px) and (max-height: 660px) { #v-tuote.x-hifi .x-pside { position:static } }
+/* Alatunniste */
+#v-tuote.x-hifi .x-foot { background:oklch(0.22 0.006 25);color:oklch(0.86 0.004 25);font-size:15px }
+#v-tuote.x-hifi .x-fin { max-width:1280px;margin:0 auto;padding:72px 32px 40px;box-sizing:content-box;display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px 64px }
+#v-tuote.x-hifi .x-flogo { margin:0;color:oklch(0.97 0.002 25) }
+#v-tuote.x-hifi .x-fcols { display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:32px }
+#v-tuote.x-hifi .x-fcols h2 { font-family:inherit;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:oklch(0.97 0.002 25);margin:0 0 14px }
+#v-tuote.x-hifi .x-fcols ul { list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px }
+#v-tuote.x-hifi .x-fcopy { grid-column:1 / -1;border-top:1px solid oklch(0.36 0.006 25);padding-top:24px;font-size:14px;color:oklch(0.7 0.004 25) }
+@media (prefers-reduced-motion: reduce) { #v-tuote.x-hifi * { transition:none !important } }
+@media (max-width: 767px) {
+  #v-tuote.x-hifi .c { padding:0 16px }
+  #v-tuote.x-hifi .pg { padding-top:16px;padding-bottom:48px }
+  #v-tuote.x-hifi .x-bc ol { margin-bottom:16px;font-size:13px }
+  #v-tuote.x-hifi .x-pp .main { gap:64px }
+  #v-tuote.x-hifi .row { gap:56px }
+  #v-tuote.x-hifi .x-hero { gap:24px }
+  #v-tuote.x-hifi .x-gal { order:-1;margin:0 -16px }
+  #v-tuote.x-hifi .x-gm { border-radius:0 }
+  #v-tuote.x-hifi .x-gm .x-himg { padding:24px 0 }
+  #v-tuote.x-hifi .x-gth { grid-template-columns:repeat(4, minmax(0,1fr));gap:8px;padding:0 16px }
+  #v-tuote.x-hifi .x-hero h1 { font-size:44px }
+  #v-tuote.x-hifi .x-hero .lead { font-size:20px }
+  #v-tuote.x-hifi .x-ps h2 { font-size:32px }
+  #v-tuote.x-hifi .x-ps h2::after { margin-top:16px }
+  #v-tuote.x-hifi .x-trow { padding:18px 16px;column-gap:14px;grid-template-areas:"r n p" "r d d" "r u u" }
+  #v-tuote.x-hifi .x-tn .b, #v-tuote.x-hifi .x-tp { font-size:18px }
+  #v-tuote.x-hifi .x-orow { grid-template-columns:minmax(0,1fr) 96px;gap:0 16px;padding:24px 0 }
+  #v-tuote.x-hifi .x-orow img { width:96px;height:72px }
+  #v-tuote.x-hifi .x-orow .x-op { margin-right:-112px }
+  #v-tuote.x-hifi .x-pbox .x-pgo { display:none }
+  #v-tuote.x-hifi .x-pbox .big { display:block;font-size:32px }
+  body:has(> #v-tuote.x-hifi:not([hidden])) { padding-bottom:0 }
+  #v-tuote.x-hifi .x-fin { padding-bottom:180px }
+  body:has(> #v-tuote.x-hifi:not([hidden])) .x-mbar { font-family:'Ciutadella', system-ui, sans-serif }
+  body:has(> #v-tuote.x-hifi:not([hidden])) .x-mbar .v { font-weight:600 }
+  body:has(> #v-tuote.x-hifi:not([hidden])) .x-mbar .btn { border-radius:4px;font-weight:500 }
+  #v-tuote.x-hifi .x-split { grid-template-columns:minmax(0,1fr);gap:8px }
+  #v-tuote.x-hifi .x-simg { min-height:0;height:auto;aspect-ratio:4 / 3 }
+  #v-tuote.x-hifi .x-pdf { grid-template-columns:repeat(2, minmax(0,1fr));gap:24px 16px }
+  #v-tuote.x-hifi .x-pbox { padding:20px;box-shadow:none }
+  #v-tuote.x-hifi .x-pbox h2.t3 { font-size:26px }
+  #v-tuote.x-hifi .x-fin { grid-template-columns:minmax(0,1fr);padding:48px 16px 32px;gap:32px }
+  #v-tuote.x-hifi .x-fcols { grid-template-columns:repeat(2, minmax(0,1fr));gap:32px 16px }
+}
 
 /* mobiili */
 .x-mbar { display:none }
@@ -6828,6 +7027,130 @@ render = function () {
 };
 renderTuote(); fixVent(); renderVent26(); renderWLim(); renderK170(); renderDoor();
 if (tierBox && draft) tierBox.querySelector('.x-tier4').classList.toggle('x-three', draft.type === refType);
+/* Kierros 27: tuotesivu hi-fi harmaasävyissä. Kasken fontit, kuvagalleria, Kasken oikeat kuvat, valintojen miksi ja milloin, tilaustavat kuvan kanssa, tuotekorttien kannet, alatunniste. Rakenne ja hinnat ennallaan. */
+var LOGO27 = '<svg viewBox="0 0 130 58" width="100" height="45" aria-hidden="true" focusable="false"><path d="M112.68 21.0023C112.836 21.2792 113.139 21.6163 113.593 21.6163H129.971L121.833 11.5016C121.833 11.5016 121.274 10.8109 121.947 9.99951L120.476 11.8169L113.223 20.8104C112.96 21.0928 112.781 21.1311 112.68 21.005V21.0023Z" opacity=".55"/><path d="M130 0H113.622C113.622 0 112.588 0 112.588 1.06903V20.6021C112.588 21.0873 112.799 21.26 113.223 20.805L130 0Z"/><path d="M55.929 47.1936V48.1256C55.929 53.9696 60.6503 57.5742 67.3462 57.5742C74.0421 57.5742 78.5235 53.5338 78.5235 47.8158C78.5235 42.0979 74.6378 39.9845 70.275 38.5536L66.0914 37.2489C63.7004 36.5033 63.2232 35.5083 63.2232 34.3269C63.2232 32.4629 64.9578 31.3445 67.1696 31.3445C69.9191 31.3445 71.4744 32.7754 71.4744 34.7627V35.6316H78.1703V34.9491C78.1703 29.2311 73.7468 25.813 67.0536 25.813C60.3604 25.813 56.5933 30.1631 56.5933 34.886C56.5933 39.609 59.7013 42.4076 63.5264 43.6494L68.7275 45.3269C70.8787 46.0095 71.775 46.9442 71.775 48.5587C71.775 50.6721 70.2803 51.9138 67.2328 51.9138C64.3647 51.9138 62.5695 50.609 62.5695 48.3723V47.1909H55.9342L55.929 47.1936Z"/><path d="M26.5804 45.6998C26.5804 52.5992 29.989 57.5085 36.5636 57.5085C39.7323 57.5085 42.1813 56.1407 43.676 54.0273L44.2138 56.8863H50.0977V26.4298H44.2138L43.676 29.2888C42.1813 27.2385 39.7296 25.8076 36.5636 25.8076C29.989 25.8076 26.5804 30.7169 26.5804 37.6163V45.6971V45.6998ZM38.3562 50.9847C35.3668 50.9847 33.5399 48.7479 33.5399 45.7629V37.6218C33.5399 34.5764 35.3668 32.3397 38.3562 32.3397C41.3456 32.3397 43.473 34.6395 43.473 37.7479V45.6423C43.473 48.6876 41.3456 50.9874 38.3562 50.9874V50.9847Z"/><path d="M24.4268 56.8832L15.1765 41.6728L24.4268 26.4624H16.0754L7.24951 41.6728L16.0754 56.8832H24.4268Z"/><path d="M0 56.9024H6.78286V26.3774H0V56.9024Z"/><path d="M108.196 56.8832L98.9459 41.6728L108.196 26.4624H100.119L91.2931 41.6728L100.119 56.8832H108.196Z"/><path d="M84.0437 56.9024H90.8266V26.3774H84.0437V56.9024Z"/><path d="M119.371 56.9025V26.479H112.588V56.9025H119.371Z"/></svg>';
+var IMG27 = { koti: 'img/7e263d96134aa8fa7becc151c59d513d.jpg', asennus: 'img/290fecbd579a6d2c9bbe505d2ef0f60c.jpg', lasit: 'img/4dfc9c16b061b23ac13b5858fcd7111e.jpg' };
+var GAL27 = [
+  { s: IMG_MSEA, x: 'img/cddb80bc97a8265c4f1001e9ddfd7500.jpg', fit: 'contain', t: 'Kaski MSEA leikattuna', a: 'Kaski MSEA leikattuna: kolme lasia, kaksi sisäpuitteessa ja yksi ulkopuitteessa' },
+  { s: IMG_22, x: 'img/8e86fc7d84384f2a4053ace11036dda8.jpg', fit: 'contain', t: 'Thermo 2+2 leikattuna', a: 'Kaski MSEA Thermo 2+2 leikattuna: neljä lasia, kaksi kummassakin puitteessa' },
+  { s: IMG27.koti, fit: 'cover', t: 'Kaski-ikkunat kotona', a: 'Kaski-ikkunat keittiössä, sälekaihtimet lasien välissä' },
+  { s: 'img/1c9fb352dd623ccdc93cf79685a5e264.jpg', fit: 'contain', t: 'Kaski Musta', a: 'Kaski Musta leikattuna: puitteet, välilistat ja kahva mustina' }
+];
+var OPT27 = [
+  { n: 'Värit', d: 'Valitse ulkoväri julkisivun mukaan ja sisäväri huoneen mukaan. Ulkopuolen alumiini ja sisäpuolen puuosat valitaan erikseen, joten ne voivat olla eri väriset. Ulkopuolelle on kuusi perusväriä ja koko RAL-kartta, puuosat maalataan tai kuultokäsitellään.', i: 'img/7739bb2ba425f01937a61abb5ad0883f.jpg', a: 'Kasken perusvärejä', p: ['Valkoinen sisältä ja ulkoa', 'Sisältyy'], pos: '50% 0%' },
+  { n: 'Lasit', d: 'Näkösuojalasi päästää valon läpi mutta ei näkymää, esimerkiksi kylpyhuoneeseen. Auringonsuojalasi vähentää lämpöä aurinkoisella puolella. Turvalasi ei rikkoutuessaan putoa teräviksi sirpaleiksi.', i: IMG27.lasit, a: 'Ikkuna, jossa on kuvioitu näkösuojalasi', p: 'turva' },
+  { n: 'Kaski Musta', d: 'Kun haluat ikkunan, joka on musta joka kohdasta. Pintojen lisäksi lasien väliset välilistat, silikonit ja kahva ovat mustia, joten mikään vaalea osa ei erotu tummasta karmista.', i: 'img/1c9fb352dd623ccdc93cf79685a5e264.jpg', a: 'Kaski Musta -ikkuna leikattuna', p: ['Musta toteutus', '[Kasken hinta]'] },
+  { n: 'Sälekaihtimet lasien välissä', d: 'Kaihdin on suojassa lasien välissä: se ei kerää pölyä eikä ole tiellä, kun peset ikkunaa. Valittavana Vekki Classic tai pimentävä Vekki.', i: 'img/ac0e8e52b763aaff400207cec1bf74f1.jpg', a: 'Sälekaihdin lasien välissä', p: ['Sälekaihdin', '+180 €'] },
+  { n: 'Hyttyspuitteet', d: 'Kun tuuletat kesällä ikkuna auki, hyttyspuite pitää hyönteiset ulkona. Se kiinnitetään ikkunan ulkopuolelle, ja sen saa kaikkiin avattaviin MSEA-ikkunoihin.', i: 'img/673cc87b7f27f1e1206d00b2e5421efd.jpg', a: 'Koira hyttyspuitteen takana', p: ['Hyttyspuite', '[Kasken hinta]'], pos: '100% 50%' },
+  { n: 'Venttiilit', d: 'Korvausilmaventtiili tuo raitista ulkoilmaa sisään, kun talossa on koneellinen poistoilmanvaihto. Kaski One-Way -tuloilmaventtiili lämmittää tulevan ilman.', i: 'img/991c392030f0a14e21d39588447e37fb.jpg', a: 'Tuloilmaventtiili ikkunan karmissa', p: ['Korvausilmaventtiili Biobe VS-40', '+116,80 €'] }
+];
+var PDF27 = [
+  ['2026/04/msea-kaski.pdf', 'img/41bf4af54d82b1ab17519be4c53e945c.jpg', 'Perus', 'Kaski MSEA Luotto'],
+  ['2026/04/kaski-msea-thermo-1.pdf', 'img/d508811655b6931406136a50127b4c5b.jpg', 'Thermo', 'Kaski MSEA Luotto Thermo'],
+  ['2026/04/kaski-msea22-thermo.pdf', 'img/0d6b900c09e197c097284b8965afd7f0.jpg', 'Thermo 2+2', 'Kaski MSEA 2+2 Thermo'],
+  ['2020/11/kaski-msea-musta.pdf', 'img/6535929e2decb2faaef5e147514d3914.jpg', 'Kaski Musta', 'Kaski MSEA Thermo Musta']
+];
+var FOOT27 = [
+  ['Tuotteet ja palvelut', ['Ikkunat', 'Ovet', 'Ikkunaremontti', 'Oviremontti', 'Varaosat']],
+  ['Ammattilaiset', ['Taloyhtiöt', 'Rakennusliikkeet', 'Talotehtaat', 'Jälleenmyyjät']],
+  ['Tuki', ['Takuu ja huolto', 'Usein kysytyt kysymykset', 'Reklamaatiot', 'Toimitus ja palautus', 'Yhteystiedot']],
+  ['Tehtaat', ['Kaskipuu Oy, Ovitie 1, 91300 Ylikiiminki', 'Kaskipuu Viitasaari, Puutie 4, 44500 Viitasaari']]
+];
+(function () {
+  var hero = PV.querySelector('.x-hero'), himg = PV.querySelector('.x-himg'), main = PV.querySelector('main.x-pp');
+  if (!hero || !himg || PV.querySelector('.x-gal')) return;
+  PV.classList.add('x-hifi');
+
+  /* Murupolku sivun yläreunaan */
+  var bc = D.createElement('nav'); bc.className = 'x-bc'; bc.setAttribute('aria-label', 'Murupolku');
+  bc.innerHTML = '<ol><li>Etusivu</li><li>Ikkunat</li><li>Avattavat ikkunat</li><li aria-current="page">Kaski MSEA</li></ol>';
+  main.insertBefore(bc, main.firstChild);
+
+  /* Galleria: pääkuva ja pikkukuvat. Leikkauskuva seuraa valittua lasitasoa. */
+  var gal = D.createElement('div'); gal.className = 'x-gal';
+  gal.innerHTML = '<figure class="x-gm" data-fit="contain"></figure><div class="x-gth" role="group" aria-label="Tuotekuvat">'
+    + GAL27.map(function (g, k) { return '<button type="button" class="x-gt" data-g="' + k + '" aria-pressed="false" aria-label="Näytä kuva: ' + g.t + '"><img src="' + g.s + '" alt="" loading="lazy" data-fit="' + g.fit + '"></button>'; }).join('')
+    + '</div>';
+  gal.querySelector('.x-gm').appendChild(himg);
+  hero.appendChild(gal);
+  himg.setAttribute('width', '1200'); himg.setAttribute('height', '1800'); himg.setAttribute('decoding', 'async');
+  gal.addEventListener('click', function (e) {
+    var b = e.target.closest('.x-gt'); if (!b) return;
+    g27.sel = +b.getAttribute('data-g'); showG27();
+  });
+
+  /* Kaikissa tasoissa samat: tarkistusmerkit, Kasken mitat */
+  var same = PV.querySelector('.x-same'); if (same) same.classList.add('x-chk');
+
+  /* Valinnat: jokaisella miksi ja milloin ostajan kielellä, hinta kun se tiedetään */
+  var ol = PV.querySelector('.x-olist');
+  if (ol) ol.innerHTML = OPT27.map(function (o) {
+    var pr = o.p === 'turva' ? '<p class="x-op" data-op="turva"><span class="x-opl"></span> <span class="num x-opv"></span></p>'
+      : o.p ? '<p class="x-op"><span class="x-opl">' + o.p[0] + '</span> <span class="num x-opv">' + o.p[1] + '</span></p>' : '';
+    return '<div class="x-orow"><div class="x-ot"><h3>' + o.n + '</h3><p>' + o.d + '</p>' + pr + '</div><img src="' + o.i + '" alt="' + o.a + '" loading="lazy"' + (o.pos ? ' style="object-position:' + o.pos + '"' : '') + '></div>';
+  }).join('');
+  var oi = PV.querySelector('#t-opt'); if (oi && oi.nextElementSibling) oi.nextElementSibling.textContent = 'Nämä valitset, kun suunnittelet ikkunan. Hinnat ovat tähän ikkunaan valitulla koolla.';
+
+  /* Kaksi tapaa tilata: Kasken asennuskuva ja kaksi reittiä vierekkäin */
+  var two = PV.querySelector('.x-two');
+  if (two) {
+    var sp = D.createElement('div'); sp.className = 'x-split';
+    sp.innerHTML = '<img class="x-simg" src="' + IMG27.asennus + '" alt="Kasken asentaja kiinnittää uutta ikkunaa paikalleen" loading="lazy">'
+      + '<div class="x-ways">'
+      + '<div class="x-way"><h3>Tilaa itse</h3><p>Suunnittele ikkuna verkossa ja tilaa se toimitettuna kotiovelle. Asennat itse tai omalla asentajalla.</p><p><a class="lk x-arr x-pgo2" href="#rakenne">Aloita suunnittelu</a></p></div>'
+      + '<div class="x-way"><h3>Kaski mittaa ja asentaa</h3><p>Hoidamme mittauksen, asennuksen ja vanhojen ikkunoiden poiskuljetuksen. Työn osuudesta voi hakea kotitalousvähennystä. Mittauskäynti on maksuton eikä sido mihinkään.</p><p><a class="lk x-arr" href="#mittaus">Varaa maksuton mittauskäynti</a></p></div>'
+      + '</div>';
+    two.parentNode.replaceChild(sp, two);
+  }
+
+  /* Tuotekortit kansikuvin, nimet lasitasojen mukaan */
+  var pdf = PV.querySelector('.x-pdf');
+  if (pdf) {
+    var pi = PV.querySelector('#t-pdf'); if (pi && pi.nextElementSibling && pi.nextElementSibling.tagName === 'P') pi.nextElementSibling.textContent = 'Mitat, rakenne ja tekniset tiedot lasitasoittain ja Kaski Mustalle.';
+    pdf.innerHTML = PDF27.map(function (p) {
+      return '<li><a href="' + PDF + p[0] + '" target="_blank" rel="noopener"><img src="' + p[1] + '" alt="" loading="lazy"><span class="x-pdn">' + p[2] + '</span><span class="x-pdm">' + p[3] + ', PDF<span class="x-vh"> (avautuu uuteen välilehteen)</span></span></a></li>';
+    }).join('');
+  }
+
+  /* Takuu: tuntematon tieto Kasken paikkamerkkinä */
+  var tk = PV.querySelector('#t-takuu');
+  if (tk && tk.nextElementSibling) {
+    var tw = D.createElement('div'); tw.className = 'x-war';
+    tw.innerHTML = '<dl><div><dt>Ikkunan tuotetakuu</dt><dd>[Kasken takuuaika]</dd></div><div><dt>Asennustyön takuu, kun Kaski asentaa</dt><dd>[Kasken takuuaika]</dd></div></dl>'
+      + '<p>Asennustyön takuu ei koske itse tehtyä asennusta eikä asennusta Kaskipuun verkoston ulkopuolella. Tarkat takuuehdot saat tarjouksen mukana.</p>';
+    tk.parentNode.replaceChild(tw, tk.nextElementSibling);
+  }
+
+  /* Koon vihje lyhyemmäksi, sivupalkki mahtuu kerralla näkyviin */
+  var vh = PV.querySelector('#p-vihje'); if (vh) vh.textContent = 'Vaihda omat mittasi, niin hinnat päivittyvät. Suunnilleen riittää, tarkat mitat annat myöhemmin.';
+
+  $$('header.top .logo', PV).forEach(function (a) { a.innerHTML = LOGO27; a.classList.add('x-logo'); });
+  /* Alatunniste Kasken sivuston mukaan */
+  var ft = D.createElement('footer'); ft.className = 'x-foot';
+  ft.innerHTML = '<div class="x-fin"><p class="x-flogo" role="img" aria-label="Kaski">' + LOGO27 + '</p><div class="x-fcols">'
+    + FOOT27.map(function (c) { return '<div><h2>' + c[0] + '</h2><ul>' + c[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>'; }).join('')
+    + '</div><p class="x-fcopy">© 2026 Kaskipuu Oy</p></div>';
+  PV.querySelector('.w').appendChild(ft);
+})();
+var g27 = { sel: null, tier: PS.tier };
+function showG27() {
+  var img = PV.querySelector('.x-himg'); if (!img || !PV.querySelector('.x-gal')) return;
+  if (PS.tier !== g27.tier) { g27.tier = PS.tier; g27.sel = null; }
+  var k = g27.sel == null ? (PS.tier === 3 ? 1 : 0) : g27.sel, g = GAL27[k];
+  if (img.getAttribute('src') !== g.s) img.setAttribute('src', g.s);
+  var ss = g.x ? g.s + ' 1x, ' + g.x + ' 2x' : '';
+  if ((img.getAttribute('srcset') || '') !== ss) { if (ss) img.setAttribute('srcset', ss); else img.removeAttribute('srcset'); }
+  img.setAttribute('alt', g.a);
+  PV.querySelector('.x-gm').setAttribute('data-fit', g.fit);
+  $$('.x-gt', PV).forEach(function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-g') === k ? 'true' : 'false'); });
+}
+var _rtR27 = renderTuote; renderTuote = function () {
+  _rtR27(); showG27();
+  var n = PV.querySelector('.x-pnote'); if (!n) return;
+  var t = n.textContent.replace('Hinta sis. alv. Lisäksi rahti 90 € koko tilaukselle, ei asennusta.', 'Hinnat sisältävät alv:n. Lisäksi rahti 90 € koko tilaukselle. Asennus ei sisälly hintaan.');
+  if (t !== n.textContent) n.textContent = t;
+};
+renderTuote();
 })();
 
 route();
