@@ -1164,6 +1164,64 @@ select.x-sel[data-pro="hela"] { width:100%;max-width:none }
   #v-tuote.x-hifi .x-fin { grid-template-columns:minmax(0,1fr);padding:48px 16px 32px;gap:32px }
   #v-tuote.x-hifi .x-fcols { grid-template-columns:repeat(2, minmax(0,1fr));gap:32px 16px }
 }
+/* Kasken värit (Olli 23.11.): design systemin punaiset korostuksiin, toimintoihin, yläpalkkiin ja alatunnisteeseen. Pinnat ja tekstit neutraaleina. */
+#v-tuote.x-hifi > .w {
+  --ink:#111010;--ink2:#3d3a3a;--mu:#646060;--bg:#fff;--sf:#f5f3f2;--sf2:#f0f0f0;--fill:#f0eeed;--ln:#ddd8d7;--ln2:#a5a7a8;
+  --red:#e4002b;--act:#b60022;--act2:#8f001b;--dk:#5b0011;--dkst:#44000c
+}
+#v-tuote.x-hifi a:hover { color:var(--act) }
+#v-tuote.x-hifi .x-lf1 { fill:#e4002b }
+#v-tuote.x-hifi .x-lf2 { fill:#971b2f }
+/* Yläpalkki kuten Kasken sivustolla: tumma viininpunainen, valkoinen teksti */
+#v-tuote.x-hifi header.top { background:var(--dk);border-bottom:0;color:#fff }
+#v-tuote.x-hifi header.top a, #v-tuote.x-hifi header.top .sm, #v-tuote.x-hifi header.top .b { color:#fff }
+#v-tuote.x-hifi header.top .nav a[aria-current] { text-decoration-color:var(--red);text-decoration-thickness:2px }
+#v-tuote.x-hifi header.top .nav a:hover { color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.5) }
+#v-tuote.x-hifi header.top .btn2 { border-color:rgba(255,255,255,.7);color:#fff;background:transparent }
+#v-tuote.x-hifi header.top .btn2:hover { background:rgba(255,255,255,.1);border-color:#fff;color:#fff }
+#v-tuote.x-hifi header.top a:focus-visible { outline-color:#fff }
+/* Korostukset */
+#v-tuote.x-hifi .eb { color:var(--act) }
+#v-tuote.x-hifi .x-ps h2::after { background:var(--red);width:100px }
+#v-tuote.x-hifi .x-bc li[aria-current] { color:var(--ink) }
+#v-tuote.x-hifi .x-chk li::before { background:var(--act) }
+/* Päätoiminto Kasken toimintopunaisella */
+#v-tuote.x-hifi .btn { background:var(--act);border-color:var(--act);color:#fff }
+#v-tuote.x-hifi .btn:hover { background:var(--act2);border-color:var(--act2);color:#fff }
+#v-tuote.x-hifi .btn:focus-visible { outline:2px solid var(--act);outline-offset:3px }
+/* Toissijainen painike: vaalea täyte kuten Kasken sivustolla */
+#v-tuote.x-hifi .x-pside .svc .btn2 { background:var(--sf2);border-color:var(--sf2);color:var(--ink) }
+#v-tuote.x-hifi .x-pside .svc .btn2:hover { background:#e4e1e0;border-color:#e4e1e0;color:var(--ink) }
+/* Valinnat: valittu taso ja kuva toimintopunaisella */
+#v-tuote.x-hifi .x-trow[aria-checked="true"] { background:#fbf5f5;box-shadow:inset 0 0 0 1.5px var(--act) }
+#v-tuote.x-hifi .x-trow[aria-checked="true"]::before { border-color:var(--act) }
+#v-tuote.x-hifi .x-trow:focus-visible, #v-tuote.x-hifi .x-gt:focus-visible { outline-color:var(--act) }
+#v-tuote.x-hifi .x-gt[aria-pressed="true"]::after { box-shadow:inset 0 0 0 2px var(--act) }
+#v-tuote.x-hifi .x-pside .in:focus { border-color:var(--act) }
+#v-tuote.x-hifi .x-pside .in:focus-visible { box-shadow:0 0 0 3px rgba(182,0,34,.15) }
+#v-tuote.x-hifi .x-pside .in[aria-invalid="true"] { border-color:var(--act) }
+#v-tuote.x-hifi .x-pside .x-perr { color:var(--act) }
+#v-tuote.x-hifi .x-pside .x-perr::before { background:var(--act);color:#fff }
+/* Linkit nuolella: punainen alleviivaus ja nuoli */
+#v-tuote.x-hifi .x-arr { border-bottom-color:var(--red) }
+#v-tuote.x-hifi .x-arr::after { background:var(--act) }
+#v-tuote.x-hifi .x-arr:hover { color:var(--act) }
+#v-tuote.x-hifi .x-lkb:hover { color:var(--act) }
+/* Alatunniste Kasken tummimmalla punaisella */
+#v-tuote.x-hifi .x-foot { background:var(--dkst);color:rgba(255,255,255,.82) }
+#v-tuote.x-hifi .x-flogo, #v-tuote.x-hifi .x-fcols h2 { color:#fff }
+#v-tuote.x-hifi .x-fcopy { border-top-color:rgba(255,255,255,.18);color:rgba(255,255,255,.65) }
+@media (max-width: 767px) {
+  body:has(> #v-tuote.x-hifi:not([hidden])) .x-mbar .btn { background:#b60022;border-color:#b60022;color:#fff }
+}
+/* Värien tilat: fokus mustana renkaana (punainen vain valinnalle), nykyinen sivu valkoisella, linkeissä yksi punainen */
+#v-tuote.x-hifi .x-trow:focus-visible, #v-tuote.x-hifi .x-gt:focus-visible { outline:2px solid var(--ink);outline-offset:3px }
+#v-tuote.x-hifi header.top .nav a[aria-current] { text-decoration-color:#fff }
+#v-tuote.x-hifi .x-arr { border-bottom-color:var(--act) }
+#v-tuote.x-hifi .x-lkb { text-decoration-color:var(--act) }
+#v-tuote.x-hifi .x-pdf a:hover { color:var(--ink) }
+#v-tuote.x-hifi .x-pdf a:hover .x-pdm { color:var(--mu) }
+#v-tuote.x-hifi .x-pdf a:hover .x-pdn { text-decoration-color:var(--act) }
 
 /* mobiili */
 .x-mbar { display:none }
@@ -7028,7 +7086,7 @@ render = function () {
 renderTuote(); fixVent(); renderVent26(); renderWLim(); renderK170(); renderDoor();
 if (tierBox && draft) tierBox.querySelector('.x-tier4').classList.toggle('x-three', draft.type === refType);
 /* Kierros 27: tuotesivu hi-fi harmaasävyissä. Kasken fontit, kuvagalleria, Kasken oikeat kuvat, valintojen miksi ja milloin, tilaustavat kuvan kanssa, tuotekorttien kannet, alatunniste. Rakenne ja hinnat ennallaan. */
-var LOGO27 = '<svg viewBox="0 0 130 58" width="100" height="45" aria-hidden="true" focusable="false"><path d="M112.68 21.0023C112.836 21.2792 113.139 21.6163 113.593 21.6163H129.971L121.833 11.5016C121.833 11.5016 121.274 10.8109 121.947 9.99951L120.476 11.8169L113.223 20.8104C112.96 21.0928 112.781 21.1311 112.68 21.005V21.0023Z" opacity=".55"/><path d="M130 0H113.622C113.622 0 112.588 0 112.588 1.06903V20.6021C112.588 21.0873 112.799 21.26 113.223 20.805L130 0Z"/><path d="M55.929 47.1936V48.1256C55.929 53.9696 60.6503 57.5742 67.3462 57.5742C74.0421 57.5742 78.5235 53.5338 78.5235 47.8158C78.5235 42.0979 74.6378 39.9845 70.275 38.5536L66.0914 37.2489C63.7004 36.5033 63.2232 35.5083 63.2232 34.3269C63.2232 32.4629 64.9578 31.3445 67.1696 31.3445C69.9191 31.3445 71.4744 32.7754 71.4744 34.7627V35.6316H78.1703V34.9491C78.1703 29.2311 73.7468 25.813 67.0536 25.813C60.3604 25.813 56.5933 30.1631 56.5933 34.886C56.5933 39.609 59.7013 42.4076 63.5264 43.6494L68.7275 45.3269C70.8787 46.0095 71.775 46.9442 71.775 48.5587C71.775 50.6721 70.2803 51.9138 67.2328 51.9138C64.3647 51.9138 62.5695 50.609 62.5695 48.3723V47.1909H55.9342L55.929 47.1936Z"/><path d="M26.5804 45.6998C26.5804 52.5992 29.989 57.5085 36.5636 57.5085C39.7323 57.5085 42.1813 56.1407 43.676 54.0273L44.2138 56.8863H50.0977V26.4298H44.2138L43.676 29.2888C42.1813 27.2385 39.7296 25.8076 36.5636 25.8076C29.989 25.8076 26.5804 30.7169 26.5804 37.6163V45.6971V45.6998ZM38.3562 50.9847C35.3668 50.9847 33.5399 48.7479 33.5399 45.7629V37.6218C33.5399 34.5764 35.3668 32.3397 38.3562 32.3397C41.3456 32.3397 43.473 34.6395 43.473 37.7479V45.6423C43.473 48.6876 41.3456 50.9874 38.3562 50.9874V50.9847Z"/><path d="M24.4268 56.8832L15.1765 41.6728L24.4268 26.4624H16.0754L7.24951 41.6728L16.0754 56.8832H24.4268Z"/><path d="M0 56.9024H6.78286V26.3774H0V56.9024Z"/><path d="M108.196 56.8832L98.9459 41.6728L108.196 26.4624H100.119L91.2931 41.6728L100.119 56.8832H108.196Z"/><path d="M84.0437 56.9024H90.8266V26.3774H84.0437V56.9024Z"/><path d="M119.371 56.9025V26.479H112.588V56.9025H119.371Z"/></svg>';
+var LOGO27 = '<svg viewBox="0 0 130 58" width="100" height="45" aria-hidden="true" focusable="false"><path d="M112.68 21.0023C112.836 21.2792 113.139 21.6163 113.593 21.6163H129.971L121.833 11.5016C121.833 11.5016 121.274 10.8109 121.947 9.99951L120.476 11.8169L113.223 20.8104C112.96 21.0928 112.781 21.1311 112.68 21.005V21.0023Z" class="x-lf2"/><path d="M130 0H113.622C113.622 0 112.588 0 112.588 1.06903V20.6021C112.588 21.0873 112.799 21.26 113.223 20.805L130 0Z" class="x-lf1"/><path d="M55.929 47.1936V48.1256C55.929 53.9696 60.6503 57.5742 67.3462 57.5742C74.0421 57.5742 78.5235 53.5338 78.5235 47.8158C78.5235 42.0979 74.6378 39.9845 70.275 38.5536L66.0914 37.2489C63.7004 36.5033 63.2232 35.5083 63.2232 34.3269C63.2232 32.4629 64.9578 31.3445 67.1696 31.3445C69.9191 31.3445 71.4744 32.7754 71.4744 34.7627V35.6316H78.1703V34.9491C78.1703 29.2311 73.7468 25.813 67.0536 25.813C60.3604 25.813 56.5933 30.1631 56.5933 34.886C56.5933 39.609 59.7013 42.4076 63.5264 43.6494L68.7275 45.3269C70.8787 46.0095 71.775 46.9442 71.775 48.5587C71.775 50.6721 70.2803 51.9138 67.2328 51.9138C64.3647 51.9138 62.5695 50.609 62.5695 48.3723V47.1909H55.9342L55.929 47.1936Z"/><path d="M26.5804 45.6998C26.5804 52.5992 29.989 57.5085 36.5636 57.5085C39.7323 57.5085 42.1813 56.1407 43.676 54.0273L44.2138 56.8863H50.0977V26.4298H44.2138L43.676 29.2888C42.1813 27.2385 39.7296 25.8076 36.5636 25.8076C29.989 25.8076 26.5804 30.7169 26.5804 37.6163V45.6971V45.6998ZM38.3562 50.9847C35.3668 50.9847 33.5399 48.7479 33.5399 45.7629V37.6218C33.5399 34.5764 35.3668 32.3397 38.3562 32.3397C41.3456 32.3397 43.473 34.6395 43.473 37.7479V45.6423C43.473 48.6876 41.3456 50.9874 38.3562 50.9874V50.9847Z"/><path d="M24.4268 56.8832L15.1765 41.6728L24.4268 26.4624H16.0754L7.24951 41.6728L16.0754 56.8832H24.4268Z"/><path d="M0 56.9024H6.78286V26.3774H0V56.9024Z"/><path d="M108.196 56.8832L98.9459 41.6728L108.196 26.4624H100.119L91.2931 41.6728L100.119 56.8832H108.196Z"/><path d="M84.0437 56.9024H90.8266V26.3774H84.0437V56.9024Z"/><path d="M119.371 56.9025V26.479H112.588V56.9025H119.371Z"/></svg>';
 var IMG27 = { koti: 'img/7e263d96134aa8fa7becc151c59d513d.jpg', asennus: 'img/290fecbd579a6d2c9bbe505d2ef0f60c.jpg', lasit: 'img/4dfc9c16b061b23ac13b5858fcd7111e.jpg' };
 var GAL27 = [
   { s: IMG_MSEA, x: 'img/cddb80bc97a8265c4f1001e9ddfd7500.jpg', fit: 'contain', t: 'Kaski MSEA leikattuna', a: 'Kaski MSEA leikattuna: kolme lasia, kaksi sisäpuitteessa ja yksi ulkopuitteessa' },
