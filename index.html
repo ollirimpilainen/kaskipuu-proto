@@ -1320,6 +1320,257 @@ body.x-tbon .x-mbar .btn {
   background:var(--tb-ink,#262626);border-color:var(--tb-ink,#262626);color:#fff;
   border-radius:var(--tb-r,2px);letter-spacing:.5px;font-weight:500
 }
+/* Kierros 31: hi-fi koko polulle. Kierroksen 27 x-hifi-kerros laajennettu tuotesivulta
+   kaikkiin näkymiin: Kasken fontit ja värit, typografinen hierarkia, tilat ja kosketusalueet.
+   Tuotesivun omat säännöt (#v-tuote.x-hifi) ovat tarkempia ja voittavat, joten se pysyy ennallaan. */
+
+/* Arvot: kaski-tyylit.md (Kasken GDS stagingista 27.11.2026). Vaimea teksti on tummennettu
+   Kasken arvosta #7a7b7b arvoon #6b6766, jotta pieni teksti yltää WCAG AA -kontrastiin. */
+.x-hifi > .w {
+  --ink:#111010;--ink2:#3d3a3a;--mu:#6b6766;--bg:#fff;
+  --sf:#f7f5f4;--sf2:#f0efee;--phc:#e6e3e2;--ln:#ddd8d7;--ln2:#a5a7a8;
+  --red:#e4002b;--act:#b60022;--act2:#8f001b;--dk:#5b0011;--dkst:#44000c;--tint:#fbf4f5;
+  --hd:'Ciutadella Slab', 'Roboto Slab', Georgia, serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  font-family:'Ciutadella', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size:17px;line-height:1.5;color:var(--ink);background:var(--bg);
+  font-feature-settings:'kern';-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale
+}
+.x-hifi .c { max-width:1344px;padding:0 32px }
+.x-hifi .pg { padding-top:40px;padding-bottom:112px }
+.x-hifi .num, .x-hifi .big, .x-hifi .v, .x-hifi .p, .x-hifi .sum dd, .x-hifi .cell, .x-hifi .in { font-variant-numeric:tabular-nums lining-nums }
+.x-hifi .sm { font-size:15px;line-height:1.5 }
+.x-hifi .b { font-weight:600 }
+.x-hifi .mu { color:var(--mu) }
+.x-hifi a { color:inherit;text-underline-offset:3px }
+.x-hifi a:hover { color:var(--act) }
+.x-hifi a.lk { font-weight:600;text-decoration-color:var(--act);text-decoration-thickness:1px }
+.x-hifi a.lk:hover { text-decoration-thickness:2px }
+
+/* Fokus: tumma rengas, joka näkyy sekä vaalealla että punaisella pinnalla */
+.x-hifi a:focus-visible, .x-hifi button:focus-visible, .x-hifi input:focus-visible,
+.x-hifi select:focus-visible, .x-hifi summary:focus-visible, .x-hifi [tabindex]:focus-visible {
+  outline:2px solid var(--ink);outline-offset:2px;border-radius:3px
+}
+.x-hifi .btn:focus-visible { outline-color:var(--ink);outline-offset:3px }
+
+/* Yläpalkki: Kasken tumma viininpunainen, valkoinen teksti, punainen merkki nykyisellä sivulla */
+.x-hifi header.top { background:var(--dk);color:#fff;border-bottom:0 }
+.x-hifi header.top .c { padding-top:14px;padding-bottom:14px;display:flex;align-items:center;gap:24px;flex-wrap:wrap }
+.x-hifi header.top a, .x-hifi header.top .sm, .x-hifi header.top .b, .x-hifi header.top p { color:#fff }
+.x-hifi header.top .sm { color:rgba(255,255,255,.82) }
+.x-hifi .x-logo { display:inline-flex;align-items:center;color:#fff;text-decoration:none;min-height:44px }
+.x-hifi .x-logo svg { display:block;width:auto;height:30px;fill:currentColor }
+.x-hifi header.top .nav { gap:28px }
+.x-hifi header.top .nav a { position:relative;font-weight:500;font-size:16px;text-decoration:none;padding:6px 0;display:inline-flex;align-items:center;min-height:36px }
+.x-hifi header.top .nav a::after { content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .18s var(--ease) }
+.x-hifi header.top .nav a:hover { color:#fff }
+.x-hifi header.top .nav a:hover::after, .x-hifi header.top .nav a[aria-current]::after { transform:scaleX(1) }
+.x-hifi header.top .hum { margin-left:auto }
+.x-hifi header.top .btn2 { background:transparent;border:1px solid rgba(255,255,255,.55);color:#fff }
+.x-hifi header.top .btn2:hover { background:rgba(255,255,255,.12);border-color:#fff;color:#fff }
+.x-hifi header.top a:focus-visible, .x-hifi header.top button:focus-visible { outline-color:#fff }
+
+/* Vaihepalkki: nykyinen vaihe punaisella ympyrällä, tehdyt klikattavina */
+.x-hifi .stp { background:var(--bg);border-bottom:1px solid var(--ln) }
+.x-hifi .stp ol { max-width:1344px;padding:0 32px;gap:36px;min-height:64px }
+.x-hifi .stp li { font-size:15px;color:var(--mu);gap:12px }
+.x-hifi .stp .k { width:28px;height:28px;border:1.5px solid var(--ln2);color:var(--mu);font-weight:600;font-size:14px;background:var(--bg);transition:background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out }
+.x-hifi .stp li[aria-current] { color:var(--ink);font-weight:600 }
+.x-hifi .stp li[aria-current] .k { background:var(--act);border-color:var(--act);color:#fff }
+.x-hifi .stp li.done { color:var(--ink2) }
+/* Tehdyssä vaiheessa on valkoinen tarkistusmerkki, joten ympyrä pysyy täytettynä */
+.x-hifi .stp li.done .k { background:var(--ink2);border-color:var(--ink2);color:#fff }
+.x-hifi .stp li.done .k svg, .x-hifi .stp li.done .k svg path { stroke:#fff }
+.x-hifi .stp li.done a { text-decoration:underline;text-decoration-color:var(--ln2);text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center }
+.x-hifi .stp li.done a:hover { color:var(--act);text-decoration-color:var(--act) }
+
+/* Otsikot: Kasken slab pääotsikossa ja osio-otsikoissa, sans alaotsikoissa */
+.x-hifi h1 { font-family:var(--hd);font-size:40px;line-height:1.1;font-weight:300;letter-spacing:-.015em;color:var(--ink) }
+.x-hifi h2, .x-hifi .t3 { font-family:var(--hd);font-size:22px;line-height:1.25;font-weight:400;letter-spacing:-.005em }
+.x-hifi h3, .x-hifi .need-h { font-family:inherit;font-size:17px;line-height:1.35;font-weight:600;letter-spacing:0 }
+.x-hifi .lab { gap:6px }
+.x-hifi .lab p.sm { color:var(--mu);max-width:62ch }
+.x-hifi .s8 > p:not(.sm), .x-hifi .main > .s8 > p { max-width:66ch;color:var(--ink2) }
+
+/* Rytmi: osiot väljempiä, alaosiot tiiviimpiä */
+.x-hifi .main { gap:0 }
+.x-hifi .sec, .x-hifi .qsec { gap:20px;padding:40px 0;border-top:1px solid var(--ln) }
+.x-hifi .sec > .lab, .x-hifi .qsec > .lab { margin-bottom:18px }
+
+/* Näytä kaikki: koko sarakkeen levyinen rajattu painike, nuoli oikeassa reunassa */
+.x-hifi summary.more { min-height:48px;border:1.5px solid var(--ln);border-radius:4px;background:var(--bg);font-size:16px;font-weight:500;
+  justify-content:space-between;padding:0 18px;transition:background-color .15s ease-out, border-color .15s ease-out }
+.x-hifi summary.more:hover { background:var(--sf);border-color:var(--ln2) }
+.x-hifi summary.more::marker, .x-hifi summary.more::-webkit-details-marker { content:'';display:none }
+.x-hifi summary.more::before { content:'';display:none }
+.x-hifi summary.more::after { content:'';flex:none;width:18px;height:18px;margin-left:12px;background:var(--act);transition:transform .2s var(--ease);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5l5 5 5-5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5l5 5 5-5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat }
+.x-hifi details[open] > summary.more::after { transform:rotate(180deg) }
+.x-hifi .sec:first-child, .x-hifi .qsec:first-child { border-top:0;padding-top:0 }
+.x-hifi .need { padding:28px 0 }
+.x-hifi .row { gap:56px }
+/* Sivupalkki pysyy mukana, mutta sen alareunaan pääsee silloinkin kun se on
+   ruutua korkeampi. */
+.x-hifi .side, .x-hifi .lay > .ysum { max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin }
+.x-hifi .side { gap:16px }
+
+/* Painikkeet Kasken mitoilla: 4 px nurkka, paino 500, tilat peittävänä sävynä */
+.x-hifi .btn, .x-hifi .btn2, .x-hifi .x-add > a.btn, .x-hifi .x-add > a.add {
+  border-radius:4px;font-weight:500;letter-spacing:0;
+  transition:background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out
+}
+.x-hifi .btn { background:var(--act);border:1.5px solid var(--act);color:#fff }
+.x-hifi .btn:hover { background:var(--act2);border-color:var(--act2);color:#fff }
+.x-hifi .btn:active { background:var(--dk);border-color:var(--dk) }
+.x-hifi .btn2, .x-hifi .x-add > a.btn, .x-hifi .x-add > a.add { background:var(--sf2);border:1.5px solid var(--sf2);color:var(--ink) }
+.x-hifi .btn2:hover, .x-hifi .x-add > a.btn:hover, .x-hifi .x-add > a.add:hover { background:#e4e1e0;border-color:#e4e1e0;color:var(--ink) }
+.x-hifi .btn[aria-disabled="true"], .x-hifi .btn2[aria-disabled="true"], .x-hifi .btn:disabled, .x-hifi .btn2:disabled {
+  background:var(--sf2);border-color:var(--sf2);color:var(--mu);cursor:default
+}
+.x-hifi .btn[aria-disabled="true"]:hover, .x-hifi .btn2[aria-disabled="true"]:hover { background:var(--sf2);border-color:var(--sf2);color:var(--mu) }
+
+/* Valintapainikkeet: huone, koko, viimeistely */
+.x-hifi .chip { min-height:44px;padding:0 18px;border:1.5px solid var(--ln);border-radius:4px;background:var(--bg);color:var(--ink);font-size:16px;font-weight:500;
+  transition:background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out }
+.x-hifi .chip:hover { border-color:var(--ln2);background:var(--sf) }
+.x-hifi .chip[aria-pressed="true"] { background:var(--act);border-color:var(--act);color:#fff }
+.x-hifi .chip[aria-pressed="true"]:hover { background:var(--act2);border-color:var(--act2);color:#fff }
+.x-hifi .cl { gap:10px }
+/* Näkymän vaihto (Huoneittain, Taulukkona) ei ole tuotevalinta, joten se ei ota
+   toimintopunaista: yksi ensisijainen toiminto näkymää kohden. */
+.x-hifi .seg .chip.mini[aria-pressed="true"] { background:var(--ink);border-color:var(--ink);color:#fff }
+.x-hifi .seg .chip.mini[aria-pressed="true"]:hover { background:var(--ink2);border-color:var(--ink2);color:#fff }
+/* Vapaat ajat ja valintapainikkeet, jotka eivät ole chippejä */
+.x-hifi.x-view .slot { border:1.5px solid var(--ln);border-radius:4px;transition:background-color .15s ease-out, border-color .15s ease-out }
+.x-hifi.x-view .slot:hover { border-color:var(--ln2);background:var(--sf) }
+.x-hifi.x-view .slot[aria-pressed="true"] { background:var(--act);border-color:var(--act);color:#fff }
+.x-hifi .ck[aria-checked="true"], .x-hifi .ck[aria-pressed="true"] { background:var(--act);border-color:var(--act) }
+.x-hifi input[type="radio"], .x-hifi input[type="checkbox"] { accent-color:var(--act) }
+
+/* Kuvalliset valinnat: jako, värit, mallit, kahvat. Valittu Kasken toimintopunaisella. */
+.x-hifi .mm4, .x-hifi .ccard, .x-hifi .md4, .x-hifi .hc {
+  border:1.5px solid var(--ln);border-radius:6px;background:var(--bg);
+  transition:border-color .15s ease-out, background-color .15s ease-out
+}
+.x-hifi .mm4:hover, .x-hifi .ccard:hover, .x-hifi .md4:hover, .x-hifi .hc:hover { border-color:var(--ln2);background:var(--sf) }
+.x-hifi .mm4[aria-pressed="true"], .x-hifi .ccard[aria-pressed="true"], .x-hifi .md4[aria-pressed="true"], .x-hifi .hc[aria-pressed="true"],
+.x-hifi .mm4[aria-checked="true"], .x-hifi .ccard[aria-checked="true"], .x-hifi .md4[aria-checked="true"], .x-hifi .hc[aria-checked="true"] {
+  border:2.5px solid var(--act);background:var(--tint)
+}
+
+/* Valintakortit: valittu Kasken toimintopunaisella ja vaalealla sävyllä */
+.x-hifi .pc, .x-hifi .big2, .x-hifi .opt2 {
+  border:1.5px solid var(--ln);border-radius:8px;background:var(--bg);
+  transition:border-color .15s ease-out, background-color .15s ease-out, box-shadow .15s ease-out
+}
+.x-hifi .pc:hover, .x-hifi .big2:hover { border-color:var(--ln2);background:var(--sf) }
+.x-hifi .pc[aria-checked="true"], .x-hifi .big2[aria-pressed="true"] { border:2.5px solid var(--act);background:var(--tint) }
+.x-hifi .pc[aria-checked="true"] { padding:17px 19px }
+.x-hifi .pc[aria-checked="true"]:hover, .x-hifi .big2[aria-pressed="true"]:hover { border-color:var(--act);background:var(--tint) }
+.x-hifi .pc-t { font-size:17px;font-weight:600 }
+.x-hifi .pc-d { font-size:15px;line-height:1.45;color:var(--ink2) }
+.x-hifi .pc-p { font-size:16px;font-weight:600 }
+.x-hifi .bdg { font-size:11px;font-weight:600;letter-spacing:.06em;border:1px solid var(--act);color:var(--act);border-radius:3px;padding:2px 8px }
+
+/* Lomakekentät Kasken tavalla: täytetty pohja, reuna vasta hoverissa, fokus punaisella */
+.x-hifi label, .x-hifi legend { font-size:15px;font-weight:600;color:var(--ink) }
+.x-hifi .f { gap:6px }
+.x-hifi .in, .x-hifi .cell, .x-hifi select.x-sel {
+  background:var(--sf2);border:1.5px solid transparent;border-radius:6px;color:var(--ink);
+  transition:border-color .15s ease-out, background-color .15s ease-out, box-shadow .15s ease-out
+}
+.x-hifi .in { min-height:48px;padding:0 14px;font-size:17px }
+.x-hifi .in:hover, .x-hifi .cell:hover { border-color:var(--ln) }
+.x-hifi .in:focus, .x-hifi .cell:focus, .x-hifi select.x-sel:focus { outline:none;border-color:var(--act);background:var(--bg) }
+.x-hifi .in:focus-visible, .x-hifi .cell:focus-visible { outline:none;box-shadow:0 0 0 3px rgba(182,0,34,.16) }
+.x-hifi .in::placeholder { color:var(--mu) }
+.x-hifi textarea.in { padding:12px 14px;min-height:120px }
+.x-hifi .x-stb { min-width:48px;min-height:48px;border:1.5px solid var(--ln);border-radius:6px;background:var(--bg);transition:border-color .15s ease-out, background-color .15s ease-out }
+.x-hifi .x-stb:hover { border-color:var(--ln2);background:var(--sf) }
+
+/* Virhetila: Kasken toimintopunainen ja huutomerkki, jotta väri ei ole ainoa merkki */
+.x-hifi .in[aria-invalid="true"], .x-hifi .x-view .in[aria-invalid="true"] { border-color:var(--act);border-width:2px;background:var(--bg) }
+.x-hifi .x-ferr, .x-hifi .x-err, .x-hifi .x-karmi .x-err, .x-hifi .x-sendst:not(.x-ok), .x-hifi .x-take-st.x-bad, .x-hifi .x-perr {
+  color:var(--act);font-weight:600;display:flex;gap:8px;align-items:flex-start
+}
+.x-hifi .x-ferr::before, .x-hifi .x-err::before, .x-hifi .x-sendst:not(.x-ok)::before, .x-hifi .x-take-st.x-bad::before {
+  content:'!';flex:none;width:18px;height:18px;border-radius:50%;background:var(--act);color:#fff;
+  font-size:12px;font-weight:700;line-height:18px;text-align:center;margin-top:2px
+}
+.x-hifi .x-sendst.x-ok, .x-hifi .x-take-st.x-ok { color:var(--ink);font-weight:600;display:block }
+
+/* Yhteenveto ja hinta: yksi kehys, ei kehystä kehyksen sisällä */
+.x-hifi .ysum { background:var(--bg);border:1.5px solid var(--ln);border-radius:8px;padding:24px 26px;box-sizing:border-box }
+.x-hifi .pn { background:var(--sf);border:0;border-radius:8px;padding:28px;box-sizing:border-box }
+.x-hifi .pn .opt2, .x-hifi .ysum .opt2, .x-hifi .pn .bx, .x-hifi .ysum .bx,
+.x-hifi .pn .card, .x-hifi .ysum .card { border:0;border-radius:0;background:transparent;padding:0 }
+.x-hifi .pn .opt2, .x-hifi .ysum .opt2 { gap:10px }
+.x-hifi .ysum .tot .v, .x-hifi .big { font-size:40px;line-height:1.05;font-weight:600;letter-spacing:-.02em }
+.x-hifi .ysum .tot { border-top:1.5px solid var(--ln);padding-top:14px }
+.x-hifi .sum { font-size:15px;gap:8px 16px }
+.x-hifi .sum dt { color:var(--mu) }
+.x-hifi .routes { border-top:1.5px solid var(--ln);padding-top:16px;gap:18px }
+.x-hifi .bx, .x-hifi .card { border:1.5px solid var(--ln);border-radius:8px }
+.x-hifi .svc { border:1.5px solid var(--ln);border-radius:8px;background:var(--bg) }
+
+/* Rivit ja taulukot: kevyemmät viivat, selkeämmät otsikot */
+.x-hifi .it, .x-hifi .cr, .x-hifi .rad, .x-hifi .orow { border-top-color:var(--ln) }
+.x-hifi .tb { font-size:15px }
+.x-hifi .tb th { font-size:12px;letter-spacing:.06em;color:var(--mu);border-bottom:1.5px solid var(--ink);padding-bottom:12px }
+.x-hifi .stepper { border:1.5px solid var(--ln);border-radius:6px }
+.x-hifi .stepper button { transition:background-color .15s ease-out }
+.x-hifi .stepper button:hover { background:var(--sf) }
+.x-hifi .sw-t { background:var(--ln2);transition:background-color .18s var(--ease) }
+.x-hifi .sw[aria-checked="true"] .sw-t { background:var(--act) }
+.x-hifi .sw-k { transition:transform .18s var(--ease) }
+.x-hifi .navb { border-top:1px solid var(--ln);padding-top:32px;margin-top:8px }
+
+/* Pienet merkinnät: yläotsikko Kasken punaisella, suositusmerkintä rajattuna */
+.x-hifi .eb { font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--act) }
+.x-hifi .ck { border-radius:4px }
+.x-hifi .ck[aria-checked="true"], .x-hifi .ck[aria-checked="mixed"] { background:var(--act);border-color:var(--act);color:#fff }
+.x-hifi .x-what, .x-hifi .x-lkb { text-decoration-color:var(--act);text-underline-offset:3px }
+.x-hifi .x-what:hover, .x-hifi .x-lkb:hover { color:var(--act) }
+.x-hifi .x-whatp { border:0;background:var(--sf);border-radius:8px;padding:16px 18px }
+
+/* Ohjesarake: vaalea pyöristetty tausta ilman reunaa, sama joka näkymässä */
+.x-hifi .oh { background:var(--sf);border:0;border-radius:8px }
+.x-hifi .oh-h { font-weight:600;font-size:16px }
+.x-hifi .mxb { border-radius:8px }
+
+/* Liike vain sen verran, että tilanvaihto näkyy */
+@media (prefers-reduced-motion: reduce) { .x-hifi *, .x-hifi *::after, .x-hifi *::before { transition:none !important;animation:none !important } }
+
+/* Mobiili: isommat kosketusalueet, tiiviimpi rytmi. Tarkempi valitsin kuin mobile.css. */
+@media (max-width: 767px) {
+  .x-view.x-hifi .c { padding:0 16px }
+  .x-view.x-hifi .pg { padding-top:24px;padding-bottom:56px }
+  .x-view.x-hifi h1 { font-size:30px;line-height:1.14 }
+  .x-view.x-hifi h2, .x-view.x-hifi .t3 { font-size:20px }
+  .x-view.x-hifi .sec, .x-view.x-hifi .qsec { grid-template-columns:minmax(0,1fr);gap:14px;padding:28px 0 }
+  .x-view.x-hifi .lab { position:static }
+  .x-view.x-hifi .row { gap:40px }
+  .x-view.x-hifi .chip { min-height:48px;padding:0 16px }
+  .x-view.x-hifi .in { min-height:52px }
+  .x-view.x-hifi .x-stb { min-width:52px;min-height:52px }
+  .x-view.x-hifi .stp ol { padding:0 16px;gap:16px;min-height:56px }
+  .x-view.x-hifi header.top .c { padding-top:10px;padding-bottom:10px;gap:10px 16px }
+  .x-view.x-hifi header.top .nav { gap:22px;order:3;width:100%;overflow-x:auto;padding-bottom:2px }
+  .x-view.x-hifi header.top .nav a { font-size:15px;min-width:44px;justify-content:center }
+  .x-view.x-hifi .side, .x-view.x-hifi .lay > .ysum { max-height:none;overflow:visible }
+  .x-view.x-hifi .ysum, .x-view.x-hifi .pn { padding:20px }
+  .x-view.x-hifi .ysum .tot .v, .x-view.x-hifi .big { font-size:34px }
+  .x-view.x-hifi .navb { padding-top:24px }
+  body.x-hifi-on:not(.x-tbon) .x-mbar { background:#fff;border-top:1.5px solid #ddd8d7;font-family:'Ciutadella', system-ui, -apple-system, sans-serif }
+  body.x-hifi-on:not(.x-tbon) .x-mbar .l { color:#6b6766 }
+  body.x-hifi-on:not(.x-tbon) .x-mbar .v { font-weight:600;font-variant-numeric:tabular-nums lining-nums }
+  body.x-hifi-on:not(.x-tbon) .x-mbar .btn { background:#b60022;border-color:#b60022;color:#fff;border-radius:4px;font-weight:500;min-height:48px }
+  body.x-hifi-on:not(.x-tbon) .x-mbar .btn:hover { background:#8f001b;border-color:#8f001b }
+  body.x-hifi-on:not(.x-tbon) .x-mbar .btn2, body.x-hifi-on:not(.x-tbon) .x-mrow2 a.x-mback { border-radius:4px;font-weight:500;border:1.5px solid #ddd8d7;background:#fff;color:#111010 }
+  body.x-hifi-on:not(.x-tbon) .x-mchip { border:1.5px solid #ddd8d7;border-radius:6px }
+}
 
 /* mobiili */
 .x-mbar { display:none }
@@ -8664,6 +8915,40 @@ renderGlass29(); renderK210();
   };
   D.body.classList.toggle('x-tbon', RAK.indexOf(typeof current !== 'undefined' ? current : '') >= 0);
 })();
+/* Kierros 31: hi-fi koko polulle. Kytkee x-hifi-kerroksen kaikkiin näkymiin, vaihtaa Kasken logon
+   kaikkiin yläpalkkeihin ja merkitsee nykyisen osion päävalikkoon. Rakenne ja tekstit ennallaan. */
+(function () {
+  var OVI = { 'v-ovi': 1, 'v-ovi-ominaisuudet': 1, 'v-ovi-lisavarusteet': 1 };
+  /* Mobiilin kiinteä alapalkki on bodyn lapsi, joten se tarvitsee oman merkin */
+  D.body.classList.add('x-hifi-on');
+  $$('.x-view').forEach(function (v) {
+    /* Räätälöintialustan näkymät ovat talotehtaan omassa ilmeessä (x-tb), eivät Kasken */
+    if (v.id.indexOf('v-ra-') === 0) return;
+    v.classList.add('x-hifi');
+    /* Kasken logo tekstilogon tilalle, sama merkki kuin tuotesivulla */
+    $$('header.top .logo', v).forEach(function (a) {
+      if (a.querySelector('svg')) return;
+      a.innerHTML = typeof LOGO27 === 'string' ? LOGO27 : a.textContent;
+      a.classList.add('x-logo');
+    });
+    /* Nykyinen osio päävalikossa, jotta ostaja näkee missä hän on */
+    var want = OVI[v.id] ? 'Ovet' : 'Ikkunat';
+    $$('header.top .nav a', v).forEach(function (a) {
+      if (a.textContent.trim() === want) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+  });
+})();
+/* Sivupaneelin pääpainike seuraa sivun alareunan painikkeen tilaa, jotta se ei näytä
+   käytettävältä silloin kun mitään ei ole vielä valittu. */
+var _reaR31 = renderEditAside;
+renderEditAside = function () {
+  _reaR31();
+  if (!editAside || !editAside._nb) return;
+  if (editAside._nb.getAttribute('aria-disabled') === 'true') editAside.setAttribute('aria-disabled', 'true');
+  else editAside.removeAttribute('aria-disabled');
+};
+renderEditAside();
 })();
 
 route();
