@@ -1331,15 +1331,23 @@ body.x-tbon .x-mbar .btn {
   --sf:#f7f5f4;--sf2:#f0efee;--phc:#e6e3e2;--ln:#ddd8d7;--ln2:#a5a7a8;
   --red:#e4002b;--act:#b60022;--act2:#8f001b;--dk:#5b0011;--dkst:#44000c;--tint:#fbf4f5;
   --hd:'Ciutadella Slab', 'Roboto Slab', Georgia, serif;
+  /* Kasken omat otsikkoportaat (GDS): heading-m, heading-xs ja heading-xxs */
+  --k-h-m:clamp(2em, 2em + 0.375 * (100vw - 23.4375em)/64.0625, 2.375em);
+  --k-h-xs:24px;
+  --k-h-xxs:18px;
   --ease:cubic-bezier(.22,1,.36,1);
+  /* Kasken body-m ja body-s. Otsikkoportaat ovat em-pohjaisia, joten ne skaalautuvat
+     oikein vasta kun leipatekstin koko seuraa samaa clampia kuin Kasken sivustolla. */
+  --k-body-m:clamp(15px, 15px + 2 * (100vw - 375px)/1025, 17px);
+  --k-body-s:clamp(13px, 13px + 2 * (100vw - 375px)/1025, 15px);
   font-family:'Ciutadella', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size:17px;line-height:1.5;color:var(--ink);background:var(--bg);
+  font-size:var(--k-body-m);line-height:1.5;color:var(--ink);background:var(--bg);
   font-feature-settings:'kern';-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale
 }
 .x-hifi .c { max-width:1344px;padding:0 32px }
 .x-hifi .pg { padding-top:40px;padding-bottom:112px }
 .x-hifi .num, .x-hifi .big, .x-hifi .v, .x-hifi .p, .x-hifi .sum dd, .x-hifi .cell, .x-hifi .in { font-variant-numeric:tabular-nums lining-nums }
-.x-hifi .sm { font-size:15px;line-height:1.5 }
+.x-hifi .sm { font-size:var(--k-body-s);line-height:1.5 }
 .x-hifi .b { font-weight:600 }
 .x-hifi .mu { color:var(--mu) }
 .x-hifi a { color:inherit;text-underline-offset:3px }
@@ -1386,9 +1394,9 @@ body.x-tbon .x-mbar .btn {
 .x-hifi .stp li.done a:hover { color:var(--act);text-decoration-color:var(--act) }
 
 /* Otsikot: Kasken slab pääotsikossa ja osio-otsikoissa, sans alaotsikoissa */
-.x-hifi h1 { font-family:var(--hd);font-size:40px;line-height:1.1;font-weight:300;letter-spacing:-.015em;color:var(--ink) }
-.x-hifi h2, .x-hifi .t3 { font-family:var(--hd);font-size:22px;line-height:1.25;font-weight:400;letter-spacing:-.005em }
-.x-hifi h3, .x-hifi .need-h { font-family:inherit;font-size:17px;line-height:1.35;font-weight:600;letter-spacing:0 }
+.x-hifi h1 { font-family:var(--hd);font-size:var(--k-h-m);line-height:1.2;font-weight:300;letter-spacing:-.01em;color:var(--ink) }
+.x-hifi h2, .x-hifi .t3 { font-family:var(--hd);font-size:var(--k-h-xs);line-height:1.2;font-weight:400;letter-spacing:-.01em }
+.x-hifi h3, .x-hifi .need-h { font-family:inherit;font-size:var(--k-h-xxs);line-height:1.35;font-weight:600;letter-spacing:0 }
 .x-hifi .lab { gap:6px }
 .x-hifi .lab p.sm { color:var(--mu);max-width:62ch }
 .x-hifi .s8 > p:not(.sm), .x-hifi .main > .s8 > p { max-width:66ch;color:var(--ink2) }
@@ -1547,8 +1555,6 @@ body.x-tbon .x-mbar .btn {
 @media (max-width: 767px) {
   .x-view.x-hifi .c { padding:0 16px }
   .x-view.x-hifi .pg { padding-top:24px;padding-bottom:56px }
-  .x-view.x-hifi h1 { font-size:30px;line-height:1.14 }
-  .x-view.x-hifi h2, .x-view.x-hifi .t3 { font-size:20px }
   .x-view.x-hifi .sec, .x-view.x-hifi .qsec { grid-template-columns:minmax(0,1fr);gap:14px;padding:28px 0 }
   .x-view.x-hifi .lab { position:static }
   .x-view.x-hifi .row { gap:40px }
