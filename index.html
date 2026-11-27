@@ -1246,9 +1246,11 @@ select.x-sel[data-pro="hela"] { width:100%;max-width:none }
 .x-ramaker { margin:0 }
 @media (min-width: 768px) {
   .it.x-rait { grid-template-columns:72px minmax(0,1fr) 150px }
+  .it.x-rait.itb { grid-template-columns:24px 72px minmax(0,1fr) 150px }
 }
 @media (max-width: 767px) {
   .it.x-rait { grid-template-areas:"img txt txt" "img p p" }
+  .it.x-rait.itb { grid-template-columns:24px 56px minmax(0,1fr);grid-template-areas:"ck img txt" "ck img p" }
   .it.x-rait > .it-p { text-align:left;margin-top:2px }
 }
 .x-rait .it-p.mu { font-weight:500 }
@@ -8306,6 +8308,73 @@ renderGlass29(); renderK210();
 
   var roomsEl = V.querySelector('.x-rarooms');
 
+  /* ---------- massamuokkaus: ostaja muuttaa useaa aukkoa kerralla ----------
+     Sama näkymä ja sama tapa kuin kuluttajan ostoskorissa. Ovet eivät ole mukana,
+     kuten ei kuluttajallakaan. */
+  var SEL = null, massOn = false, massSnap = null;
+  var hhEl = V.querySelector('.hh');
+  var massLink = D.createElement('a');
+  massLink.className = 'lk x-ramass';
+  massLink.href = '#ra-tarjous';
+  massLink.textContent = 'Muokkaa useaa ikkunaa kerralla';
+  if (hhEl) hhEl.appendChild(massLink);
+  var selbar = WH.querySelector('.selbar') ? WH.querySelector('.selbar').cloneNode(true) : null;
+  if (selbar && hhEl) {
+    selbar.classList.add('x-raselbar');
+    selbar.hidden = true;
+    hhEl.parentNode.insertBefore(selbar, hhEl.nextSibling);
+    var sbGo = selbar.querySelector('a.btn'), sbCancel = selbar.querySelector('a.lk');
+    if (sbGo) { sbGo.setAttribute('href', '#muokkaa'); sbGo.className = 'btn bs x-ramassgo'; }
+    if (sbCancel) { sbCancel.setAttribute('href', '#ra-tarjous'); sbCancel.className = 'lk sm x-ramasscancel'; }
+  }
+  var massBanner = WH.querySelector('.banner') ? WH.querySelector('.banner').cloneNode(true) : null;
+  if (massBanner && hhEl) {
+    massBanner.classList.add('x-ramassb');
+    massBanner.hidden = true;
+    var mbUndo = massBanner.querySelector('a.btn2');
+    if (mbUndo) { mbUndo.setAttribute('href', '#ra-tarjous'); mbUndo.className = 'btn2 bs x-ramassundo'; mbUndo.textContent = 'Peru muutos'; }
+    hhEl.parentNode.insertBefore(massBanner, selbar ? selbar.nextSibling : hhEl.nextSibling);
+  }
+
+  function winRowsRa() { return RW.filter(function (r) { return !r.isDoor; }); }
+  function selIds() { return SEL ? Object.keys(SEL).filter(function (k) { return SEL[k]; }) : []; }
+  function snapTake() { return RW.map(function (r) { return r.isDoor ? copy(r.dsnap) : copy(r.cfg); }); }
+  function snapPut(sn) { RW.forEach(function (r, i) { if (r.isDoor) r.dsnap = sn[i]; else r.cfg = sn[i]; }); }
+
+  function startMass() {
+    var ids = selIds();
+    if (!ids.length) return;
+    hold();
+    massSnap = { rows: snapTake(), ids: ids };
+    var secs = {}, out = [];
+    ids.forEach(function (id) {
+      var r = find(id); if (!r || r.isDoor) return;
+      if (!secs[r.room]) { secs[r.room] = { id: 'ras' + out.length, room: roomIdx(r.room), rows: [] }; out.push(secs[r.room]); }
+      secs[r.room].rows.push({ id: id, cfg: copy(r.cfg || r.base), qty: 1 });
+    });
+    if (!out.length) return;
+    hanke = out;
+    committed = true; editing = null; target = null;
+    massOn = true;
+    openEdit('all');
+  }
+
+  function massWriteBack() {
+    hanke.forEach(function (s) {
+      s.rows.forEach(function (row) {
+        var r = find(row.id);
+        if (r && !r.isDoor) r.cfg = winLook(row.cfg) === winLook(r.base) ? null : copy(row.cfg);
+      });
+    });
+  }
+
+  var _applyEdit = applyEdit;
+  applyEdit = function () {
+    var ok = _applyEdit();
+    if (ok && massOn) massWriteBack();
+    return ok;
+  };
+
   function rowEl2(r) {
     var el = rowTpl.cloneNode(true);
     el.className = 'it x-rait';
@@ -8360,6 +8429,19 @@ renderGlass29(); renderK210();
       }
     }
     if (pe) { var pt = deltaTxt(r); pe.textContent = pt; pe.classList.toggle('mu', pt === 'Sisältyy'); }
+    if (SEL && typeof ckTpl !== 'undefined' && ckTpl) {
+      el.classList.add('itb');
+      if (r.isDoor) {
+        var gap = D.createElement('span'); gap.className = 'ck-gap'; gap.setAttribute('aria-hidden', 'true');
+        el.insertBefore(gap, el.firstChild);
+      } else {
+        var ck = ckTpl.cloneNode(true);
+        ck.setAttribute('aria-checked', SEL[r.id] ? 'true' : 'false');
+        ck.setAttribute('aria-label', 'Valitse ' + label(r));
+        ck.setAttribute('data-rack', r.id);
+        el.insertBefore(ck, el.firstChild);
+      }
+    }
     return el;
   }
 
@@ -8394,6 +8476,32 @@ renderGlass29(); renderK210();
       list.forEach(function (r) { if (r.isDoor) nd++; else nw++; sec.appendChild(rowEl2(r)); });
       roomsEl.appendChild(sec);
     });
+    /* Valintatila ja massamuokkauksen palkit */
+    var nSelectable = winRowsRa().length;
+    if (massLink) { massLink.hidden = !!SEL || nSelectable < 2; }
+    if (selbar) {
+      selbar.hidden = !SEL;
+      if (SEL) {
+        var nsel = selIds().length, all = selbar.querySelector('.ck'), cnt = selbar.querySelector('.grow > .sm.b'), go2 = selbar.querySelector('.x-ramassgo');
+        if (all) all.setAttribute('aria-checked', nsel && nsel === nSelectable ? 'true' : (nsel ? 'mixed' : 'false'));
+        if (cnt) { cnt.textContent = nsel === 1 ? '1 ikkuna valittu' : nsel + ' ikkunaa valittu'; cnt.hidden = !nsel; }
+        if (go2) go2.hidden = !nsel;
+        var empty = selbar.querySelector('.grow > .sm:not(.b)');
+        if (empty) empty.hidden = !!nsel;
+      }
+    }
+    if (massBanner) {
+      massBanner.hidden = !lastMass || !massSnap;
+      var bp = massBanner.querySelector('p');
+      if (!massBanner.hidden && bp && lastMass) {
+        bp.textContent = '';
+        var bb = D.createElement('span'); bb.className = 'b';
+        bb.textContent = 'Muutit ' + (lastMass.n === 1 ? '1 ikkunan' : lastMass.n + ' ikkunaa') + ':';
+        bp.appendChild(bb);
+        bp.appendChild(D.createTextNode(' ' + lastMass.text + ', ' + lastMass.d + '.'));
+      }
+    }
+
     var ws = V.querySelector('.x-rawin span'), dr = V.querySelector('.x-rador'), ds = dr ? dr.querySelector('span') : null;
     if (ws) ws.textContent = 'Ikkunat, ' + nw + ' kpl';
     if (ds) { ds.textContent = 'Ovet, ' + nd + ' kpl'; dr.hidden = !nd; }
@@ -8609,6 +8717,20 @@ renderGlass29(); renderK210();
 
   function paint() {
     var k = typeof current !== 'undefined' ? current : null;
+    /* Massamuokkaus talon aukoille: sama näkymä kuin kuluttajalla, oma kehys. */
+    var vm = VIEW[K5];
+    if (vm) {
+      var mMine = massOn && k === K5, bx = ctxEl(vm);
+      hideSel(vm, ['header.top .nav', 'header.top .hum', '.modebar', '.x-apsw'], mMine);
+      if (bx) {
+        bx.hidden = !mMine;
+        if (mMine) {
+          var nm = massSnap ? massSnap.ids.length : 0;
+          setText($('.x-racxt', bx), nm === 1 ? 'Muokkaat yhtä talosi aukkoa' : 'Muokkaat ' + nm + ' talosi aukkoa');
+          setText($('.x-racxi', bx), 'Muutos koskee kaikkia valitsemiasi aukkoja. Näet hinnan muutoksen oikealla.');
+        } else { setText($('.x-racxt', bx), null); setText($('.x-racxi', bx), null); }
+      }
+    }
     var on = !!active && allCfg().indexOf(k) >= 0;
     apply(on, k);
     if (on) {
@@ -8671,6 +8793,31 @@ renderGlass29(); renderK210();
       }
       return;
     }
+    if (V.contains(e.target)) {
+      if (e.target.closest('.x-ramass')) { e.preventDefault(); SEL = {}; lastMass = null; massSnap = null; raRender(); return; }
+      if (e.target.closest('.x-ramasscancel')) { e.preventDefault(); SEL = null; raRender(); return; }
+      if (e.target.closest('.x-ramassgo')) { e.preventDefault(); startMass(); return; }
+      if (e.target.closest('.x-ramassundo')) {
+        e.preventDefault();
+        if (massSnap) { snapPut(massSnap.rows); massSnap = null; }
+        lastMass = null; raRender(); return;
+      }
+      var ck = e.target.closest('[data-rack]');
+      if (ck) {
+        e.preventDefault();
+        var cid = ck.getAttribute('data-rack');
+        SEL = SEL || {}; SEL[cid] = !SEL[cid];
+        raRender(); return;
+      }
+      var ckAll = selbar && selbar.contains(e.target) ? e.target.closest('.ck') : null;
+      if (ckAll) {
+        e.preventDefault();
+        var on = selIds().length < winRowsRa().length;
+        SEL = {};
+        if (on) winRowsRa().forEach(function (r) { SEL[r.id] = true; });
+        raRender(); return;
+      }
+    }
     var un = e.target.closest('.x-raundo');
     if (un && V.contains(un)) {
       e.preventDefault();
@@ -8692,6 +8839,15 @@ renderGlass29(); renderK210();
 
   var _show = show;
   show = function (k) {
+    /* Massamuokkaus palaa talon valintoihin, ei kuluttajan ostoskoriin. */
+    if (massOn && k !== K5) {
+      massOn = false; SEL = null; release();
+      if (k === K4) {
+        history.replaceState(null, '', '#ra-tarjous');
+        _show('ra-tarjous'); paint(); raRender();
+        return;
+      }
+    }
     var inCfg = allCfg().indexOf(k) >= 0;
     if (active && inCfg) save();
     if (!inCfg && RAKEYS.indexOf(k) < 0) { active = null; release(); }
@@ -8955,6 +9111,32 @@ renderEditAside = function () {
   else editAside.removeAttribute('aria-disabled');
 };
 renderEditAside();
+/* Kierros 33: taulukkonäkymä pois 27.11.2026 (Ollin linjaus: ei tarvita nyt eikä jatkossa).
+   Ostoskori on aina huoneittain, myös ammattilaisella. Näkymän vaihtokytkin poistetaan
+   molemmista koreista, ja osoite #ap-hanke ohjataan huonenäkymään. */
+(function () {
+  if (typeof WH === 'undefined' || !WH) return;
+  var APH = VIEW['ap-hanke'] || null;
+
+  [WH, APH].forEach(function (v) {
+    if (!v) return;
+    var hh = v.querySelector('.hh');
+    if (!hh) return;
+    $$('.seg', hh).forEach(function (s) { s.parentNode.removeChild(s); });
+  });
+
+  /* Taulukkoon ei pääse enää mistään, joten sen oma paluulippu ei voi jäädä päälle. */
+  var _showT = show;
+  show = function (k) {
+    if (typeof toTable !== 'undefined') toTable = false;
+    if (k === 'ap-hanke') {
+      history.replaceState(null, '', '#' + K4);
+      k = K4;
+    }
+    _showT(k);
+  };
+  if (location.hash === '#ap-hanke') { history.replaceState(null, '', '#' + K4); }
+})();
 })();
 
 route();
@@ -9133,7 +9315,7 @@ D.addEventListener('keydown', function (e) {
     if (sb) {
       var cnt = sb.querySelector('.grow > .sm.b:not([hidden])'), tv0 = v.querySelector('.ysum .tot .v');
       big = cnt || sb; target = sb.querySelector('a.btn'); backT = sb.querySelector('a.lk');
-      var fr0 = v.querySelector('.ysum .x-freight:not([hidden]) .num'); lab = fr0 ? 'Valittu, yhteensä rahteineen ' + fr0.textContent.trim() : (tv0 ? 'Valittu, ostoskori yhteensä ' + tv0.textContent.trim() : 'Valittu');
+      var fr0 = v.querySelector('.ysum .x-freight:not([hidden]) .num'); lab = fr0 ? 'Valittu, yhteensä rahteineen ' + fr0.textContent.trim() : (tv0 ? (v.id === 'v-ra-tarjous' ? 'Valittu, lisät yhteensä ' : 'Valittu, ostoskori yhteensä ') + tv0.textContent.trim() : 'Valittu');
       val = cnt ? cnt.textContent.trim().replace(/ valittu$/, '') : 'Ei vielä valintoja';
       t = target ? target.textContent.trim() : '';
     } else if (ys) {
