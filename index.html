@@ -7526,7 +7526,7 @@ var drSec = null, drList = null, drMuu = null, drNote = null, drErr = null, drSi
   if (!WD || !door) return;
   var first = $$('section.sec', WD).filter(function (s) { return !s.closest('aside'); })[0]; if (!first) return;
   drSec = D.createElement('section'); drSec.className = 'sec x-droom'; drSec.setAttribute('aria-labelledby', 's-droom');
-  drSec.innerHTML = '<div class="lab"><h2 id="s-droom" class="t3">Huone</h2><p class="sm mu">Mihin huoneeseen ovi tulee? Ostoskorissa ovi näkyy tämän huoneen kohdalla.</p></div>'
+  drSec.innerHTML = '<div class="lab"><h2 id="s-droom" class="t3">Huone</h2><p class="sm mu">Mihin huoneeseen ovi tulee?</p></div>'
     + '<div class="s12"><div class="cl" role="group" aria-labelledby="s-droom"></div>'
     + '<div class="f x-muu x-dmuu" hidden><label for="x-dmuu">Huoneen nimi</label><input id="x-dmuu" class="in" type="text" maxlength="30" autocomplete="off" placeholder="esim. Kuisti" aria-describedby="x-dmuu-v"><p id="x-dmuu-v" class="sm mu">Nimi näkyy ostoskorissa ja tilauksessa.</p></div>'
     + '<p class="sm x-dnote" role="status" hidden></p><p class="x-err" role="alert" hidden>Valitse huone ennen kuin jatkat.</p></div>';
