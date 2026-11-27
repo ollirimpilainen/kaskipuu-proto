@@ -1322,6 +1322,47 @@ body.x-tbon .x-mbar .btn {
   background:var(--tb-ink,#262626);border-color:var(--tb-ink,#262626);color:#fff;
   border-radius:var(--tb-r,2px);letter-spacing:.5px;font-weight:500
 }
+
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
 /* Kierros 31: hi-fi koko polulle. Kierroksen 27 x-hifi-kerros laajennettu tuotesivulta
    kaikkiin näkymiin: Kasken fontit ja värit, typografinen hierarkia, tilat ja kosketusalueet.
    Tuotesivun omat säännöt (#v-tuote.x-hifi) ovat tarkempia ja voittavat, joten se pysyy ennallaan. */
@@ -8560,8 +8601,10 @@ renderGlass29(); renderK210();
   var HIDE_W = ['section[aria-labelledby="s-huo"]', 'section[aria-labelledby="s-kok"]', 'section[aria-labelledby="s-wkarmi"]'];
   var HIDE_D = ['section[aria-labelledby="s-droom"]', 'section[aria-labelledby="s-kok-ovi"]',
     'section[aria-labelledby="s-karmi"]', 'section[aria-labelledby="s-lev"]'];
+  /* Kasken oma kuluttajapalvelu ei kuulu talotehtaan ostajalle: hänen yhteyshenkilönsä
+     on talotehtaalla, ja se näkyy talosi valinnoissa. */
   var HIDE_ALL = ['.x-inst', 'section[aria-labelledby="g-itse"]', 'section[aria-labelledby^="g-itse-"]',
-    '.modebar', '.x-apsw', 'header.top .nav', 'header.top .hum'];
+    '.modebar', '.x-apsw', 'header.top .nav', 'header.top .hum', 'aside .help'];
   var boxes = {};
 
   function allCfg() { return CKW.concat(CKD); }
@@ -8721,7 +8764,8 @@ renderGlass29(); renderK210();
     var vm = VIEW[K5];
     if (vm) {
       var mMine = massOn && k === K5, bx = ctxEl(vm);
-      hideSel(vm, ['header.top .nav', 'header.top .hum', '.modebar', '.x-apsw'], mMine);
+      hideSel(vm, ['header.top .nav', 'header.top .hum', '.modebar', '.x-apsw', 'aside .help',
+        'a.lk[href="#' + K4 + '"]'], mMine);
       if (bx) {
         bx.hidden = !mMine;
         if (mMine) {
@@ -8926,8 +8970,16 @@ renderGlass29(); renderK210();
   }
 
   /* ---------- värit ja fontit muuttujiksi ---------- */
+  /* Hi-fi-kerros asettaa proton polettimuuttujat sisempään kääreeseen (.x-hifi > .w),
+     joten brändin arvot on asetettava samaan paikkaan, muuten ne jäävät alle. */
+  function tokenEls(v) {
+    var w = v.querySelector(':scope > .w');
+    return w ? [v, w] : [v];
+  }
+
   function tokens(v) {
-    var c = TB.varit, f = TB.fontit, s = v.style;
+    var c = TB.varit, f = TB.fontit;
+    var s = { setProperty: function (p, val) { tokenEls(v).forEach(function (el) { el.style.setProperty(p, val); }); } };
     s.setProperty('--tb-ink', c.ink);
     s.setProperty('--tb-inkh', c.inkHover);
     s.setProperty('--tb-mu', c.mu);
@@ -8951,6 +9003,12 @@ renderGlass29(); renderK210();
     s.setProperty('--bg', c.sivu);
     s.setProperty('--act', c.ink);
     s.setProperty('--act2', c.inkHover);
+    s.setProperty('--dk', c.ink2);
+    /* Kasken punaiset korostukset talotehtaan omiin sävyihin: valitun kortin pohja,
+       linkkien korostus ja painikkeen painallus. */
+    s.setProperty('--tint', c.lampo);
+    s.setProperty('--red', c.ink);
+    s.setProperty('--dkst', c.ink2);
     s.setProperty('--hd', f.otsikko);
     v.classList.add('x-tb');
     if (f.otsikkoVersaalit) v.classList.add('x-tbvers');
@@ -8970,6 +9028,13 @@ renderGlass29(); renderK210();
   function topbar(v) {
     var lg = v.querySelector('header.top .logo');
     if (lg && !lg.classList.contains('x-tblogo')) {
+      if (!lg.hasAttribute('data-tb0')) lg.setAttribute('data-tb0', lg.innerHTML);
+      /* Logo on talotehtaan, joten myös sen saavutettava nimi ja linkki ovat talotehtaan:
+         ostaja ei saa päätyä siitä Kasken etusivulle kesken valinnan. */
+      if (lg.hasAttribute('aria-label') && !lg.hasAttribute('data-tb0-al')) lg.setAttribute('data-tb0-al', lg.getAttribute('aria-label'));
+      if (lg.hasAttribute('href') && !lg.hasAttribute('data-tb0-h')) lg.setAttribute('data-tb0-h', lg.getAttribute('href'));
+      lg.setAttribute('aria-label', TB.nimi + ', talosi valinnat');
+      if (lg.hasAttribute('href')) lg.setAttribute('href', '#ra-tarjous');
       lg.classList.add('x-tblogo');
       lg.textContent = '';
       if (TB.logo.svg) {
@@ -9047,6 +9112,42 @@ renderGlass29(); renderK210();
     if (help) plan.insertBefore(sec, help); else plan.appendChild(sec);
   }
 
+  /* ---------- muokkaus ja aukon konfigurointi kuuluvat samaan kehykseen ----------
+     Ostaja ei poistu talotehtaan maailmasta kesken valinnan, joten myös muokkausnäkymä
+     ja aukon konfigurointi saavat talotehtaan ilmeen silloin, kun ostaja on niissä.
+     Tunnus on räätälöintialustan oma kontekstilaatikko .x-racx: se on näkyvissä vain
+     silloin, kun näkymään tultiin ostajan polulta. Kuluttajalle samat näkymät pysyvät
+     Kasken näköisinä, koska laatikko on silloin piilossa. (Kierros 33) */
+  var FLOW = ['rakenne', 'ominaisuudet', 'lisavarusteet', 'ovi', 'ovi-ominaisuudet', 'ovi-lisavarusteet', 'muokkaa'];
+  var TOKENS = ['--tb-ink', '--tb-inkh', '--tb-mu', '--tb-sivu', '--tb-palkki', '--tb-viiva', '--tb-pinta',
+    '--tb-lampo', '--tb-r', '--tb-font', '--tb-disp', '--tb-serif', '--tb-logow', '--tb-kaski',
+    '--ink', '--ink2', '--mu', '--ln', '--sf', '--bg', '--act', '--act2', '--dk', '--tint', '--red', '--dkst', '--hd'];
+
+  function inFlow(v) { var b = v.querySelector('.x-racx'); return !!b && !b.hidden; }
+
+  function brandOff(v) {
+    if (!v.classList.contains('x-tb')) return;
+    tokenEls(v).forEach(function (el) { TOKENS.forEach(function (p) { el.style.removeProperty(p); }); });
+    v.classList.remove('x-tb', 'x-tbvers');
+    var lg = v.querySelector('header.top .logo');
+    if (lg && lg.hasAttribute('data-tb0')) {
+      lg.innerHTML = lg.getAttribute('data-tb0');
+      lg.removeAttribute('data-tb0');
+      if (lg.hasAttribute('data-tb0-al')) { lg.setAttribute('aria-label', lg.getAttribute('data-tb0-al')); lg.removeAttribute('data-tb0-al'); }
+      if (lg.hasAttribute('data-tb0-h')) { lg.setAttribute('href', lg.getAttribute('data-tb0-h')); lg.removeAttribute('data-tb0-h'); }
+      lg.classList.remove('x-tblogo');
+    }
+  }
+
+  function flowOn() {
+    var out = VS.slice();
+    FLOW.forEach(function (k) {
+      var v = VIEW[k]; if (!v) return;
+      if (inFlow(v)) { if (out.indexOf(v) < 0) out.push(v); } else brandOff(v);
+    });
+    return out;
+  }
+
   /* ---------- ajo ---------- */
   var mo = null, MOPT = { childList: true, subtree: true, characterData: true };
 
@@ -9054,8 +9155,15 @@ renderGlass29(); renderK210();
     if (busy) return;
     busy = true;
     if (mo) mo.disconnect();
-    VS.forEach(function (v) { topbar(v); callBtn(v); swap(v); });
-    if (mo) VS.forEach(function (v) { mo.observe(v, MOPT); });
+    var list = flowOn();
+    list.forEach(function (v) { tokens(v); topbar(v); callBtn(v); swap(v); });
+    /* Tarkkaillaan myös niitä näkymiä, jotka eivät juuri nyt ole brändättyjä: muuten
+       kehyksen avautuminen jäisi huomaamatta, eikä ilme palaisi enää päälle. */
+    if (mo) {
+      var watch = list.slice();
+      FLOW.forEach(function (k) { var v = VIEW[k]; if (v && watch.indexOf(v) < 0) watch.push(v); });
+      watch.forEach(function (v) { mo.observe(v, MOPT); });
+    }
     busy = false;
   }
 
@@ -9070,12 +9178,17 @@ renderGlass29(); renderK210();
 
   /* Mobiilin alapalkki kuuluu samaan näkymään, joten sekin saa talotehtaan värin. */
   var _showTb = show;
+  function tbOn(k) {
+    if (RAK.indexOf(k) >= 0) return true;
+    var v = VIEW[k];
+    return !!(v && FLOW.indexOf(k) >= 0 && inFlow(v));
+  }
   show = function (k) {
     _showTb(k);
-    D.body.classList.toggle('x-tbon', RAK.indexOf(k) >= 0);
-    if (RAK.indexOf(k) >= 0) paintBrand();
+    paintBrand();
+    D.body.classList.toggle('x-tbon', tbOn(typeof current !== 'undefined' ? current : k));
   };
-  D.body.classList.toggle('x-tbon', RAK.indexOf(typeof current !== 'undefined' ? current : '') >= 0);
+  D.body.classList.toggle('x-tbon', tbOn(typeof current !== 'undefined' ? current : ''));
 })();
 /* Kierros 31: hi-fi koko polulle. Kytkee x-hifi-kerroksen kaikkiin näkymiin, vaihtaa Kasken logon
    kaikkiin yläpalkkeihin ja merkitsee nykyisen osion päävalikkoon. Rakenne ja tekstit ennallaan. */
