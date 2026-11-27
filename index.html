@@ -1264,6 +1264,62 @@ select.x-sel[data-pro="hela"] { width:100%;max-width:none }
 .x-rahelp > a { margin-top:12px }
 .x-rallist, .x-ravlist { margin:16px 0 }
 .x-raltot { margin-top:16px }
+/* Kierros 32: talotehtaan brändikerros ra-näkymissä.
+   Kaikki värit ja fontit tulevat r32.js:n TB-objektista muuttujina, joten
+   toisen talotehtaan ilme ei vaadi muutoksia tähän tiedostoon. */
+.x-tb, .x-tb > .w { font-family:var(--tb-font);background:var(--tb-sivu) }
+.x-tb header.top { background:var(--tb-palkki);border-bottom:1px solid var(--tb-viiva) }
+.x-tb .x-tblogo { color:var(--tb-ink);letter-spacing:normal;font-weight:400;line-height:1 }
+.x-tb .x-tblogo svg, .x-tb .x-tblogo img { display:block;width:var(--tb-logow,168px);height:auto }
+.x-tb .x-ramaker { color:var(--tb-mu) }
+.x-tb .x-tbkaski { color:var(--tb-kaski);font-weight:700;letter-spacing:.02em }
+
+/* Talotehtaan otsikkotyyli. Pääotsikko jää pienaakkosiin, koska text-transform
+   muuttaa myös innerTextin ja check-tmp.js lukee otsikot sellaisinaan. */
+.x-tbvers h1, .x-tbvers .ysum-h, .x-tbvers .x-tbgal-h {
+  font-family:var(--tb-disp);font-weight:900;letter-spacing:0;color:var(--tb-ink)
+}
+.x-tbvers h1 { font-size:34px;line-height:1.08;letter-spacing:-.01em }
+.x-tbvers .ysum-h, .x-tbvers .x-tbgal-h { font-size:14px;letter-spacing:.06em;text-transform:uppercase }
+
+.x-tb .x-raintro {
+  font-family:var(--tb-serif);font-style:italic;font-size:21px;line-height:1.35;
+  color:var(--tb-ink);max-width:48ch;margin-top:12px
+}
+.x-tb .room2 .t3 { font-family:var(--tb-disp);font-weight:700 }
+
+.x-tb .btn, .x-tb .btn2, .x-tb .ysum, .x-tb .x-rahelp, .x-tb .x-racx { border-radius:var(--tb-r) }
+.x-tb .btn { letter-spacing:.5px;font-weight:500 }
+.x-tb .btn:hover, .x-tb .btn:focus-visible { background:var(--tb-inkh);border-color:var(--tb-inkh) }
+.x-tb .btn2 { letter-spacing:.5px;font-weight:500 }
+.x-tb .btn2:hover { background:var(--tb-ink);color:#fff }
+
+.x-tb .ysum { background:var(--tb-pinta) }
+.x-tb .x-rahelp { background:var(--tb-lampo);border-color:var(--tb-viiva) }
+
+/* Inspiraatiokuvat: talotehtaan omat kodit. Valokuvat pysyvät värillisinä. */
+.x-tbgal { margin-top:36px;max-width:100% }
+.x-tbgal > h2 { margin:0 }
+.x-tbgal > p { margin:4px 0 0;max-width:60ch }
+.x-tbgal-g { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px }
+.x-tbgal-g figure { margin:0 }
+.x-tbgal-g img { display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--tb-r) }
+@media (max-width: 900px) {
+  .x-tbgal-g { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media (max-width: 480px) {
+  .x-tbvers h1 { font-size:27px }
+  .x-tb .x-raintro { font-size:19px }
+  .x-tbgal-g { gap:8px }
+}
+
+/* Sivun tausta ja mobiilin alapalkki kuuluvat samaan näkymään. */
+body.x-tbon { background:var(--tb-sivu,#fff) }
+body.x-tbon .x-mbar { background:var(--tb-sivu,#fff);border-top-color:var(--tb-ink,#262626) }
+body.x-tbon .x-mbar .btn {
+  background:var(--tb-ink,#262626);border-color:var(--tb-ink,#262626);color:#fff;
+  border-radius:var(--tb-r,2px);letter-spacing:.5px;font-weight:500
+}
 
 /* mobiili */
 .x-mbar { display:none }
@@ -8387,6 +8443,226 @@ renderGlass29(); renderK210();
     paint();
     if (RAKEYS.indexOf(k) >= 0) raRender();
   };
+})();
+/* Kierros 32: talotehtaan brändikerros räätälöintialustan ostajanäkymään (27.11.2026).
+   ra-näkymät saavat talotehtaan ilmeen: logo, värit, typografia, inspiraatiokuvat ja yhteyshenkilö.
+   Kaikki luetaan yhdestä objektista TB, joten toisen talotehtaan ilme on yhden objektin vaihto.
+   Raja: kehys on talotehtaan (palkki, otsikot, tekstit, painikkeet, kuvat, yhteydenotto),
+   mutta Kasken konfiguraattori ja tuotesivu pysyvät Kasken näköisinä, koska tuote on Kasken. */
+(function () {
+  if (typeof VIEW === 'undefined' || !VIEW || !VIEW['ra-tarjous']) return;
+
+  var KT_LOGO = '<svg viewBox="0 0 178.031 18" role="img" aria-label="Kannustalo" focusable="false">'
+    + '<path fill="currentColor" fill-rule="evenodd" transform="translate(-16 -43.938)" d="M28.305,61.5h3.4L23.365,51.47l7.9-7.1h-3.5l-9.3,8.616V44.366H16V61.5h2.47V55.91l3.03-2.76L28.305,61.5h0Zm16.21-7.2H38.2l3.123-7.584L44.515,54.3h0Zm3.03,7.2h2.82L42.837,44.366h-2.82L32.49,61.5h2.657l2.121-4.992h8.157L47.545,61.5h0Zm17.688,0H68.1V44.366h-2.47V58H65.582l-10.7-13.632H52.019V61.5h2.47V47.87h0.047L65.233,61.5h0Zm19.636,0h2.866V44.366h-2.47V58H85.219l-10.7-13.632H71.655V61.5h2.47V47.87h0.047L84.869,61.5h0Zm6.311-6.48c0,4.584,2.47,6.912,7.527,6.912s7.528-2.328,7.528-6.912V44.366h-2.471V55.334c0,3.1-2,4.392-5.057,4.392s-5.057-1.3-5.057-4.392V44.366H91.18V55.022h0Zm17.227,0.84c0,4.728,3.891,6.072,7.643,6.072,3.356,0,7.155-1.248,7.155-5.616,0-3.5-3.706-4.152-5.011-4.392l-4.078-.72c-2.051-.36-2.727-1.2-2.727-2.256,0-2.016,2.051-2.808,3.869-2.808,3.985,0,4.73,1.824,4.941,3.168h2.469c-0.232-4.128-3.752-5.376-7.084-5.376-4.265,0-6.665,2.088-6.665,5.208,0,3.336,2.96,4.152,4.94,4.488l3.776,0.648c1.911,0.336,3.1.984,3.1,2.544,0,1.872-1.864,2.9-4.5,2.9-2.517,0-5.313-.792-5.36-3.864h-2.469ZM129.86,61.5h2.471V46.574h6.292V44.366H123.568v2.208h6.292V61.5h0Zm18.3-7.2h-6.316l3.123-7.584,3.193,7.584h0Zm3.029,7.2h2.82L146.48,44.366h-2.819L136.133,61.5h2.657l2.121-4.992h8.157l2.12,4.992h0Zm4.474,0h12.585V59.294H158.133V44.366h-2.471V61.5h0Zm12.89-8.568c0,4.392,2.563,9,9.252,9s9.252-4.608,9.252-9-2.564-9-9.252-9-9.252,4.608-9.252,9h0Zm16.034,0c0,4.536-2.984,6.792-6.782,6.792s-6.782-2.256-6.782-6.792,2.983-6.792,6.782-6.792,6.782,2.256,6.782,6.792h0Zm4.541-5.317a2.454,2.454,0,1,0,2.453-2.4,2.4,2.4,0,0,0-2.453,2.4h0Zm4.357,0a1.9,1.9,0,1,1-1.9-1.9,1.878,1.878,0,0,1,1.9,1.9h0Zm-1.243,1.37h0.549l-0.8-1.2a0.722,0.722,0,0,0,.758-0.749c0-.557-0.359-0.787-1.053-0.787H190.6v2.739h0.471V47.8h0.438l0.733,1.184h0Zm-1.171-1.568V46.631h0.543c0.281,0,.621.051,0.621,0.371,0,0.384-.307.416-0.661,0.416h-0.5Z"/></svg>';
+
+  /* ---------- talotehtaan ilme: vaihda tämä objekti, ei muuta ---------- */
+  var TB = {
+    nimi: 'Kannustalo',
+    /* logo joko upotettuna svg:na (värittyy currentColorilla) tai kuvana: { src: 'img/xxx.svg' } */
+    logo: { svg: KT_LOGO, leveys: 168, src: '' },
+    varit: {
+      ink: '#262626',        /* teksti ja painikkeet */
+      inkHover: '#666666',
+      ink2: '#3f3d3d',
+      mu: '#6b6b6b',         /* toissijainen teksti */
+      sivu: '#ffffff',       /* sivun ja korttien tausta */
+      palkki: '#ffffff',     /* yläpalkki */
+      viiva: '#d7d7d7',
+      pinta: '#ebebeb',      /* vaalea pinta, esim. yhteenveto */
+      lampo: '#e5e3df',      /* lämpöharmaa nosto */
+      pyoristys: '2px'
+    },
+    fontit: {
+      /* ladataan ajossa, jotta index.html:aa ei tarvitse koskea; tyhjä merkkijono = ei latausta */
+      lataa: 'https://fonts.googleapis.com/css2?family=Arapey:ital@0;1&family=Roboto:wght@400;500;700;900&display=swap',
+      teksti: '"Roboto","Helvetica Neue",Arial,sans-serif',
+      otsikko: '"Roboto","Helvetica Neue",Arial,sans-serif',
+      ingressi: '"Arapey",Georgia,"Times New Roman",serif',
+      otsikkoVersaalit: true
+    },
+    yhteys: {
+      nimitys: 'Kannustalon talomyyjä',
+      soitto: 'Soita Kannustalon talomyyjälle',
+      puh: 'tel:+358000000000'
+    },
+    galleria: {
+      otsikko: 'Näin Kannustalon kodeissa',
+      teksti: 'Valmiita Kannustalon koteja. Ikkunat ja ovet ovat Kasken.',
+      kuvat: [
+        { src: 'img/6c2961832a0e79a0426983ea394643f5.jpg', alt: 'Tumma Kannustalon talo, jonka olohuoneen seinä on lasia' },
+        { src: 'img/e98e83e3e9f3092ac32f2fdde0f0e6ef.jpg', alt: 'Valaistu terassi illalla, takana korkea lasiseinä' },
+        { src: 'img/9f7f1afc20aa9f78f6178ac60750b104.jpg', alt: 'Vaalea sisätila, iso ikkuna ja tumma sisäovi' },
+        { src: 'img/972d567c792597a308d3ad8e71797693.jpg', alt: 'Valkoinen Kannustalon talo, kuisti ja ulko-ovi' }
+      ]
+    },
+    /* tuotteen tekijä: tämä puoli pysyy Kasken */
+    tekija: { nimi: 'Kaski', vari: '#b60022' }
+  };
+
+  var RAK = ['ra-tarjous', 'ra-laheta', 'ra-vahvistus'];
+  var VS = [];
+  RAK.forEach(function (k) { if (VIEW[k]) VS.push(VIEW[k]); });
+  if (!VS.length) return;
+
+  /* ---------- fontit ---------- */
+  if (TB.fontit.lataa) {
+    var lk = D.createElement('link');
+    lk.rel = 'stylesheet';
+    lk.href = TB.fontit.lataa;
+    D.head.appendChild(lk);
+  }
+
+  /* ---------- värit ja fontit muuttujiksi ---------- */
+  function tokens(v) {
+    var c = TB.varit, f = TB.fontit, s = v.style;
+    s.setProperty('--tb-ink', c.ink);
+    s.setProperty('--tb-inkh', c.inkHover);
+    s.setProperty('--tb-mu', c.mu);
+    s.setProperty('--tb-sivu', c.sivu);
+    s.setProperty('--tb-palkki', c.palkki);
+    s.setProperty('--tb-viiva', c.viiva);
+    s.setProperty('--tb-pinta', c.pinta);
+    s.setProperty('--tb-lampo', c.lampo);
+    s.setProperty('--tb-r', c.pyoristys);
+    s.setProperty('--tb-font', f.teksti);
+    s.setProperty('--tb-disp', f.otsikko);
+    s.setProperty('--tb-serif', f.ingressi);
+    s.setProperty('--tb-logow', TB.logo.leveys + 'px');
+    s.setProperty('--tb-kaski', TB.tekija.vari);
+    /* proton omat polettimuuttujat talotehtaan arvoille, jotta koko kehys kääntyy kerralla */
+    s.setProperty('--ink', c.ink);
+    s.setProperty('--ink2', c.ink2);
+    s.setProperty('--mu', c.mu);
+    s.setProperty('--ln', c.viiva);
+    s.setProperty('--sf', c.pinta);
+    s.setProperty('--bg', c.sivu);
+    s.setProperty('--act', c.ink);
+    s.setProperty('--act2', c.inkHover);
+    s.setProperty('--hd', f.otsikko);
+    v.classList.add('x-tb');
+    if (f.otsikkoVersaalit) v.classList.add('x-tbvers');
+  }
+
+  /* Sivun tausta ja mobiilin alapalkki ovat näkymän ulkopuolella, joten ne saavat
+     oman kopionsa talotehtaan poleteista. Vain tb-alkuiset, ettei Kasken puoli muutu. */
+  function rootTokens() {
+    var c = TB.varit, r = D.documentElement.style;
+    r.setProperty('--tb-ink', c.ink);
+    r.setProperty('--tb-inkh', c.inkHover);
+    r.setProperty('--tb-sivu', c.sivu);
+    r.setProperty('--tb-r', c.pyoristys);
+  }
+
+  /* ---------- logo ja tuotteen tekijä yläpalkkiin ---------- */
+  function topbar(v) {
+    var lg = v.querySelector('header.top .logo');
+    if (lg && !lg.classList.contains('x-tblogo')) {
+      lg.classList.add('x-tblogo');
+      lg.textContent = '';
+      if (TB.logo.svg) {
+        lg.innerHTML = TB.logo.svg;
+      } else if (TB.logo.src) {
+        var im = D.createElement('img');
+        im.src = TB.logo.src; im.alt = TB.nimi;
+        lg.appendChild(im);
+      } else {
+        lg.textContent = TB.nimi;
+      }
+    }
+    var mk = v.querySelector('.x-ramaker');
+    if (mk && !mk.querySelector('.x-tbkaski')) {
+      mk.textContent = '';
+      mk.appendChild(D.createTextNode('Ikkunat ja ovet: '));
+      var b = D.createElement('span');
+      b.className = 'x-tbkaski';
+      b.textContent = TB.tekija.nimi;
+      mk.appendChild(b);
+    }
+  }
+
+  /* ---------- paikanpitäjät talotehtaan tiedoiksi ---------- */
+  var SWAP = [['[Talotehdas]', TB.nimi], ['[Talotehtaan yhteyshenkilö]', TB.yhteys.nimitys]];
+  var busy = false;
+
+  function swap(root) {
+    var w = D.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, list = [];
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(function (t) {
+      var s = t.nodeValue, o = s;
+      SWAP.forEach(function (p) { if (s.indexOf(p[0]) >= 0) s = s.split(p[0]).join(p[1]); });
+      if (s !== o) t.nodeValue = s;
+    });
+  }
+
+  function callBtn(v) {
+    var a = v.querySelector('.x-rahelp a[href^="tel:"]');
+    if (!a) return;
+    /* vain kun teksti oikeasti muuttuu, muuten tarkkailija jää silmukkaan */
+    if (a.textContent !== TB.yhteys.soitto) a.textContent = TB.yhteys.soitto;
+    if (TB.yhteys.puh && a.getAttribute('href') !== TB.yhteys.puh) a.setAttribute('href', TB.yhteys.puh);
+  }
+
+  /* ---------- inspiraatiokuvat ostajan näkymään ---------- */
+  function galleria() {
+    var v = VIEW['ra-tarjous'];
+    if (!v || v.querySelector('.x-tbgal')) return;
+    var plan = v.querySelector('section.plan');
+    if (!plan || !TB.galleria.kuvat.length) return;
+    var sec = D.createElement('section');
+    sec.className = 'x-tbgal';
+    sec.setAttribute('aria-labelledby', 'tb-gal-h');
+    var h = D.createElement('h2');
+    h.id = 'tb-gal-h'; h.className = 't3 x-tbgal-h';
+    h.textContent = TB.galleria.otsikko;
+    sec.appendChild(h);
+    if (TB.galleria.teksti) {
+      var p = D.createElement('p');
+      p.className = 'sm mu'; p.textContent = TB.galleria.teksti;
+      sec.appendChild(p);
+    }
+    var g = D.createElement('div');
+    g.className = 'x-tbgal-g';
+    TB.galleria.kuvat.forEach(function (k) {
+      var f = D.createElement('figure'), im = D.createElement('img');
+      im.src = k.src; im.alt = k.alt;
+      im.setAttribute('loading', 'lazy');
+      im.setAttribute('decoding', 'async');
+      f.appendChild(im); g.appendChild(f);
+    });
+    sec.appendChild(g);
+    var help = plan.querySelector('.x-rahelp');
+    if (help) plan.insertBefore(sec, help); else plan.appendChild(sec);
+  }
+
+  /* ---------- ajo ---------- */
+  var mo = null, MOPT = { childList: true, subtree: true, characterData: true };
+
+  function paintBrand() {
+    if (busy) return;
+    busy = true;
+    if (mo) mo.disconnect();
+    VS.forEach(function (v) { topbar(v); callBtn(v); swap(v); });
+    if (mo) VS.forEach(function (v) { mo.observe(v, MOPT); });
+    busy = false;
+  }
+
+  VS.forEach(tokens);
+  rootTokens();
+  galleria();
+
+  /* raRender rakentaa rivit ja listat uudestaan, joten paikanpitäjät vaihdetaan myös silloin.
+     Tarkkailija irrotetaan maalauksen ajaksi, ettei oma kirjoitus laukaise uutta kierrosta. */
+  if (typeof MutationObserver === 'function') mo = new MutationObserver(function () { paintBrand(); });
+  paintBrand();
+
+  /* Mobiilin alapalkki kuuluu samaan näkymään, joten sekin saa talotehtaan värin. */
+  var _showTb = show;
+  show = function (k) {
+    _showTb(k);
+    D.body.classList.toggle('x-tbon', RAK.indexOf(k) >= 0);
+    if (RAK.indexOf(k) >= 0) paintBrand();
+  };
+  D.body.classList.toggle('x-tbon', RAK.indexOf(typeof current !== 'undefined' ? current : '') >= 0);
 })();
 })();
 
