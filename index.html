@@ -1239,6 +1239,8 @@ select.x-sel[data-pro="hela"] { width:100%;max-width:none }
 .x-droom .x-dnote { margin:8px 0 0 }
 .x-droom .x-dmuu { margin:12px 0 0;max-width:360px }
 .pc.x-pc-wait { opacity:.6 }
+/* Kierros 29: 210 mm:n karmin hinnanlisä valinnan kohdalla, näkösuojan kuvio */
+.x-wkarmi button[data-wk][data-p]:not([data-p=""])::after { content: attr(data-p); margin-left: .4em; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 400; }
 
 /* mobiili */
 .x-mbar { display:none }
@@ -6521,7 +6523,7 @@ var FAQ = [
   ['Mitä MSEA tarkoittaa?', '<p>Mallitunnus ei kerro puulajia vaan rakenteen ja aukeamissuunnan. Tunnukset perustuvat RT 41-10947 -korttiin: M = moduulimittainen (moduulimitta 100 mm, koot ilmoitetaan esimerkiksi 12M × 12M), S = sisään aukeava, U = ulos aukeava, E = eristyslasi- eli umpiolasielementti sisäpuitteessa, A = alumiininen ulkopuite ja karmin ulko-osa eli puu-alumiini-ikkuna. K tarkoittaa MEK-ikkunassa kiinteää ja MSK-ikkunassa kolmipuitteista.</p><p>MSEA on siis moduulimittainen, sisään aukeava, kaksipuitteinen ja kolmilasinen ikkuna, jonka sisäpuitteessa on eristyslasielementti ja jonka ulkopuite ja karmin ulko-osa ovat alumiinia. MSA-mallista puuttuu E: siinä ei ole eristyslasielementtiä vaan kaksinkertainen lasitus. Puuosat ovat Kaskella mäntyä, mutta puulaji on materiaalivalinta eikä näy tunnuksessa.</p>'],
   ['Mikä ero on Perus- ja Thermo-tasolla?', '<p>Itse ikkuna on sama. Thermossa on energiatehokkaampi lasipaketti: U-arvo 0,80 vastaan 0,98, ja huurtumaton ulkolasi kuuluu vakiona.</p>'],
   ['Riittääkö perustason lämmöneristys?', '<p>Riittää normaalisti eristettyyn taloon. Perustason U-arvo vastaa uudisrakentamisen nykyvaatimusta.</p>'],
-  ['Mikä karmisyvyys minun pitää valita?', '<p>Karmin pitää olla seinärakennetta ohuempi. Remonttikohteissa yleisin on 130 mm, uudisrakentamisessa 170 mm. Valitset karmisyvyyden suunnittelun ensimmäisessä vaiheessa. Jos et ole varma, valitse Tarkistetaan mittauksessa, niin asiantuntija mittaa seinän ja valitsee oikean. Hinta lasketaan silloin Kasken oletuksella 170 mm.</p>'],
+  ['Mikä karmisyvyys minun pitää valita?', '<p>Karmin pitää olla seinärakennetta ohuempi. Remonttikohteissa yleisin on 130 mm, uudisrakentamisessa 170 mm. Valitset karmisyvyyden suunnittelun ensimmäisessä vaiheessa. Jos et ole varma, valitse Tarkistetaan mittauksessa, niin asiantuntija mittaa seinän ja valitsee oikean. Hinta lasketaan silloin Kasken oletuksella 170 mm.</p><p>Karmisyvyydet 115, 130 ja 170 mm ovat samanhintaisia. 210 mm:n karmi maksaa hieman enemmän, ja näet lisähinnan valinnan kohdalla.</p>'],
   ['Voiko saman kohteen ikkunoissa käyttää eri lasitasoja?', '<p>Voi. Yleinen ratkaisu on Thermo kylmään ilmansuuntaan ja Perus muualle.</p>']
 ];
 var OPTS = [
@@ -7611,6 +7613,199 @@ var _rnR28 = render; render = function () { _rnR28(); renderPnoAll(); renderDoor
 var _rdR28 = renderDoor; renderDoor = function () { _rdR28(); renderPnoAll(); renderDoorRoom(); };
 var _rhR28 = renderHanke; renderHanke = function () { _rhR28(); renderPnoAll(); winRoomsOnly(); };
 renderHankeInst(); renderPnoAll(); renderDoorRoom();
+/* Kierros 29: lasivalinnat ja karmisyvyyden hinta Kasken rajapinnan mukaan (Henrin tarkistus 20.11.2026, kysymykset 13 ja 18).
+   Hinnat stagingin konfiguraattorista 27.11.2026 puhtaista istunnoista, malli A, oletusvärit. Turvalasi sisä-, ulko- tai
+   molemmille puolille omilla hinnoillaan, näkösuoja Crepi tai Etsattu, auringonsuoja omalla hinnallaan ja g-arvollaan,
+   210 mm:n karmille hinnanlisä. Ääneneristystä parantavaa lasia ei ole rajapinnassa, joten Ääni-valinta poistettiin. */
+
+/* ---------- Hinnat ---------- */
+/* Lisähinnat viitekoolle 120 x 140 cm sentteinä, sis. alv, lasitasoittain [Perus, (Loisto), Thermo, Thermo 2+2].
+   Stagingissa lasien hinta on suoraan verrannollinen ikkunan pinta-alaan: 1500 x 1500 -hinnat (Henri) ja 1000 x 1200
+   -turvalasi täsmäävät 120 x 140 -hinnoista pinta-alalla skaalattuina. Siksi muut koot skaalataan pinta-alalla.
+   sisa on sama kuin hintataulukon turvalasisarakkeen erotus; sitä käytetään vain puolen vaihdon erotukseen. */
+var A29 = 16800;
+var GL29 = {
+  sisa: [8176, null, 13978, 8176],
+  ulko: [4013, null, 13330, 6381],
+  molem: [12189, null, 27307, 14557],
+  crepi: [6880, null, 6880, 6880],
+  ets: [13330, null, 13330, 13330],
+  aur: [10750, null, 8313, 8955]
+};
+/* 210 mm:n karmi: stagingissa hinnanlisä on 3,743 % mallin hinnasta (Karmisyvyys-rivi hinnan erittelyssä), lasivalinnat eivät vaikuta.
+   Perus ja Thermo: malli on Perus-hinta. Thermo 2+2: malli on 2+2-hinta ilman toista välilasia (120 x 140 -koossa 17,95 €).
+   120 x 140: +35,07 € (2+2 +41,37 €), 100 x 120: +29,22 €, 150 x 150: +41,65 €. 115, 130 ja 170 mm ovat samanhintaisia. */
+var K210 = 0.03743, V2X = 1795;
+var iA = role('aurinko', null), iAa = role('aani', null);
+var NK29 = [{ n: 'Crepi', d: 'Huurrettu, karkea kuvio.' }, { n: 'Etsattu', d: 'Tasaisen himmeä, sileä pinta.' }];
+function area29(c) { var k = c.exact ? 10 : 1, w = num(c.w), h = num(c.h); return (w && h) ? (w / k) * (h / k) / A29 : null; }
+function exact29(c) { return baseOf(c).val !== null; }
+/* Taulukkokoossa sentilleen, muissa koissa pyöreinä euroina kuten koko hinta-arvio */
+function sc29(c, v) { var a = area29(c); if (v == null || a === null) return null; return exact29(c) ? Math.round(v * a) : Math.round(v * a / 100) * 100; }
+function side29(c) { var r = iT >= 0 ? needs[iT] : null, x = r ? r.radios[c.rad[iT]] : null; return sideKey(x && x.label); }
+function is210(c) { return !!(c && c.pro && /^210/.test(c.pro.karmi || '')); }
+function k210(c, sel) {
+  if (!is210(c)) return 0;
+  var t = tierOf(c, sel), col = t === 3 ? 3 : 0, k = c.exact ? 10 : 1, w = num(c.w), h = num(c.h), key = null;
+  if (c.type === refType && c.jako === jako0 && w !== null && h !== null) key = (w / k) + 'x' + (h / k);
+  var tab = key ? CFG.prices[key] : null, v = tab && tab[0] ? tab[0][col] : null, a = area29(c) || 0;
+  if (v != null) return Math.round((v - (col === 3 ? Math.round(V2X * a) : 0)) * K210);
+  var e = (w !== null && h !== null) ? estBase(c, 0, col, w, h, k) : null;
+  return e ? Math.max(100, Math.round((e - (col === 3 ? V2X * a : 0)) * K210 / 100) * 100) : 0;
+}
+function extra29(c, sel) {
+  var t = tierOf(c, sel), x = 0, v;
+  if (iT >= 0 && sel[iT] > 0) { var sd = side29(c); if (sd !== 2) { v = sc29(c, GL29[sd === 3 ? 'ulko' : 'molem'][t]); if (v !== null) x += v - sc29(c, GL29.sisa[t]); } }
+  if (iN >= 0 && sel[iN] > 0) { v = sc29(c, GL29[c.nk ? 'ets' : 'crepi'][t]); if (v !== null) x += v; }
+  if (iA >= 0 && sel[iA] > 0) { v = sc29(c, GL29.aur[t]); if (v !== null) x += v; }
+  return x + k210(c, sel);
+}
+/* Vanhat paikkahinnat pois: turvalasin puolen, näkösuojan ja auringonsuojan hinnat lasketaan nyt yllä, Ääni ei maksa mitään */
+if (iT >= 0) { needs[iT].priced = false; needs[iT].radios.forEach(function (x) { x.kind = 'incl'; }); }
+[iN, iA, iAa].forEach(function (i) {
+  if (i < 0) return;
+  needs[i].kind = 'r29';
+  needs[i].info.forEach(function (inf, k) { if (k >= 1 && (inf.kind === 'ph' || inf.kind === 'exact')) inf.text = CFG.phText; });
+});
+var _poR29 = priceOf;
+priceOf = function (c, sel) {
+  var P = _poR29.apply(this, arguments); if (!P || !P.known || !c) return P;
+  var x = extra29(c, sel || c.sel); if (!x) return P;
+  /* extra kasvaa myös, koska muutoksen hinta lasketaan samalla pohjahinnalla extran erotuksesta (deltaOf) */
+  var Q = {}; for (var k in P) Q[k] = P[k]; Q.ex = P.ex + x; Q.extra = (P.extra || 0) + x; return Q;
+};
+
+/* ---------- Ääni pois: rajapinnassa ei ole ääneneristystä parantavaa lasia ----------
+   Rw on 46 dB kaikilla MSEA:n lasiyhdistelmillä ja kiinteällä MEKA:lla 31 dB. Kaskipuulta on kysytty (kysymys 18), onko
+   oikea lasiyhdistelmä olemassa. Jos on, valinnan voi palauttaa: Ääni-rivi on yhä sivun rakenteessa (n-aani), vain piilossa. */
+if (iAa >= 0) needs[iAa].el.hidden = true;
+if (M && M.needs) M.needs = M.needs.filter(function (o) { if (o.feat && o.feat.kind === 'sel' && o.feat.i === iAa) { o.el.hidden = true; return false; } return true; });
+$$('.need[aria-labelledby^="n-aani-ap"]').forEach(function (el) { el.hidden = true; });
+$$('details.prow').forEach(function (d) { var n = d.querySelector('.pnm'); if (n && txt(n) === 'Ääni') d.hidden = true; });
+function noAani(c) { if (c && c.sel && iAa >= 0 && c.sel[iAa]) c.sel[iAa] = 0; }
+function hideAaniJump() { $$('nav.x-jump button').forEach(function (b) { if (b.textContent === 'Ääni') b.hidden = true; }); }
+hideAaniJump();
+/* Usean ikkunan muokkaus lisää näkösuojan oletuskuviolla, ja jo valittu kuvio säilyy */
+if (M && M.needs) M.needs.forEach(function (o) {
+  if (!o.feat || o.feat.kind !== 'sel' || o.feat.i !== iN) return;
+  var d = o.cards[o.last] ? o.cards[o.last].querySelector('.pc-d') : null, tn = d ? d.firstChild : null;
+  if (tn && tn.nodeType === 3 && tn.nodeValue.indexOf('Crepi') < 0) tn.nodeValue = tn.nodeValue.replace(/\s*$/, ' Kuvio Crepi, Etsatun voit valita ikkunan omalla sivulla.');
+});
+
+/* ---------- Näkösuojan kuvio: Crepi tai Etsattu, valitun kortin alla kuten turvalasin puoli ---------- */
+var nkSub = null;
+if (iN >= 0) {
+  var nPair = needs[iN].el.querySelector('.pair');
+  nkSub = D.createElement('div'); nkSub.className = 'pc-sub x-nk'; nkSub.hidden = true;
+  nkSub.innerHTML = '<span class="x-nkt"></span><details class="vp"><summary>Vaihda kuviota</summary><div role="radiogroup" aria-label="Näkösuojalasin kuvio">'
+    + NK29.map(function (o, j) { return '<label class="rad"><input type="radio" name="x-nk" value="' + j + '"><span><span class="b">' + o.n + '</span><br><span class="why">' + o.d + '</span></span><span class="num"></span></label>'; }).join('')
+    + '</div></details>';
+  if (nPair) nPair.appendChild(nkSub);
+  nkSub.addEventListener('change', function (e) { if (!draft || e.target.name !== 'x-nk') return; draft.nk = +e.target.value; render(); });
+}
+/* Hinta kullekin vaihtoehdolle tähän ikkunaan: valinta ilman sitä lasia vastaan */
+function optP29(i, set) {
+  var a = copy(draft), b = copy(draft); a.sel[i] = needs[i].n - 1; set(a); b.sel[i] = 0;
+  var pa = priceOf(a), pb = priceOf(b);
+  return (pa.known && pb.known) ? '+' + eur(pa.ex + phc(pa.ph) - pb.ex - phc(pb.ph)) : CFG.phText;
+}
+function setTxt(el, t) { if (el && el.textContent !== t) el.textContent = t; }
+function renderGlass29() {
+  if (!draft) return;
+  noAani(draft); hideAaniJump();
+  /* Aurinkokorttien g-arvo samasta lähteestä kuin yhteenveto: muut valinnat ja lasitaso mukana */
+  if (iA >= 0) needs[iA].cards.forEach(function (pc, k) {
+    var v = pc.querySelector('.x-val'); if (!v) return;
+    var a = copy(draft); a.sel[iA] = k; setTxt(v, perfText(a)[1]);
+  });
+  if (iT >= 0 && needs[iT].sub) needs[iT].radioEls.forEach(function (inp, j) {
+    var l = inp ? inp.closest('label') : null, ns = l ? $$('span.num', l) : [];
+    setTxt(ns[ns.length - 1], optP29(iT, function (a) { a.rad[iT] = j; }));
+  });
+  if (nkSub) {
+    nkSub.hidden = !(draft.sel[iN] > 0);
+    var j0 = draft.nk ? 1 : 0;
+    setTxt(nkSub.querySelector('.x-nkt'), j0 ? 'Kuvio on Etsattu.' : 'Kuvio on Crepi, edullisempi kahdesta.');
+    $$('input[name="x-nk"]', nkSub).forEach(function (inp, j) {
+      inp.checked = j === j0;
+      var ns = $$('span.num', inp.closest('label'));
+      setTxt(ns[ns.length - 1], optP29(iN, function (a) { a.nk = j; }));
+    });
+  }
+}
+
+/* ---------- Tekstit: kuvio näkyy yhteenvedossa ja riveillä, Ääni ei ---------- */
+var _gpR29 = glassParts;
+glassParts = function (c, short) {
+  var p = _gpR29(c, short);
+  if (iAa >= 0) { var j = p.indexOf(needs[iAa].title.toLowerCase()); if (j >= 0) p.splice(j, 1); }
+  if (iN >= 0 && c.sel[iN] > 0) { var tn = needs[iN].title.toLowerCase(), k = p.indexOf(tn); if (k >= 0) p[k] = tn + ' ' + NK29[c.nk ? 1 : 0].n; }
+  return p;
+};
+var _mpR29 = matchesPreset;
+matchesPreset = function (c) { return _mpR29(c) && !c.nk; };
+/* Erittely: lasitasorivi on pelkkä tason hintaero ilman muita lasivalintoja, jolloin turvalasin ja auringonsuojan rivit
+   (hinta valitulla tasolla) ja pohjahinta pysyvät oikeina. Turvalasin puoli, näkösuojan kuvio ja 210 mm:n karmi omille riveilleen. */
+function tierOnly29(c) {
+  var t = tierOf(c); if (!t) return 0;
+  var a = copy(c); needs.forEach(function (r, i) { if (i !== iH) a.sel[i] = 0; }); a.pro = null;
+  var p = priceOf(withTier(a, t)), q = priceOf(withTier(a, 0));
+  return (p.known && q.known) ? p.ex - q.ex : null;
+}
+var _wrR29 = winRowsNow;
+winRowsNow = function () {
+  var w = _wrR29(); if (!draft || !w || !w.rows) return w;
+  var hT = iH >= 0 ? txt(needs[iH].el.querySelector('h3')) + ': ' : null;
+  w.rows.forEach(function (r) {
+    if (hT && r[0].indexOf(hT) === 0) { var td = tierOnly29(draft); r[0] = hT + TIERS[tierOf(draft)].n; if (td !== null) r[1] = '+' + eur(td); }
+    if (iN >= 0 && r[0] === txt(needs[iN].el.querySelector('h3')) + ': ' + needs[iN].title) r[0] = 'Näkösuoja: ' + NK29[draft.nk ? 1 : 0].n;
+    if (iT >= 0 && draft.sel[iT] > 0 && r[0] === txt(needs[iT].el.querySelector('h3')) + ': ' + needs[iT].title) r[0] = 'Turvallisuus: turvalasi ' + (needs[iT].side ? needs[iT].side[draft.rad[iT]] : '');
+  });
+  var d = k210(draft);
+  if (d) w.rows.push(['Karmisyvyys: 210 mm', '+' + eur(d)]);
+  w.sum = 0; w.rows.forEach(function (r) { var n = pnum(r[1]); if (n === null) w.ok = false; else w.sum += n; });
+  return w;
+};
+
+/* ---------- Suoritustaso: stagingin nykyinen oletus on huurtumaton Ei, näkösuojat Crepi ja Etsattu ---------- */
+/* Haettu 27.11.2026 skriptillä staging/staging_rating_r29.py (GlassProperties + GlassRating, karmi 170 mm). Puuttuva avain käyttää vanhaa taulukkoa. */
+var RT29 = {"g1t1h1T1a1":[0.98,0.55,46.0],"g1t1h1T1a2":[0.98,0.37,46.0],"g1t1h1T2a1":[0.8,0.5,46.0],"g1t1h1T2a2":[0.8,0.36,46.0],"g1t1h3T1a1":[0.98,0.51,46.0],"g1t1h3T1a2":[0.98,0.36,46.0],"g1t1h3T2a1":[0.8,0.5,46.0],"g1t1h3T2a2":null,"g1t1h4T1a1":[0.97,0.51,46.0],"g1t1h4T1a2":[0.98,0.37,46.0],"g1t1h4T2a1":[0.8,0.51,46.0],"g1t1h4T2a2":[0.8,0.36,46.0],"g1t2h1T1a1":[0.98,0.52,46.0],"g1t2h1T1a2":[0.98,0.37,46.0],"g1t2h1T2a1":[0.8,0.5,46.0],"g1t2h1T2a2":[0.8,0.36,46.0],"g1t2h3T1a1":[0.98,0.49,46.0],"g1t2h3T1a2":[0.98,0.36,46.0],"g1t2h3T2a1":[0.8,0.5,46.0],"g1t2h3T2a2":null,"g1t2h4T1a1":[0.97,0.52,46.0],"g1t2h4T1a2":[0.98,0.37,46.0],"g1t2h4T2a1":[0.8,0.51,46.0],"g1t2h4T2a2":null,"g1t3h1T1a1":[0.98,0.55,46.0],"g1t3h1T1a2":[0.98,0.37,46.0],"g1t3h1T2a1":[0.8,0.5,46.0],"g1t3h1T2a2":[0.8,0.36,46.0],"g1t3h3T1a1":[0.98,0.51,46.0],"g1t3h3T1a2":[0.98,0.36,46.0],"g1t3h3T2a1":[0.8,0.5,46.0],"g1t3h3T2a2":null,"g1t3h4T1a1":[0.97,0.51,46.0],"g1t3h4T1a2":[0.98,0.37,46.0],"g1t3h4T2a1":[0.8,0.51,46.0],"g1t3h4T2a2":null,"g1t4h1T1a1":[0.98,0.52,46.0],"g1t4h1T1a2":[0.98,0.37,46.0],"g1t4h1T2a1":[0.8,0.5,46.0],"g1t4h1T2a2":[0.8,0.36,46.0],"g1t4h3T1a1":[0.98,0.49,46.0],"g1t4h3T1a2":[0.98,0.36,46.0],"g1t4h3T2a1":[0.8,0.5,46.0],"g1t4h3T2a2":null,"g1t4h4T1a1":[0.97,0.52,46.0],"g1t4h4T1a2":[0.98,0.37,46.0],"g1t4h4T2a1":[0.8,0.51,46.0],"g1t4h4T2a2":null,"g2t1h1T1a1":[0.95,0.55,31.0],"g2t1h1T1a2":[0.97,0.35,31.0],"g2t1h1T2a1":[0.66,0.48,31.0],"g2t1h1T2a2":[0.66,0.31,31.0],"g2t1h3T1a1":[0.95,0.53,31.0],"g2t1h3T1a2":null,"g2t1h3T2a1":[0.66,0.46,31.0],"g2t1h3T2a2":null,"g2t1h4T1a1":[0.95,0.51,31.0],"g2t1h4T1a2":null,"g2t1h4T2a1":[0.66,0.43,31.0],"g2t1h4T2a2":null,"g2t2h1T1a1":[0.95,0.52,31.0],"g2t2h1T1a2":[0.97,0.35,31.0],"g2t2h1T2a1":[0.66,0.48,31.0],"g2t2h1T2a2":[0.68,0.31,38.0],"g2t2h3T1a1":[0.95,0.51,31.0],"g2t2h3T1a2":null,"g2t2h3T2a1":[0.66,0.46,31.0],"g2t2h3T2a2":null,"g2t2h4T1a1":[0.95,0.52,31.0],"g2t2h4T1a2":null,"g2t2h4T2a1":[0.66,0.43,31.0],"g2t2h4T2a2":null,"g2t3h1T1a1":[0.95,0.55,31.0],"g2t3h1T1a2":[0.98,0.34,38.0],"g2t3h1T2a1":[0.66,0.48,31.0],"g2t3h1T2a2":[0.68,0.3,38.0],"g2t3h3T1a1":[0.95,0.53,31.0],"g2t3h3T1a2":null,"g2t3h3T2a1":[0.66,0.46,31.0],"g2t3h3T2a2":null,"g2t3h4T1a1":[0.95,0.51,31.0],"g2t3h4T1a2":null,"g2t3h4T2a1":[0.66,0.43,31.0],"g2t3h4T2a2":null,"g2t4h1T1a1":[0.95,0.55,31.0],"g2t4h1T1a2":[0.98,0.34,38.0],"g2t4h1T2a1":[0.66,0.48,31.0],"g2t4h1T2a2":[0.68,0.3,38.0],"g2t4h3T1a1":[0.95,0.53,31.0],"g2t4h3T1a2":null,"g2t4h3T2a1":[0.66,0.46,31.0],"g2t4h3T2a2":null,"g2t4h4T1a1":[0.95,0.51,31.0],"g2t4h4T1a2":null,"g2t4h4T2a1":[0.66,0.43,31.0],"g2t4h4T2a2":null};
+var _paR29 = perfArr;
+perfArr = function (o) {
+  var k = 'g' + (o.fixed ? 2 : 1) + 't' + (o.turva || 1) + 'h' + (o.etsattu ? 4 : (o.crepi ? 3 : 1)) + 'T' + (o.thermo ? 2 : 1) + 'a' + (o.aur ? 2 : 1);
+  if (Object.prototype.hasOwnProperty.call(RT29, k)) { var r = RT29[k]; return r ? ['U ' + fmtN(Number(r[0]).toFixed(2)) + ' W/m²K', 'g ' + fmtN(Number(r[1]).toFixed(2)), 'Rw ' + Math.round(r[2]) + ' dB'] : null; }
+  var q = {}; for (var x in o) q[x] = o[x]; q.crepi = !!(o.crepi || o.etsattu); q.aani = false;
+  return _paR29(q);
+};
+var _ptR29 = perfText;
+perfText = function (c) {
+  var t = tierOf(c), tOn = iT >= 0 && c.sel[iT] > 0, nOn = iN >= 0 && c.sel[iN] > 0, aOn = iA >= 0 && c.sel[iA] > 0;
+  /* Thermo 2+2 stagingista 27.11.2026: U 0,76 ja Rw 46 kaikilla, g 0,46, turvalasi sisällä 0,45, auringonsuoja 0,32. Yhdistelmiä auringonsuojan kanssa ei mitattu. */
+  if (t === 3 && c.type === refType) {
+    if (aOn && (tOn || nOn)) return [CFG.perfNone, CFG.perfNone, CFG.perfNone];
+    var sd = tOn ? side29(c) : 1;
+    return ['U 0,76 W/m²K', 'g ' + (aOn ? '0,32' : (sd === 2 || sd === 4 ? '0,45' : '0,46')), 'Rw 46 dB'];
+  }
+  if (t === 1 || t === 3) return _ptR29(c);
+  var a = perfArr({ fixed: c.type !== refType, thermo: t === 2, turva: tOn ? side29(c) : 1, crepi: nOn && !c.nk, etsattu: nOn && !!c.nk, aur: aOn });
+  return a || [CFG.perfNone, CFG.perfNone, CFG.perfNone];
+};
+
+/* ---------- 210 mm:n hinta valinnan kohdalla ---------- */
+(function () {
+  var lp = wkSec ? wkSec.querySelector('.lab > p.sm') : null;
+  if (lp && lp.textContent.indexOf('210') < 0) lp.textContent = lp.textContent.replace(/\s*$/, ' 210 mm:n karmi maksaa hieman enemmän, muut samaan hintaan.');
+})();
+function renderK210() {
+  if (!wkSec || !draft) return;
+  var b = $$('button[data-wk]', wkSec).filter(function (x) { return x.textContent === '210 mm'; })[0]; if (!b) return;
+  var c = copy(draft); if (!c.pro) c.pro = { id: '', karmi: '', sarana: '' }; c.pro.karmi = '210 mm';
+  var d = isKnown(c) ? k210(c) : 0, p = d ? '+' + eur(d) : '';
+  if (b.getAttribute('data-p') !== p) b.setAttribute('data-p', p);
+  b.setAttribute('aria-label', p ? '210 mm, ' + p.replace('+', 'lisähinta ') : '210 mm');
+}
+var _rnR29 = render; render = function () { if (draft) noAani(draft); _rnR29(); renderGlass29(); renderK210(); };
+renderGlass29(); renderK210();
 })();
 
 route();
