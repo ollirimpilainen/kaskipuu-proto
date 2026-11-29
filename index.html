@@ -1266,6 +1266,26 @@ select.x-sel[data-pro="hela"] { width:100%;max-width:none }
 .x-rahelp > a { margin-top:12px }
 .x-rallist, .x-ravlist { margin:16px 0 }
 .x-raltot { margin-top:16px }
+
+/* Talotehtaan rajaukset: lukittu valinta ja rajattu joukko.
+   Lukittu ei ole valittu kortti vaan tieto, joten se ei saa näyttää painikkeelta.
+   Hi-fi-kerroksen valitun kortin säännöt ovat samalla tarkkuudella mutta myöhemmin
+   tiedostossa, joten lukko tarvitsee attribuuttivalitsimen voittaakseen. */
+.x-ralim { max-width:60ch;margin:4px 0 14px;display:flex;gap:8px;align-items:flex-start }
+.x-ralim .x-ralock-i { flex:none;margin-top:2px;opacity:.75 }
+.x-ralock-s { color:var(--ink);font-weight:500 }
+.x-ranarrow-s { color:var(--ink) }
+.x-view .x-ralocked [aria-disabled="true"][aria-pressed],
+.x-view .x-ralocked [aria-disabled="true"][aria-checked] {
+  border:1px solid var(--ln);background:var(--sf);box-shadow:none;cursor:default
+}
+.x-view .x-ralocked [aria-disabled="true"][aria-pressed]:hover,
+.x-view .x-ralocked [aria-disabled="true"][aria-checked]:hover {
+  border-color:var(--ln);background:var(--sf)
+}
+/* Yksin jäänyt vaihtoehto ei jätä tyhjiä sarakkeita monivalinnan ruudukkoon. */
+.x-ralone { display:flex !important;flex-wrap:wrap;gap:12px }
+.x-ralone > * { flex:0 1 auto;max-width:320px }
 /* Kierros 32: talotehtaan brändikerros ra-näkymissä.
    Kaikki värit ja fontit tulevat r32.js:n TB-objektista muuttujina, joten
    toisen talotehtaan ilme ei vaadi muutoksia tähän tiedostoon. */
@@ -1323,6 +1343,76 @@ body.x-tbon .x-mbar .btn {
   border-radius:var(--tb-r,2px);letter-spacing:.5px;font-weight:500
 }
 
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
 /* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
    tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
    on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
@@ -8193,12 +8283,34 @@ renderGlass29(); renderK210();
 
   var FACT = '[Talotehdas]';
   var DL = '[Talotehtaan päivämäärä]';
+  /* ---------- talotehtaan rajaukset ----------
+     Talotehdas päättää osan valinnoista talon mukaan. Kaksi tapausta:
+     lukittu (vain yksi vaihtoehto jäljellä) ja rajattu (osa vaihtoehdoista).
+     Ryhmä tunnistetaan otsikkotekstistä, jotta sama rajaus pätee myös
+     massamuokkauksessa ja ovissa, joissa ryhmien tunnukset ovat eri. */
+  var LIM = {
+    /* Valkoinen on ikkunakartassa RAL 9010 ja ovikartassa S 0502-Y, joten sama väri
+       sallitaan molemmilla tunnuksilla. */
+    vari: {
+      otsikko: 'Väri', lukko: true, salli: ['RAL 9010', 'S 0502-Y'],
+      syy: 'Talon ikkunat ja ovet ovat valkoiset sisältä ja ulkoa, jotta julkisivu ja sisätilat pysyvät yhtenäisinä.'
+    },
+    lasi: {
+      otsikko: 'Lasitaso', salli: ['Perus', 'Thermo'],
+      syy: 'Talon lämmitys on mitoitettu näille kahdelle lasitasolle, joten muut eivät ole valittavissa.'
+    },
+    avattava: {
+      otsikko: 'Avattava vai kiinteä', lukkoOtsikko: 'Ikkunan tyyppi', lukko: true, salli: ['Avattava'],
+      syy: 'Makuuhuoneen ikkuna on hätäpoistumistie, joten sen on oltava avattava.'
+    }
+  };
+  var VAKIO = ['vari', 'lasi'];
   var OFFER = [
     { room: 'Olohuone', items: [{ w: 120, h: 140 }, { w: 120, h: 140 }, { w: 100, h: 120, lampo: 1 }] },
     { room: 'Keittiö', items: [{ w: 100, h: 120 }] },
-    { room: 'Makuuhuone', items: [{ w: 120, h: 140 }] },
-    { room: 'Lastenhuone', items: [{ w: 120, h: 140, turva: 1 }] },
-    { room: 'Eteinen', items: [{ door: true }] }
+    { room: 'Makuuhuone', items: [{ w: 120, h: 140, rajat: ['vari', 'lasi', 'avattava'] }] },
+    { room: 'Lastenhuone', items: [{ w: 120, h: 140, turva: 1, rajat: ['vari', 'lasi', 'avattava'] }] },
+    { room: 'Eteinen', items: [{ door: true, rajat: ['vari'] }] }
   ];
 
   var RW = [], built = false, rseq = 0, active = null, sentSig = null;
@@ -8236,13 +8348,14 @@ renderGlass29(); renderK210();
     OFFER.forEach(function (g) {
       var ri = roomIdx(g.room), n = 0;
       g.items.forEach(function (x) {
+        var rajat = x.rajat || VAKIO;
         if (x.door) {
           var d = doorSnapBase();
           if (!d) return;
-          RW.push({ id: 'ra' + (++rseq), room: g.room, isDoor: true, dbase: d, dsnap: null });
+          RW.push({ id: 'ra' + (++rseq), room: g.room, isDoor: true, dbase: d, dsnap: null, rajat: rajat });
         } else {
           n++;
-          RW.push({ id: 'ra' + (++rseq), room: g.room, no: n, base: baseCfg(x, ri), cfg: null });
+          RW.push({ id: 'ra' + (++rseq), room: g.room, no: n, base: baseCfg(x, ri), cfg: null, rajat: rajat });
         }
       });
     });
@@ -8301,7 +8414,8 @@ renderGlass29(); renderK210();
     + '<div class="banner x-rasent" role="status" hidden><p class="sm"><span class="b">Valinnat on lähetetty.</span> '
     + FACT + ' käsittelee ne. Voit muuttaa valintoja ' + DL + ' asti ja lähettää muutokset uudelleen.</p></div>'
     + '<p class="sm mu x-raintro">' + FACT + ' on valinnut talosi ikkunat ja ovet, ja ne sisältyvät talokauppaan. '
-    + 'Voit vaihtaa valintoja ja näet heti, mitä muutos maksaa.</p>'
+    + 'Voit vaihtaa valintoja ja näet heti, mitä muutos maksaa. '
+    + 'Osan valinnoista talotehdas on päättänyt talon mukaan, ja näet ne aukon kohdalla.</p>'
     + '<div class="x-rarooms"></div>'
     + '<div class="x-rahelp"><p class="b">Kysyttävää valinnoista?</p>'
     + '<p class="sm mu">' + FACT + ' vastaa talosi ikkunoista ja ovista, myös silloin kun vaihdat valintaa.</p>'
@@ -8400,6 +8514,16 @@ renderGlass29(); renderK210();
     openEdit('all');
   }
 
+  /* Massamuokkauksessa pätevät ne rajaukset, jotka koskevat kaikkia valittuja aukkoja. */
+  function massLim() {
+    var ids = massSnap ? massSnap.ids : selIds();
+    var rows = ids.map(find).filter(Boolean);
+    if (!rows.length) return [];
+    return Object.keys(LIM).filter(function (k) {
+      return rows.every(function (r) { return (r.rajat || []).indexOf(k) >= 0; });
+    });
+  }
+
   function massWriteBack() {
     hanke.forEach(function (s) {
       s.rows.forEach(function (row) {
@@ -8434,6 +8558,17 @@ renderGlass29(); renderK210();
       if (inf) inf.textContent = rowInfo(c);
     }
     if (nm && changed(r)) { var t = D.createElement('span'); t.className = 'tag'; t.textContent = 'Oma valinta'; nm.appendChild(t); }
+    /* Rivi kertoo, mitkä valinnat tulevat talon suunnitelmasta, jottei ostajan tarvitse
+       avata jokaista aukkoa nähdäkseen mitä hän voi vaihtaa. */
+    var lukitut = (r.rajat || []).filter(function (k) { return LIM[k] && LIM[k].lukko; });
+    if (inf && lukitut.length) {
+      var lp = D.createElement('p');
+      lp.className = 'sm mu x-ralockrow';
+      lp.textContent = 'Talon suunnitelmasta: ' + lukitut.map(function (k) {
+        return (LIM[k].lukkoOtsikko || LIM[k].otsikko).toLowerCase();
+      }).join(', ') + '.';
+      inf.parentNode.insertBefore(lp, inf.nextSibling);
+    }
     /* Muutetulla rivillä näkyy myös se, mikä talotehtaan valinta oli. */
     if (inf && changed(r)) {
       var was = D.createElement('p');
@@ -8690,6 +8825,142 @@ renderGlass29(); renderK210();
     });
   }
 
+  /* ---------- rajausten esitys ----------
+     Lukittu valinta ei ole kysymys: jäljellä on talotehtaan valinta ja sen syy.
+     Rajattu joukko näyttää vain sallitut, ja kertoo että joukko on rajattu, ettei
+     ostaja jää etsimään puuttuvia vaihtoehtoja. */
+  var GSEL = '[role="radiogroup"], .cl, .seg, .g4m, .cgrid, .hgrid, .g2';
+  function optName(el) {
+    var t = el.querySelector('.pc-t') || el.querySelector('.b');
+    if (t) return txt(t);
+    return String(el.getAttribute('aria-label') || txt(el)).trim();
+  }
+  function groupsByTitle(v, title) {
+    var out = [], t = title.toLowerCase();
+    $$('section, .need, .x-tier', v).forEach(function (g) {
+      var id = g.getAttribute('aria-labelledby'), h = id ? D.getElementById(id) : null;
+      if (!h || !g.contains(h)) h = g.querySelector('h2, h3') || h;
+      if (h && txt(h).toLowerCase() === t) out.push(g);
+    });
+    return out;
+  }
+  var LUKKO_IKONI = '<svg class="x-ralock-i" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="none" '
+    + 'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+    + '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  function limNote(g, cls, text, ikoni) {
+    var p = g.querySelector('.' + cls);
+    if (!p) {
+      p = D.createElement('p');
+      p.className = 'sm ' + cls + ' x-ralim';
+      var h = g.querySelector('.lab') || g.querySelector('h2, h3');
+      if (h && h.parentNode === g) g.insertBefore(p, h.nextSibling);
+      else if (h && h.parentNode.parentNode === g) g.insertBefore(p, h.parentNode.nextSibling);
+      else g.insertBefore(p, g.firstChild);
+    }
+    p.textContent = '';
+    if (ikoni) { var sp = D.createElement('span'); sp.innerHTML = LUKKO_IKONI; p.appendChild(sp.firstChild); }
+    p.appendChild(D.createTextNode(text));
+    return p;
+  }
+  function limOff(v) {
+    $$('[data-ral]', v).forEach(function (el) {
+      el.hidden = el.getAttribute('data-ral') === '1';
+      el.removeAttribute('data-ral');
+      el.removeAttribute('aria-disabled');
+    });
+    $$('.x-ralim', v).forEach(function (p) { p.parentNode.removeChild(p); });
+    $$('[data-ral-t]', v).forEach(function (h) { h.textContent = h.getAttribute('data-ral-t'); h.removeAttribute('data-ral-t'); });
+    $$('.x-ralocked, .x-ranarrow, .x-ralone', v).forEach(function (g) { g.classList.remove('x-ralocked', 'x-ranarrow', 'x-ralone'); });
+  }
+  function limOn(v, r) {
+    limOff(v);
+    /* Lukittua valintaa ei voi muuttaa massanakaan, joten sen vaihtoehto ei ole
+       massamuokkauksen listalla lainkaan. */
+    if (v === VIEW[K5]) {
+      (r.rajat || []).forEach(function (key) {
+        var L = LIM[key];
+        if (!L || !L.lukko) return;
+        $$('.x-jump button, [aria-pressed]', v).forEach(function (ch) {
+          if (txt(ch).toLowerCase() !== L.otsikko.toLowerCase()) return;
+          if (!ch.hasAttribute('data-ral')) ch.setAttribute('data-ral', ch.hidden ? '1' : '0');
+          ch.hidden = true;
+        });
+      });
+    }
+    (r.rajat || []).forEach(function (key) {
+      var L = LIM[key]; if (!L) return;
+      groupsByTitle(v, L.otsikko).forEach(function (g) {
+        var opts = $$('[aria-pressed], [role="radio"]', g).filter(function (o) { return !o.closest('aside'); });
+        if (!opts.length) return;
+        /* Osio voi sisältää useita valintoja, esimerkiksi ulko- ja sisäpinnan värin.
+           Rajaus koskee vain niitä, joissa sallittu arvo esiintyy: muut, kuten
+           puolen vaihtokytkin, jätetään rauhaan. */
+        var subs = [];
+        opts.forEach(function (o) {
+          var c = o.closest(GSEL) || g, e = null;
+          subs.forEach(function (x) { if (x.c === c) e = x; });
+          if (!e) { e = { c: c, opts: [] }; subs.push(e); }
+          e.opts.push(o);
+        });
+        var jaa = [], yksi = true, koskee = 0;
+        subs.forEach(function (sub) {
+          var ok = sub.opts.filter(function (o) { return L.salli.indexOf(optName(o)) >= 0; });
+          if (!ok.length) return;
+          koskee++;
+          if (ok.length !== 1) yksi = false;
+          sub.opts.forEach(function (o) {
+            if (ok.indexOf(o) >= 0) { jaa.push(o); return; }
+            if (!o.hasAttribute('data-ral')) o.setAttribute('data-ral', o.hidden ? '1' : '0');
+            o.hidden = true;
+          });
+        });
+        if (!koskee) return;
+        /* Näytä kaikki -painike pois, jos sen takaa ei jää mitään */
+        $$('details.mx, details', g).forEach(function (d) {
+          var nay = $$('[aria-pressed], [role="radio"]', d).filter(function (o) { return !o.hidden; });
+          if (nay.length) return;
+          if (!d.hasAttribute('data-ral')) d.setAttribute('data-ral', d.hidden ? '1' : '0');
+          d.hidden = true;
+        });
+        if (yksi) {
+          g.classList.add('x-ralocked');
+          /* Osion oma johdanto neuvoo valitsemaan, joten se on väärässä, kun valinta
+             on lukittu. Sama koskee avattavia osioita, jotka lupaavat lisää valintaa. */
+          $$('.lab p', g).forEach(function (p) {
+            if (!p.hasAttribute('data-ral')) p.setAttribute('data-ral', p.hidden ? '1' : '0');
+            p.hidden = true;
+          });
+          $$('details', g).forEach(function (d) {
+            if (!d.hasAttribute('data-ral')) d.setAttribute('data-ral', d.hidden ? '1' : '0');
+            d.hidden = true;
+          });
+          /* Kysymysotsikko ei kysy enää mitään, kun vastauksia on yksi. */
+          if (L.lukkoOtsikko) {
+            var hh = g.getAttribute('aria-labelledby') ? D.getElementById(g.getAttribute('aria-labelledby')) : null;
+            if (!hh || !g.contains(hh)) hh = g.querySelector('h2, h3');
+            if (hh && !hh.hasAttribute('data-ral-t')) { hh.setAttribute('data-ral-t', hh.textContent); hh.textContent = L.lukkoOtsikko; }
+          }
+          jaa.forEach(function (o) {
+            o.setAttribute('aria-disabled', 'true');
+            if (!o.hasAttribute('data-ral')) o.setAttribute('data-ral', '0');
+            var sub = o.closest(GSEL);
+            if (sub) sub.classList.add('x-ralone');
+          });
+          limNote(g, 'x-ralock-s', FACT + ' on päättänyt tämän. ' + L.syy
+            + ' Jos se ei sovi taloosi, ota yhteyttä talomyyjään ennen lähettämistä.', true);
+          /* Massamuokkauksessa lukittua ei muuteta lainkaan, joten osio ei ole siellä. */
+          if (v === VIEW[K5]) {
+            if (!g.hasAttribute('data-ral')) g.setAttribute('data-ral', g.hidden ? '1' : '0');
+            g.hidden = true;
+          }
+        } else {
+          g.classList.add('x-ranarrow');
+          limNote(g, 'x-ranarrow-s', FACT + ' on rajannut vaihtoehdot. ' + L.syy, true);
+        }
+      });
+    });
+  }
+
   function apply(on, key) {
     allCfg().forEach(function (k) {
       var v = VIEW[k]; if (!v) return;
@@ -8704,7 +8975,9 @@ renderGlass29(); renderK210();
         setText(v.querySelector('aside.side h2'), label(r));
         setText(v.querySelector('aside.side .opt2 p.sm'), 'Sis. alv. Talotehtaan valinta, rahti ja asennus sisältyvät talokauppaan.');
         reprice(v, r);
+        limOn(v, r);
       } else {
+        limOff(v);
         setText($('.x-racxt', box), null);
         setText($('.x-racxi', box), null);
         setText(v.querySelector('aside.side h2'), null);
@@ -8771,8 +9044,12 @@ renderGlass29(); renderK210();
         if (mMine) {
           var nm = massSnap ? massSnap.ids.length : 0;
           setText($('.x-racxt', bx), nm === 1 ? 'Muokkaat yhtä talosi aukkoa' : 'Muokkaat ' + nm + ' talosi aukkoa');
-          setText($('.x-racxi', bx), 'Muutos koskee kaikkia valitsemiasi aukkoja. Näet hinnan muutoksen oikealla.');
-        } else { setText($('.x-racxt', bx), null); setText($('.x-racxi', bx), null); }
+          var ml = massLim(), lukossa = ml.filter(function (k) { return LIM[k] && LIM[k].lukko; });
+          var nimet = lukossa.map(function (k) { return (LIM[k].lukkoOtsikko || LIM[k].otsikko).toLowerCase(); });
+          setText($('.x-racxi', bx), 'Muutos koskee kaikkia valitsemiasi aukkoja. Näet hinnan muutoksen oikealla.'
+            + (nimet.length ? ' ' + cap(nimet.join(' ja ')) + ' tulee talon suunnitelmasta, eikä sitä muuteta täällä.' : ''));
+          limOn(vm, { rajat: ml });
+        } else { setText($('.x-racxt', bx), null); setText($('.x-racxi', bx), null); limOff(vm); }
       }
     }
     var on = !!active && allCfg().indexOf(k) >= 0;
@@ -8819,6 +9096,9 @@ renderGlass29(); renderK210();
 
   D.addEventListener('click', function (e) {
     if (!e.target.closest) return;
+    /* Lukittua valintaa ei voi vaihtaa: se on talotehtaan päätös, ei ostajan. */
+    var lk = e.target.closest('.x-ralocked');
+    if (lk && e.target.closest('[aria-disabled="true"]')) { e.preventDefault(); e.stopPropagation(); return; }
     var ed = e.target.closest('.x-raedit');
     if (ed && V.contains(ed)) {
       e.preventDefault();
