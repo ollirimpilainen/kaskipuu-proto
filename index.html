@@ -8704,6 +8704,7 @@ renderGlass29(); renderK210();
   function resetDemo() {
     RW.forEach(function (r) { if (r.isDoor) r.dsnap = null; else r.cfg = null; });
     sentSig = null; lastMass = null; massSnap = null; SEL = null; massOn = false;
+    raClear();
     release(); restoreHanke();
     okClear();
     raRender();
@@ -8874,15 +8875,28 @@ renderGlass29(); renderK210();
     try {
       if (r.isDoor) {
         var da = doorInfo(r.dbase.state), db = doorInfo(r.dsnap.state);
+        var dHinta = function (kopioi) {
+          try {
+            var o = copy(r.dbase.state);
+            kopioi(o, r.dsnap.state);
+            var x = diff(doorCalc(o), doorCalc(r.dbase.state));
+            if (x.tuntematon || !x.d) return '';
+            return (x.d > 0 ? '+' : '') + hinta(x.d, x.ph);
+          } catch (e2) { return ''; }
+        };
+        var kopioiRyhma = function (g) {
+          return function (o, uusi) { if (g) o.sel[g.k] = uusi.sel[g.k]; };
+        };
         var vanha = r.nimi || (da.typeName + ', ' + da.model), uusi = db.typeName + ', ' + db.model;
-        if (vanha !== uusi) out.push(['Ovi', vanha + ' → ' + uusi]);
-        if (da.rak !== db.rak) out.push(['Rakenne', da.rak + ' → ' + db.rak]);
+        if (vanha !== uusi) out.push(['Ovi', vanha + ' → ' + uusi, dHinta(kopioiRyhma(dByClass('md4')[0]))]);
+        if (da.rak !== db.rak) out.push(['Rakenne', da.rak + ' → ' + db.rak, dHinta(kopioiRyhma(dFindPc(/lämpö/i)))]);
         if (da.lasi !== db.lasi) out.push(['Lasi', (da.lasi || 'ei lasia') + ' → ' + (db.lasi || 'ei lasia')]);
-        if (da.luk !== db.luk) out.push(['Lukitus', da.luk + ' → ' + db.luk]);
+        if (da.luk !== db.luk) out.push(['Lukitus', da.luk + ' → ' + db.luk, dHinta(kopioiRyhma(dFindPc(/lukitus/i)))]);
         if (da.color !== db.color) out.push(['Väri', da.color + ' → ' + db.color]);
         var dl = db.adds.filter(function (x) { return da.adds.indexOf(x) < 0; });
         var dp = da.adds.filter(function (x) { return db.adds.indexOf(x) < 0; });
-        if (dl.length || dp.length) out.push(['Lisävarusteet', lisPoi(dl, dp)]);
+        if (dl.length || dp.length) out.push(['Lisävarusteet', lisPoi(dl, dp),
+          dHinta(function (o, uusi) { o.chk = copy(uusi.chk); })]);
         return out;
       }
       var a = r.base, b = r.cfg;
@@ -9157,9 +9171,40 @@ renderGlass29(); renderK210();
     });
   }
 
+  /* Ostajan omat valinnat säilyvät uudelleenlatauksen yli samalla tavalla kuin
+     kuluttajan ostoskori. Ilman tätä säilytystä yksikin lataus pyyhki työn. */
+  var RAKEY = 'kaski-proto-ra-v1', raLadattu = false;
+  function raSave() {
+    if (typeof PERSIST !== 'undefined' && !PERSIST) return;
+    try {
+      sessionStorage.setItem(RAKEY, JSON.stringify({
+        rows: RW.map(function (r) { return r.isDoor ? (r.dsnap || null) : (r.cfg || null); }),
+        sent: sentSig
+      }));
+    } catch (e) { }
+  }
+  function raLoad() {
+    if (raLadattu) return;
+    raLadattu = true;
+    if (typeof PERSIST !== 'undefined' && !PERSIST) return;
+    try {
+      var st = JSON.parse(sessionStorage.getItem(RAKEY) || 'null');
+      if (!st || !st.rows || st.rows.length !== RW.length) return;
+      RW.forEach(function (r, i) {
+        if (!st.rows[i]) return;
+        if (r.isDoor) r.dsnap = st.rows[i]; else r.cfg = st.rows[i];
+      });
+      if (st.sent) sentSig = st.sent;
+    } catch (e) { }
+  }
+  function raClear() {
+    try { sessionStorage.removeItem(RAKEY); } catch (e) { }
+  }
+
   function raRender() {
     if (!roomsEl) return;
     build();
+    raLoad();
     roomsEl.textContent = '';
     var seen = {}, nw = 0, nd = 0;
     OFFER.forEach(function (g) {
@@ -9262,6 +9307,8 @@ renderGlass29(); renderK210();
     if (lg) lg.textContent = pay ? 'Maksa ja lähetä' : 'Lähetä valinnat';
     /* Kuittaus koskee niitä valintoja, jotka olivat näkyvissä kuitattaessa. */
     if (okBox && okBox.checked && okSig !== sig()) okClear(); else okSync();
+
+    raSave();
 
     /* Kiitos */
     var vs = VC.querySelector('.x-ravsum'), vl = VC.querySelector('.x-ravlist'), vn = VC.querySelector('.x-ravnext');
@@ -9531,7 +9578,8 @@ renderGlass29(); renderK210();
     [/, sama kuin valitsemasi\./, ', talotehtaan valinta.'],
     [/on valittu, ellet valitse toisin\./, 'on talotehtaan valinta.'],
     [/\S+ on valittu, koska se on Kasken oletus\./, 'Malli on talotehtaan valinta.'],
-    [/Molemmat ovat valkoiset, ellet valitse toisin\./, 'V\u00e4rit ovat talotehtaan valinta.']
+    [/Molemmat ovat valkoiset, ellet valitse toisin\./, 'V\u00e4rit ovat talotehtaan valinta.'],
+    [/, ellet valitse toisin\./, ', talotehtaan valinta.']
   ];
   function oletusTekstit(v, paalle) {
     $$('p, span', v).forEach(function (el) {
