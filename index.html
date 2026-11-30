@@ -8271,24 +8271,28 @@ renderGlass29(); renderK210();
   var OVI_KHH = {
     door: true, w: 990, h: 2090, hinta: 480230, nimi: 'Parvekeovi, alumiini', laji: 'parvekeovi',
     kuva: 'img/ovi-alumiini.jpg', info: '990 × 2090 mm, valkoinen, kuvioitu näkösuojalasi',
+    ulkovari: 'S 0502-Y', lasi: 'nako', turva: true, karmi: 130,
     valinnat: [['Rakenne', 'Lämpimämpi'], ['Lasi', 'Kuvioitu näkösuoja'],
     ['Lukitus', 'Käyttölukko ja turvalukko'], ['Väri', 'Valkoinen']]
   };
   var OVI_OHH = {
     door: true, w: 1390, h: 2090, hinta: 746740, nimi: 'Parvekeovi, alumiini', laji: 'parvekeovi',
     kuva: 'img/ovi-alumiini.jpg', info: '1390 × 2090 mm, tummanruskea, kirkas lasi',
+    ulkovari: 'RR32', lasi: 'kirkas', turva: true, karmi: 170,
     valinnat: [['Rakenne', 'Lämpimämpi'], ['Lasi', 'Kirkas, karkaistu'],
     ['Lukitus', 'Käyttölukko ja turvalukko'], ['Väri', 'Tummanruskea, sisältä valkoinen']]
   };
   var OVI_ETE = {
     door: true, w: 990, h: 2090, hinta: 417196, nimi: 'Ulko-ovi, Kaski Design',
     kuva: 'img/ovi-design.jpg', info: '990 × 2090 mm, tummanruskea, kirkas lasi',
+    ulkovari: 'RR32', lasi: 'kirkas', turva: true, karmi: 170,
     valinnat: [['Rakenne', 'Lämpimämpi'], ['Lasi', 'Kirkas'],
     ['Lukitus', 'Käyttölukko ja turvalukko'], ['Väri', 'Tummanruskea, sisältä valkoinen']]
   };
   var OVI_VAR = {
     door: true, w: 990, h: 2090, hinta: 336286, nimi: 'Varasto-ovi', laji: 'varasto-ovi',
     kuva: 'img/ovi-varasto.jpg', info: '990 × 2090 mm, tummanruskea',
+    ulkovari: 'RR32', turva: false, lampo: false,
     valinnat: [['Lasi', 'Ei lasia'], ['Lukitus', 'Yksi lukko'],
     ['Väri', 'Tummanruskea, sisältä valkoinen']]
   };
@@ -8358,22 +8362,68 @@ renderGlass29(); renderK210();
 
   /* Oven koko tulee tarjouksesta. Proton ovikoot ovat moduulimittoja (9×21), joiden
      millimitta on moduuli kertaa 100 miinus 10, joten oikea koko haetaan vertaamalla. */
-  function doorSnapBase(x) {
+  /* Tarjouksen ovi avataan proton konfiguraattorissa oikeana lajina, koossa ja
+     väreissä, jotta ostaja voi muuttaa sitä ilman että tuote vaihtuu toiseksi.
+     Piilotetut kentät (karmisyvyys, levike) täytetään, ettei polku jää umpikujaan. */
+  function dSecG(id) {
+    for (var i = 0; i < dG.length; i++) {
+      var it = dG[i].items && dG[i].items[0];
+      var sec = it && it.closest ? it.closest('section') : null;
+      if (sec && sec.getAttribute('aria-labelledby') === id) return dG[i];
+    }
+    return null;
+  }
+  function dSet(o, g, re) {
+    if (!g || !g.items) return false;
+    for (var i = 0; i < g.items.length; i++) {
+      if (re.test(gTitle(g, i))) { o.sel[g.k] = i; return true; }
+    }
+    return false;
+  }
+  function doorSnapBase(x, ri) {
     try {
       if (typeof doorDef === 'undefined' || !doorDef || typeof doorSnap !== 'function') return null;
+      if (typeof dG === 'undefined' || typeof gTitle !== 'function') return null;
       var o = copy(doorDef), osui = false;
-      if (x && x.w && x.h && typeof dG !== 'undefined' && typeof gTitle === 'function') {
-        var sizeG = dG.filter(function (g) { return g.size && String(g.k).indexOf(':seg') < 0; })[0];
-        if (sizeG) {
-          for (var i = 0; i < sizeG.items.length; i++) {
-            var mm = /(\d+)×(\d+)/.exec(gTitle(sizeG, i));
-            if (mm && (mm[1] * 100 - 10) === x.w && (mm[2] * 100 - 10) === x.h) { o.sel[sizeG.k] = i; osui = true; break; }
-          }
+
+      /* Laji: protossa ulko-ovi tai parvekeovi. Varasto-ovea ei ole, joten se
+         avautuu ulko-ovena ja rivin nimi kertoo tarjouksen tuotteen. */
+      if (typeof dByClass === 'function') {
+        dSet(o, dByClass('dr')[0], x.laji === 'parvekeovi' ? /parvekeovi/i : /ulko-ovi/i);
+        var cols = dByClass('ccard');
+        var cOut = cols.filter(function (g) { return !/in$/.test(g.k); })[0];
+        var cIn = cols.filter(function (g) { return /in$/.test(g.k); })[0];
+        if (x.ulkovari) dSet(o, cOut, new RegExp(x.ulkovari.replace(/\s+/g, '\\s*'), 'i'));
+        dSet(o, cIn, /S\s*0502-Y/i);
+      }
+
+      /* Koko: moduulimitta, jos se on proton listassa. Muuten omat mitat, jottei
+         konfiguraattori väitä ovea eri kokoiseksi kuin se tarjouksessa on. */
+      var sizeG = dG.filter(function (g) { return g.size && String(g.k).indexOf(':seg') < 0; })[0];
+      if (sizeG && x && x.w && x.h) {
+        for (var i = 0; i < sizeG.items.length; i++) {
+          var mm = /(\d+)×(\d+)/.exec(gTitle(sizeG, i));
+          if (mm && (mm[1] * 100 - 10) === x.w && (mm[2] * 100 - 10) === x.h) { o.sel[sizeG.k] = i; osui = true; break; }
         }
       }
+      /* Piilotetut pakolliset kentät: ilman arvoa Seuraava ei vie eteenpäin. */
+      /* Huone ja levike ovat oven omia kenttia, eivät valintaryhmia. Ilman niitä
+         Seuraava-painike ei vie eteenpäin, koska molemmat ovat pakollisia. */
+      if (typeof ri === 'number' && ri >= 0) { o.room = ri; o.roomFrom = true; }
+      o.lev = 0;
+      var kg = dSecG('s-karmi');
+      if (!(x.karmi && dSet(o, kg, new RegExp('^' + x.karmi + '\\s*mm')))) dSet(o, kg, /tarkistetaan/i);
+      dSet(o, dSecG('s-lev'), /ei levikettä/i);
+
+      if (typeof dFindPc === 'function') {
+        /* Lasi ja lukitus tarjoukselta. */
+        if (x.lasi === 'nako') dSet(o, dFindPc(/näkösuoja/i), /näkösuoja/i);
+        else if (x.lasi === 'kirkas') dSet(o, dFindPc(/näkösuoja/i), /kirkas/i);
+        if (x.turva) dSet(o, dFindPc(/lukitus/i), /lisäturva/i);
+        if (x.lampo !== false) dSet(o, dFindPc(/lämpö/i), /lämpimämpi/i);
+      }
+
       var s = doorSnap(o);
-      /* Vertailuarvo otetaan talteen ennen näyttöä varten tehtyjä ylikirjoituksia.
-         Muuten aukon avaaminen muuttamatta mitään merkitsisi rivin muutetuksi. */
       if (s) s.raw = JSON.stringify([s.name, s.info, s.price]);
       /* Tarjouksessa on myös ovi, jonka moduulimittaa ei ole proton vakiokoissa.
          Näytetään silloin tarjouksen oma millimitta, ettei rivi valehtele. */
@@ -8391,14 +8441,14 @@ renderGlass29(); renderK210();
       g.items.forEach(function (x) {
         var rajat = x.rajat || VAKIO;
         if (x.door) {
-          var d = doorSnapBase(x);
+          var d = doorSnapBase(x, ri);
           if (!d) return;
           if (x.nimi) d.name = x.nimi;
           if (x.info) d.info = x.info;
           nd2++;
           RW.push({
             id: 'ra' + (++rseq), room: g.room, isDoor: true, no: nd2, laji: x.laji || 'ulko-ovi', nimi: x.nimi || null,
-            kuva: x.kuva || null, kuvaton: !!x.nimi && !x.kuva, valinnat: x.valinnat || null, lukittu: !!x.nimi,
+            kuva: x.kuva || null, kuvaton: !!x.nimi && !x.kuva, valinnat: x.valinnat || null,
             dbase: d, dsnap: null, rajat: rajat, oprice: x.hinta || 0
           });
         } else {
@@ -8708,17 +8758,7 @@ renderGlass29(); renderK210();
     if (acts) {
       var as = $$('a', acts);
       as.forEach(function (a, i) { if (i > 1) a.parentNode.removeChild(a); });
-      /* Proton ovikonfiguraattori ei tunne tarjouksen ovituotteita, joten muokkaus
-         avaisi eri tuotteen. Rivi on silloin lukittu eikä tarjoa väärää valintaa. */
-      if (r.lukittu) {
-        as.forEach(function (a2) { if (a2.parentNode) a2.parentNode.removeChild(a2); });
-        var lk2 = D.createElement('p');
-        lk2.className = 'sm mu x-ralocked2';
-        lk2.textContent = 'Talotehtaan valinta. Tämän oven vaihdosta sovitaan talotehtaan kanssa.';
-        acts.parentNode.insertBefore(lk2, acts);
-        acts.parentNode.removeChild(acts);
-      }
-      if (as[0] && !r.lukittu) {
+      if (as[0]) {
         as[0].className = 'act x-raedit';
         as[0].setAttribute('href', r.isDoor ? '#ovi' : '#rakenne');
         as[0].setAttribute('role', 'button');
@@ -8729,7 +8769,7 @@ renderGlass29(); renderK210();
         as[0].appendChild(D.createTextNode('Muuta valintaa'));
         as[0].setAttribute('aria-label', 'Muuta valintaa: ' + label(r));
       }
-      if (as[1] && !r.lukittu) {
+      if (as[1]) {
         as[1].className = 'act x-raundo';
         as[1].setAttribute('href', '#ra-tarjous');
         as[1].setAttribute('role', 'button');
@@ -9193,11 +9233,25 @@ renderGlass29(); renderK210();
       if (mine && r) {
         setText($('.x-racxt', box), label(r));
         setText($('.x-racxi', box), 'Talotehtaan aukko ' + sizeOf(r) + '. Mitat, karmisyvyys ja asennus tulevat talosi suunnitelmasta, joten niitä ei valita tässä.');
+        /* Kokoa ei valita tässä, eikä proton ovikoissa ole kaikkia tarjouksen mittoja,
+           joten yhteenveto ei saa näyttää omaa kokoaan. Oikea mitta on yllä. */
+        if (r.isDoor) {
+          doorName();
+          $$('aside.side dl.sum dt', v).forEach(function (dt) {
+            if (!/^koko/i.test(txt(dt))) return;
+            dt.hidden = true;
+            if (dt.nextElementSibling) dt.nextElementSibling.hidden = true;
+          });
+        }
         setText(v.querySelector('aside.side h2'), label(r));
         setText(v.querySelector('aside.side .opt2 p.sm'), 'Sis. alv. Talotehtaan valinta, rahti ja asennus sisältyvät talokauppaan.');
         reprice(v, r);
         limOn(v, r);
       } else {
+        $$('aside.side dl.sum dt[hidden]', v).forEach(function (dt) {
+          dt.hidden = false;
+          if (dt.nextElementSibling) dt.nextElementSibling.hidden = false;
+        });
         limOff(v);
         setText($('.x-racxt', box), null);
         setText($('.x-racxi', box), null);
@@ -9418,7 +9472,22 @@ renderGlass29(); renderK210();
   /* Oven mallivalinta ei kutsu rendera, joten hintateksti päivitetään myös sitä kautta. */
   if (typeof renderDoor === 'function') {
     var _rd = renderDoor;
-    renderDoor = function () { _rd(); paint(); };
+    renderDoor = function () { _rd(); paint(); doorName(); };
+  }
+
+  /* Talotehtaan ovi on tarjouksen tuote, jota proton mallilistassa ei ole.
+     Yhteenveto kertoo sen nimen niin kauan kuin ostaja ei ole vaihtanut mallia. */
+  function doorName() {
+    var r = active ? find(active) : null;
+    if (!r || !r.isDoor || !r.nimi || changed(r)) return;
+    CKD.forEach(function (key) {
+      var v = VIEW[key]; if (!v) return;
+      $$('aside.side dl.sum dt', v).forEach(function (dt) {
+        if (!/^ovi$/i.test(txt(dt))) return;
+        var dd = dt.nextElementSibling;
+        if (dd && txt(dd) !== r.nimi) dd.textContent = r.nimi;
+      });
+    });
   }
 
   var _show = show;
