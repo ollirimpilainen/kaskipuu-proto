@@ -1286,6 +1286,11 @@ select.x-sel[data-pro="hela"] { width:100%;max-width:none }
 /* Yksin jäänyt vaihtoehto ei jätä tyhjiä sarakkeita monivalinnan ruudukkoon. */
 .x-ralone { display:flex !important;flex-wrap:wrap;gap:12px }
 .x-ralone > * { flex:0 1 auto;max-width:320px }
+
+/* Toiminnot kaartyvat omille riveilleen kapealla ruudulla: .acts{flex-wrap:nowrap}
+   kumoaisi muuten naiden nakymien oman saannon. */
+#v-ra-tarjous .acts{flex-wrap:wrap}
+#v-ra-tarjous .acts .act{align-items:flex-start}
 /* Kierros 32: talotehtaan brändikerros ra-näkymissä.
    Kaikki värit ja fontit tulevat r32.js:n TB-objektista muuttujina, joten
    toisen talotehtaan ilme ei vaadi muutoksia tähän tiedostoon. */
@@ -9258,7 +9263,17 @@ renderGlass29(); renderK210();
     if (un && V.contains(un)) {
       e.preventDefault();
       var ur = find(un.getAttribute('data-ra'));
-      if (ur) { if (ur.isDoor) ur.dsnap = null; else ur.cfg = null; raRender(); }
+      if (ur) {
+        if (ur.isDoor) ur.dsnap = null; else ur.cfg = null;
+        /* Massamuutoksen banneri puhuisi summasta, joka ei enaa pida paikkaansa. */
+        if (massSnap && massSnap.ids && massSnap.ids.indexOf(ur.id) >= 0) { lastMass = null; massSnap = null; }
+        raRender();
+        /* Rivi rakennetaan uudestaan, joten fokus palautetaan saman rivin
+           jaljelle jaavaan toimintoon, ja muutos kuulutetaan. */
+        var fb = V.querySelector('.x-raedit[data-ra="' + ur.id + '"]');
+        if (fb && fb.focus) fb.focus();
+        if (typeof toast === 'function') toast('Talotehtaan valinta palautettu: ' + label(ur) + '.');
+      }
       return;
     }
     if (e.target.closest('.x-ralgo') && VL.contains(e.target.closest('.x-ralgo'))) { sentSig = sig(); }
