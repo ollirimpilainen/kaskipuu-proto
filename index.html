@@ -1328,6 +1328,10 @@ select.x-sel[data-pro="hela"] { width:100%;max-width:none }
 @media (max-width:760px){
   #v-ra-tarjous .room2 .it{padding:16px}
 }
+
+/* Pienoiskuva pitää aukon mittasuhteet 72 pikselin ruudussa. */
+#v-ra-tarjous .x-rapic{position:relative;display:flex;align-items:center;justify-content:center;width:72px;height:72px;flex:none}
+#v-ra-tarjous .x-rapic img{display:block}
 /* Kierros 31: hi-fi koko polulle. Kierroksen 27 x-hifi-kerros laajennettu tuotesivulta
    kaikkiin näkymiin: Kasken fontit ja värit, typografinen hierarkia, tilat ja kosketusalueet.
    Tuotesivun omat säännöt (#v-tuote.x-hifi) ovat tarkempia ja voittavat, joten se pysyy ennallaan. */
@@ -8699,6 +8703,36 @@ renderGlass29(); renderK210();
     return ok;
   };
 
+  /* Pienoiskuva samalla tavalla kuin konfiguraattorin esikatselussa: piirros
+     venytetään aukon mittasuhteisiin ja karmin väri piirretaan reunuksena.
+     Neliö antaisi väärän kuvan korkeasta ikkunasta. */
+  function rowPic(im, c) {
+    var wmm = +c.w, hmm = +c.h, box = 72;
+    if (!(wmm > 0) || !(hmm > 0) || !im.parentNode) return;
+    var iw = wmm >= hmm ? box : Math.round(box * wmm / hmm);
+    var ih = hmm >= wmm ? box : Math.round(box * hmm / wmm);
+    var wrap = im.parentNode;
+    if (!wrap.classList || !wrap.classList.contains('x-rapic')) {
+      wrap = D.createElement('span');
+      wrap.className = 'x-rapic';
+      im.parentNode.insertBefore(wrap, im);
+      wrap.appendChild(im);
+    }
+    im.style.width = iw + 'px';
+    im.style.height = ih + 'px';
+    im.style.objectFit = 'fill';
+    var hex = typeof winHex === 'function' ? winHex(c) : '';
+    if (!hex || (typeof isWhiteCol === 'function' && isWhiteCol(hex))) return;
+    var ov = D.createElement('span');
+    ov.className = 'x-tov';
+    ov.setAttribute('aria-hidden', 'true');
+    ov.style.width = iw + 'px';
+    ov.style.height = ih + 'px';
+    ov.style.borderColor = hex;
+    ov.style.borderWidth = Math.max(2, Math.round(iw * 0.06)) + 'px';
+    wrap.appendChild(ov);
+  }
+
   function rowEl2(r) {
     var el = rowTpl.cloneNode(true);
     el.className = 'it x-rait';
@@ -8720,6 +8754,7 @@ renderGlass29(); renderK210();
       if (im && jakos[c.jako]) {
         im.setAttribute('src', jakos[c.jako].src);
         im.setAttribute('alt', (r.nimi && !changed(r)) ? r.nimi : rowAlt(c));
+        rowPic(im, c);
       }
       /* Tarjouksen tuotetta ei aina voi rakentaa proton valinnoista. Silloin rivi
          kertoo tarjouksen nimen, kunnes ostaja tekee oman valintansa. */
