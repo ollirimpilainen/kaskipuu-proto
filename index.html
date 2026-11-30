@@ -1984,6 +1984,16 @@ body.x-tbon .x-mbar .btn { background:var(--tb-ink,#262626);border-color:var(--t
 .x-tb.x-hifi header.top p { color:var(--tb-ink) }
 .x-tb.x-hifi .x-logo { color:var(--tb-ink) }
 .x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
 /* Kierros 36: kassan rahti, toimitusaika ja kommentti, mittauskäynti yhteydenottopyyntönä, 96 mm:n karmi */
 .x-call36 { margin:0;align-self:start }
 .x-k96[hidden], .x-k96n[hidden], [aria-labelledby="s-kuka"] > .pc[hidden] { display:none }
@@ -10570,6 +10580,11 @@ renderGlass29(); renderK210();
                 dd0.open = true;
                 var sm0 = dd0.querySelector(':scope > summary');
                 if (sm0) { if (!sm0.hasAttribute('data-ral')) sm0.setAttribute('data-ral', sm0.hidden ? '1' : '0'); sm0.hidden = true; }
+                /* Avatun osan ohje ("sille voi valita eri värin") ei pidä paikkaansa, kun väri on jo valittu. */
+                $$('.mxb > p.sm', dd0).forEach(function (op) {
+                  if (!op.hasAttribute('data-ral')) op.setAttribute('data-ral', op.hidden ? '1' : '0');
+                  op.hidden = true;
+                });
               }
               lukkoKortit.push(o);
             });
