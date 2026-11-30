@@ -1453,6 +1453,46 @@ body.x-tbon .x-mbar .btn {
 .x-tb.x-hifi header.top p { color:var(--tb-ink) }
 .x-tb.x-hifi .x-logo { color:var(--tb-ink) }
 .x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
 /* Kierros 31: hi-fi koko polulle. Kierroksen 27 x-hifi-kerros laajennettu tuotesivulta
    kaikkiin näkymiin: Kasken fontit ja värit, typografinen hierarkia, tilat ja kosketusalueet.
    Tuotesivun omat säännöt (#v-tuote.x-hifi) ovat tarkempia ja voittavat, joten se pysyy ennallaan. */
@@ -8282,7 +8322,7 @@ renderGlass29(); renderK210();
   if (typeof WH === 'undefined' || !WH || typeof rowTpl === 'undefined' || !rowTpl) return;
 
   var FACT = '[Talotehdas]';
-  var DL = '[Talotehtaan päivämäärä]';
+  var DL = '11.12.2026';
   /* ---------- talotehtaan rajaukset ----------
      Talotehdas päättää osan valinnoista talon mukaan. Kaksi tapausta:
      lukittu (vain yksi vaihtoehto jäljellä) ja rajattu (osa vaihtoehdoista).
@@ -8304,13 +8344,21 @@ renderGlass29(); renderK210();
       syy: 'Makuuhuoneen ikkuna on hätäpoistumistie, joten sen on oltava avattava.'
     }
   };
-  var VAKIO = ['vari', 'lasi'];
+  /* Esimerkki on Kasken stagingin tarjous 27608, talomalli Auma 100/114 (Kannustalo).
+     Huoneet, aukot ja millimitat ovat tarjouksesta sellaisinaan, samoin talotehtaan
+     värivalinta: ulkopuolen alumiini RR 33 musta, puuosat valkoiset. Tarjouksessa ei
+     ole yhtään rajausta, joten yksikään valinta ei ole lukossa. */
+  var MALLI = 'Auma 100/114';
+  var VAKIO = [];
   var OFFER = [
-    { room: 'Olohuone', items: [{ w: 120, h: 140 }, { w: 120, h: 140 }, { w: 100, h: 120, lampo: 1 }] },
-    { room: 'Keittiö', items: [{ w: 100, h: 120 }] },
-    { room: 'Makuuhuone', items: [{ w: 120, h: 140, rajat: ['vari', 'lasi', 'avattava'] }] },
-    { room: 'Lastenhuone', items: [{ w: 120, h: 140, turva: 1, rajat: ['vari', 'lasi', 'avattava'] }] },
-    { room: 'Eteinen', items: [{ door: true, rajat: ['vari'] }] }
+    { room: 'Mh1', preset: 'Makuuhuone', items: [{ w: 990, h: 2090 }] },
+    { room: 'Mh2', preset: 'Makuuhuone', items: [{ w: 990, h: 2090 }] },
+    { room: 'Khh', preset: 'Muu', items: [{ door: true, w: 990, h: 2090 }] },
+    { room: 'Sauna ja Ph', preset: 'Kylpyhuone', items: [{ w: 690, h: 690 }, { w: 690, h: 690 }] },
+    { room: 'Ohh', preset: 'Olohuone', items: [{ w: 690, h: 2090 }, { w: 890, h: 2090 }, { door: true, w: 1390, h: 2090 }, { w: 690, h: 2090 }] },
+    { room: 'Keittiö', preset: 'Keittiö', items: [{ w: 1390, h: 690 }] },
+    { room: 'Eteinen', preset: 'Eteinen', items: [{ door: true, w: 990, h: 2090 }] },
+    { room: 'Varasto', preset: 'Muu', items: [{ door: true, w: 990, h: 2090 }] }
   ];
 
   var RW = [], built = false, rseq = 0, active = null, sentSig = null;
@@ -8320,9 +8368,21 @@ renderGlass29(); renderK210();
   var TI_THERMO = -1;
   if (typeof TIERS !== 'undefined' && TIERS) TIERS.forEach(function (t, k) { if (TI_THERMO < 0 && /^thermo$/i.test(String(t.n || ''))) TI_THERMO = k; });
 
+  /* Talotehtaan värivalinta tarjouksesta: ulkopuoli RR 33 musta, puuosat valkoiset.
+     Indeksit haetaan proton omista värinapeista nimellä, ettei niitä tarvitse arvata. */
+  function colIdx(gi, nimi) {
+    var l = (typeof colBtns !== 'undefined' && colBtns[gi]) ? colBtns[gi] : null;
+    if (!l) return null;
+    for (var i = 0; i < l.length; i++) {
+      var t = l[i].querySelector('.b');
+      if (t && txt(t).replace(/\s+/g, '').toLowerCase() === nimi.replace(/\s+/g, '').toLowerCase()) return i;
+    }
+    return null;
+  }
+
   function baseCfg(x, ri) {
     var c = copy(draft0);
-    c.room = ri; c.w = String(x.w); c.h = String(x.h); c.exact = false;
+    c.room = ri; c.w = String(x.w); c.h = String(x.h); c.exact = true;
     c.type = refType; c.jako = jako0;
     c.sel = needs.map(function () { return 0; });
     if (iH >= 0) c.sel[iH] = x.lampo ? needs[iH].n - 1 : 0;
@@ -8332,12 +8392,32 @@ renderGlass29(); renderK210();
     c.open = adds.map(function () { return false; });
     c.salekType = 0; c.inDiff = false;
     if (typeof setTier === 'function') setTier(c, x.lampo && TI_THERMO >= 0 ? TI_THERMO : 0);
+    var ulko = colIdx(0, 'RR33'), sisa = colIdx(1, 'RAL 9010');
+    if (ulko !== null) { c.col[0] = ulko; c.inDiff = true; }
+    if (sisa !== null) c.col[1] = sisa;
     return c;
   }
 
-  function doorSnapBase() {
+  /* Oven koko tulee tarjouksesta. Proton ovikoot ovat moduulimittoja (9×21), joiden
+     millimitta on moduuli kertaa 100 miinus 10, joten oikea koko haetaan vertaamalla. */
+  function doorSnapBase(x) {
     try {
-      if (typeof doorDef !== 'undefined' && doorDef && typeof doorSnap === 'function') return doorSnap(copy(doorDef));
+      if (typeof doorDef === 'undefined' || !doorDef || typeof doorSnap !== 'function') return null;
+      var o = copy(doorDef), osui = false;
+      if (x && x.w && x.h && typeof dG !== 'undefined' && typeof gTitle === 'function') {
+        var sizeG = dG.filter(function (g) { return g.size && String(g.k).indexOf(':seg') < 0; })[0];
+        if (sizeG) {
+          for (var i = 0; i < sizeG.items.length; i++) {
+            var mm = /(\d+)×(\d+)/.exec(gTitle(sizeG, i));
+            if (mm && (mm[1] * 100 - 10) === x.w && (mm[2] * 100 - 10) === x.h) { o.sel[sizeG.k] = i; osui = true; break; }
+          }
+        }
+      }
+      var s = doorSnap(o);
+      /* Tarjouksessa on myös ovi, jonka moduulimittaa ei ole proton vakiokoissa.
+         Näytetään silloin tarjouksen oma millimitta, ettei rivi valehtele. */
+      if (s && !osui && x && x.w && x.h) s.info = x.w + ' × ' + x.h + ' mm' + String(s.info).replace(/^[^,]*/, '');
+      return s;
     } catch (e) { }
     return null;
   }
@@ -8346,11 +8426,11 @@ renderGlass29(); renderK210();
     if (built) return;
     built = true;
     OFFER.forEach(function (g) {
-      var ri = roomIdx(g.room), n = 0;
+      var ri = roomIdx(g.preset || g.room), n = 0;
       g.items.forEach(function (x) {
         var rajat = x.rajat || VAKIO;
         if (x.door) {
-          var d = doorSnapBase();
+          var d = doorSnapBase(x);
           if (!d) return;
           RW.push({ id: 'ra' + (++rseq), room: g.room, isDoor: true, dbase: d, dsnap: null, rajat: rajat });
         } else {
@@ -8411,6 +8491,7 @@ renderGlass29(); renderK210();
     '<main class="c" style="padding-top:40px;padding-bottom:96px"><div class="lay">'
     + '<section class="plan" aria-labelledby="ra-h">'
     + '<div class="hh"><h1 id="ra-h">Talosi ikkunat ja ovet</h1></div>'
+    + '<p class="sm mu x-ramalli">' + MALLI + '</p>'
     + '<div class="banner x-rasent" role="status" hidden><p class="sm"><span class="b">Valinnat on lähetetty.</span> '
     + FACT + ' käsittelee ne. Voit muuttaa valintoja ' + DL + ' asti ja lähettää muutokset uudelleen.</p></div>'
     + '<p class="sm mu x-raintro">' + FACT + ' on valinnut talosi ikkunat ja ovet, ja ne sisältyvät talokauppaan. '
@@ -9151,6 +9232,19 @@ renderGlass29(); renderK210();
     }
     if (e.target.closest('.x-ralgo') && VL.contains(e.target.closest('.x-ralgo'))) { sentSig = sig(); }
   }, true);
+
+  /* Tarjouksessa 27608 ei ole rajauksia, joten esimerkki on ilman niitä. Rajausten
+     esitystavan saa näkyviin osoitteella ?rajat=1 tai kutsumalla tätä. */
+  window.__raRajat = function (keys) {
+    build();
+    RW.forEach(function (r) { r.rajat = keys || []; });
+    raRender();
+    return RW.length;
+  };
+  if (/[?&]rajat=1/.test(location.search)) {
+    var _b = build;
+    build = function () { _b(); RW.forEach(function (r) { if (!r.rajat || !r.rajat.length) r.rajat = r.isDoor ? ['vari'] : ['vari', 'lasi']; }); };
+  }
 
   var _render = render;
   render = function () { _render(); paint(); };
