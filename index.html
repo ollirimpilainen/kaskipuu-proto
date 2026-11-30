@@ -1454,6 +1454,25 @@ button.ccard .b{font-weight:400;color:var(--mu,#6b6b6b)}
 #v-ra-tarjous .x-rakaytym{display:inline-flex;align-items:center;gap:4px;margin-left:10px;font-weight:400}
 #v-ra-tarjous .x-rakaytym .x-lok-i{opacity:.75}
 .x-rakayty{margin:8px 0 0}
+
+/* Talon kuvat sivun alussa matalana rivinä: kuvat kertovat talon, joten otsikko
+   ja selite jäävät pois. Valokuvat ovat värillisiä, vain käyttöliittymä on
+   harmaa. */
+#v-ra-tarjous .x-ragal{margin:0 0 20px}
+#v-ra-tarjous .x-ragal > h2, #v-ra-tarjous .x-ragal > p{display:none}
+#v-ra-tarjous .x-ragal .x-tbgal-g{margin-top:0;gap:8px}
+#v-ra-tarjous .x-ragal .x-tbgal-g img{aspect-ratio:auto;height:170px}
+@media (max-width:760px){
+  #v-ra-tarjous .x-ragal .x-tbgal-g{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch}
+  #v-ra-tarjous .x-ragal .x-tbgal-g figure{flex:0 0 60%;scroll-snap-align:start}
+  #v-ra-tarjous .x-ragal .x-tbgal-g img{height:120px}
+}
+
+/* Yksi hiusviiva otsikon alle: summarivin oma yläviiva erotti ennen talotehtaan
+   summat, jotka poistuivat ostajan tilasta. */
+#v-ra-tarjous .ysum .ysum-b > .tot:first-child,
+#v-ra-laheta .ysum .ysum-b > .tot:first-child{border-top:0;padding-top:0}
 /* Kierros 31: hi-fi koko polulle. Kierroksen 27 x-hifi-kerros laajennettu tuotesivulta
    kaikkiin näkymiin: Kasken fontit ja värit, typografinen hierarkia, tilat ja kosketusalueet.
    Tuotesivun omat säännöt (#v-tuote.x-hifi) ovat tarkempia ja voittavat, joten se pysyy ennallaan. */
@@ -10063,9 +10082,19 @@ renderGlass29(); renderK210();
         + (onRajoja ? ' Osan valinnoista ' + FACT + ' on valinnut valmiiksi talosi mukaan, ja näet ne aukon kohdalla.' : '')
         + ' Valinnat viimeistään ' + DL + '. Sen jälkeen talotehtaan valinnat lähtevät sellaisinaan.';
     }
-    /* Galleria on talotehtaan esittelyä, ei osa tehtävää, joten se on sivun lopussa. */
+    /* Talon kuvat sivun alkuun johdannon jalkeen: ne kertovat, mistä talosta on
+       kyse, ja sivun pohjalla ne jäivät huomaamatta. Rivi on matala, jotta
+       aukkolista alkaa yhä ensimmäisellä ruudulla. */
     var gal = V.querySelector('.x-tbgal'), plan = V.querySelector('section.plan');
-    if (gal && plan && plan.lastElementChild !== gal) plan.appendChild(gal);
+    if (gal && plan) {
+      var kohta = V.querySelector('.x-raintro');
+      var jalkeen = kohta && kohta.parentNode === plan ? kohta.nextSibling : null;
+      if (!jalkeen && kohta && kohta.parentNode && kohta.parentNode.parentNode === plan) {
+        jalkeen = kohta.parentNode.nextSibling;
+      }
+      if (jalkeen !== gal) plan.insertBefore(gal, jalkeen || plan.firstChild);
+      gal.classList.add('x-ragal');
+    }
     /* Ostaja näkee vain sen, mitä hän maksaa, ja talotehtaan antaman talon
        kokonaishinnan. Kasken rivihintoja ja tarjouksen kuluja ei näytetä. */
     var kok = V.querySelector('.x-rakok'), kokp = V.querySelector('.x-rakokp');
