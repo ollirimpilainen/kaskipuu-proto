@@ -1493,6 +1493,16 @@ ul.x-mlist > li{grid-column:1/-1;display:grid;grid-template-columns:subgrid;marg
   ul.x-mlist{grid-template-columns:max-content minmax(0,1fr)}
   ul.x-mlist > li .num{grid-column:2}
 }
+/* Useamman ikkunan muokkaus aukkolistan yläpuolella, sama muutos muutoslistan alla. */
+#v-ra-tarjous .x-ramasswrap{margin:24px 0 0}
+#v-ra-tarjous .x-ramasswrap > .x-ramass{display:inline-flex;align-items:center;min-height:44px}
+#v-ra-tarjous .x-ramuutos .x-rasama{display:inline-flex;align-items:center;min-height:44px;margin-top:2px}
+/* Muutoslista jatkuu heti tekstisarakkeen alla: oikea sarake (hinta ja toiminnot)
+   ulottuu molemmille riveille, joten sen korkeus ei työnnä listaa alas. */
+#v-ra-tarjous .room2 .it > .x-raside{grid-column:-2 / -1;grid-row:1 / span 2;align-self:start}
+#v-ra-tarjous .room2 .it > .x-ramuutos{grid-column:2 / 3;margin-top:0}
+#v-ra-tarjous .room2 .it.itb > .x-ramuutos{grid-column:3 / 4}
+#v-ra-tarjous .room2 .it > .x-ramuutos li{grid-template-columns:max-content minmax(0,1fr) auto}
 /* Kierros 31: hi-fi koko polulle. Kierroksen 27 x-hifi-kerros laajennettu tuotesivulta
    kaikkiin näkymiin: Kasken fontit ja värit, typografinen hierarkia, tilat ja kosketusalueet.
    Tuotesivun omat säännöt (#v-tuote.x-hifi) ovat tarkempia ja voittavat, joten se pysyy ennallaan. */
@@ -1994,6 +2004,56 @@ body.x-tbon .x-mbar .btn { background:var(--tb-ink,#262626);border-color:var(--t
 .x-tb.x-hifi header.top p { color:var(--tb-ink) }
 .x-tb.x-hifi .x-logo { color:var(--tb-ink) }
 .x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
 /* Kierros 36: kassan rahti, toimitusaika ja kommentti, mittauskäynti yhteydenottopyyntönä, 96 mm:n karmi */
 .x-call36 { margin:0;align-self:start }
 .x-k96[hidden], .x-k96n[hidden], [aria-labelledby="s-kuka"] > .pc[hidden] { display:none }
@@ -2010,7 +2070,7 @@ body.x-tbon .x-mbar .btn { background:var(--tb-ink,#262626);border-color:var(--t
 .x-opt38 { margin:12px 0 4px 60px; display:flex; flex-direction:column; gap:8px }
 .x-lab38 { margin:4px 0 0; font-weight:650; font-size:14px }
 .x-bc38 { display:grid; grid-template-columns:1fr; gap:0 }
-.x-bcard38 { display:grid; grid-template-columns:24px 48px minmax(0,1fr) auto; gap:8px; align-items:center; text-align:left; padding:8px 0; min-height:44px; border:0; border-top:1.25px solid var(--ln, #ddd8d7); border-radius:0; background:transparent; color:var(--ink, #111010); font:inherit; font-weight:400; cursor:pointer }
+.x-bcard38 { display:grid; grid-template-columns:24px auto minmax(0,1fr) auto; gap:8px; align-items:center; text-align:left; padding:8px 0; min-height:44px; border:0; border-top:1.25px solid var(--ln, #ddd8d7); border-radius:0; background:transparent; color:var(--ink, #111010); font:inherit; font-weight:400; cursor:pointer }
 .x-bcard38 svg { display:block }
 .x-bcard38 .x-bct38 { display:flex; flex-direction:column; gap:2px; min-width:0 }
 .x-bcard38 .num { white-space:nowrap }
@@ -2050,6 +2110,9 @@ body.x-tbon .x-mbar .btn { background:var(--tb-ink,#262626);border-color:var(--t
    venyttää riviä palkin ulkopuolelle. */
 .side dl.sum { grid-template-columns:auto minmax(0,1fr) }
 .side dl.sum dd { white-space:normal; overflow-wrap:break-word; min-width:0 }
+/* Kaihdintyypin kuva: valokuva ikkunasta, ei pyöristystä */
+.x-bimg38 { display:block; width:64px; height:76px; object-fit:cover; border:1px solid var(--ln, #ddd8d7) }
+.x-mimg38 img { display:block; width:34px; height:40px; object-fit:cover }
 /* Kierros 39: osien mitat ja saranat jaon alla, esikatselun piirros, oven kätisyys, levike ja pariovi, näkösuojan pintanäyte. */
 .x-j39 { margin-top:24px;display:flex;flex-direction:column;gap:20px;max-width:640px }
 .x-j39[hidden], .x-j39 [hidden] { display:none !important }
@@ -2115,6 +2178,8 @@ body.x-tbon .x-mbar .btn { background:var(--tb-ink,#262626);border-color:var(--t
 aside dl.sum dd.x-s39h, aside dl.sum dd.x-s39m, aside dl.sum dd.x-s39d { white-space:normal !important;min-width:0;overflow-wrap:anywhere }
 .x-lev .pair.x-pair3 > .pc-sub { grid-column:1 / -1 }
 aside dl.sum .x-off39 { display:none !important }
+/* Lasin pintakuva: valokuva, ohut reuna, ei pyöristystä */
+.x-swimg39 { display:block; object-fit:cover; border:1px solid var(--ln, #ddd8d7) }
 
 /* mobiili */
 .x-mbar { display:none }
@@ -9036,7 +9101,7 @@ renderGlass29(); renderK210();
     el.id = 'v-' + id; el.className = 'x-view'; el.setAttribute('data-view', key); el.hidden = true;
     el.innerHTML = '<div class="w">'
       + '<header class="top"><div class="c"><span class="logo">' + FACT + '</span>'
-      + '<p class="sm mu x-ramaker">Ikkunat ja ovet: Kaski</p></div></header>' + inner + '</div>';
+      + '</div></header>' + inner + '</div>';
     D.body.appendChild(el);
     return el;
   }
@@ -9051,6 +9116,7 @@ renderGlass29(); renderK210();
     + '<p class="sm mu x-raintro">' + FACT + ' on valinnut talosi ikkunat ja ovet, ja ne sisältyvät talokauppaan. '
     + 'Voit vaihtaa valintoja ja näet heti, mitä muutos maksaa. '
     + 'Osan valinnoista talotehdas on päättänyt talon mukaan, ja näet ne aukon kohdalla.</p>'
+    + '<div class="x-ramasswrap"></div>'
     + '<div class="x-rarooms"></div>'
     + '<div class="x-rahelp"><p class="b">Kysyttävää valinnoista?</p>'
     + '<p class="sm mu">' + FACT + ' vastaa talosi ikkunoista ja ovista, myös silloin kun vaihdat valintaa.</p>'
@@ -9150,7 +9216,7 @@ renderGlass29(); renderK210();
   /* ---------- massamuokkaus: ostaja muuttaa useaa aukkoa kerralla ----------
      Sama näkymä ja sama tapa kuin kuluttajan ostoskorissa. Ovet eivät ole mukana,
      kuten ei kuluttajallakaan. */
-  var SEL = null, massOn = false, massSnap = null, keepHanke = null;
+  var SEL = null, massOn = false, massSnap = null, keepHanke = null, SAMA = null;
   function restoreHanke() {
     if (!keepHanke) return;
     hanke = keepHanke.rows;
@@ -9160,16 +9226,18 @@ renderGlass29(); renderK210();
     if (typeof renderHanke === 'function') renderHanke();
   }
   var hhEl = V.querySelector('.hh');
+  /* Useamman ikkunan muokkaus on aukkolistan yläpuolella, siellä missä ikkunat ovat. */
+  var mwEl = V.querySelector('.x-ramasswrap') || hhEl;
   var massLink = D.createElement('a');
   massLink.className = 'lk x-ramass';
   massLink.href = '#ra-tarjous';
   massLink.textContent = 'Muokkaa useaa ikkunaa kerralla';
-  if (hhEl) hhEl.appendChild(massLink);
+  if (mwEl) mwEl.appendChild(massLink);
   var selbar = WH.querySelector('.selbar') ? WH.querySelector('.selbar').cloneNode(true) : null;
   if (selbar && hhEl) {
     selbar.classList.add('x-raselbar');
     selbar.hidden = true;
-    hhEl.parentNode.insertBefore(selbar, hhEl.nextSibling);
+    mwEl.appendChild(selbar);
     var sbGo = selbar.querySelector('a.btn'), sbCancel = selbar.querySelector('a.lk');
     if (sbGo) { sbGo.setAttribute('href', '#muokkaa'); sbGo.className = 'btn bs x-ramassgo'; }
     if (sbCancel) { sbCancel.setAttribute('href', '#ra-tarjous'); sbCancel.className = 'lk sm x-ramasscancel'; }
@@ -9180,7 +9248,7 @@ renderGlass29(); renderK210();
     massBanner.hidden = true;
     var mbUndo = massBanner.querySelector('a.btn2');
     if (mbUndo) { mbUndo.setAttribute('href', '#ra-tarjous'); mbUndo.className = 'btn2 bs x-ramassundo'; mbUndo.textContent = 'Peru muutos'; }
-    hhEl.parentNode.insertBefore(massBanner, selbar ? selbar.nextSibling : hhEl.nextSibling);
+    mwEl.appendChild(massBanner);
   }
 
   function winRowsRa() { return RW.filter(function (r) { return !r.isDoor; }); }
@@ -9188,6 +9256,41 @@ renderGlass29(); renderK210();
   function snapTake() { return RW.map(function (r) { return r.isDoor ? copy(r.dsnap) : copy(r.cfg); }); }
   function snapPut(sn) { RW.forEach(function (r, i) { if (r.isDoor) r.dsnap = sn[i]; else r.cfg = sn[i]; }); }
 
+  /* Muutos on se, missä lähdeikkunan valinta poikkeaa talotehtaan valinnasta. Koko,
+     osien mitat ja saranat kuuluvat ikkunalle itselleen, joten niitä ei kopioida. */
+  var EI_KOPIOIDA = { w: 1, h: 1, exact: 1, j39: 1 };
+  function samaMuutos(src, dst) {
+    var a = src.base, b = src.cfg;
+    if (!b) return;
+    var c = copy(dst.cfg || dst.base);
+    Object.keys(b).forEach(function (k) {
+      if (EI_KOPIOIDA[k] || same(a[k], b[k])) return;
+      if (k === 'varu' && c.jako !== b.jako) return;
+      if (Array.isArray(a[k]) && Array.isArray(b[k]) && Array.isArray(c[k]) && a[k].length === b[k].length && c[k].length === b[k].length) {
+        b[k].forEach(function (x, i) { if (!same(x, a[k][i])) c[k][i] = x === undefined ? x : copy(x); });
+      } else c[k] = b[k] === undefined ? b[k] : copy(b[k]);
+    });
+    c = lukitutArvot(c, dst);
+    dst.cfg = winLook(c) === winLook(dst.base) ? null : c;
+  }
+  function teeSama() {
+    var src = find(SAMA);
+    var ids = selIds().filter(function (id) { return id !== SAMA; });
+    if (!src || !ids.length) return;
+    massSnap = { rows: snapTake(), ids: ids };
+    var ennen = 0, jalkeen = 0, ph = false;
+    ids.forEach(function (id) {
+      var r = find(id); if (!r || r.isDoor) return;
+      var x0 = delta(r); ennen += x0.d || 0;
+      samaMuutos(src, r);
+      var x1 = delta(r); jalkeen += x1.d || 0; ph = ph || !!x1.ph;
+    });
+    var dd = jalkeen - ennen;
+    lastMass = { n: ids.length, text: changeRows(src).map(function (x) { return x[1]; }).join(', '),
+      d: dd > 0 ? '+' + hinta(dd, ph) : 'ei lisähintaa' };
+    SEL = null; SAMA = null;
+    raRender();
+  }
   function startMass() {
     var ids = selIds();
     if (!ids.length) return;
@@ -9545,6 +9648,15 @@ renderGlass29(); renderK210();
     h.textContent = 'Muutit talotehtaan valintaa:';
     box.appendChild(h);
     box.appendChild(muutosUl(pairs));
+    /* Sama muutos muihin ikkunoihin: valitaan ikkunat ja muutos kopioidaan niihin. */
+    if (!r.isDoor && winRowsRa().length > 1) {
+      var sl = D.createElement('a');
+      sl.className = 'lk sm x-rasama';
+      sl.href = '#ra-tarjous';
+      sl.setAttribute('data-rasama', r.id);
+      sl.textContent = 'Tee sama muutos muihin ikkunoihin';
+      box.appendChild(sl);
+    }
     return box;
   }
 
@@ -10180,6 +10292,9 @@ renderGlass29(); renderK210();
         if (go2) go2.hidden = !nsel;
         var empty = selbar.querySelector('.grow > .sm:not(.b)');
         if (empty) empty.hidden = !!nsel;
+        if (go2) { if (!go2.hasAttribute('data-t0')) go2.setAttribute('data-t0', go2.textContent); go2.textContent = SAMA ? 'Tee sama muutos' : go2.getAttribute('data-t0'); }
+        if (empty) { if (!empty.hasAttribute('data-t0')) empty.setAttribute('data-t0', empty.textContent); empty.textContent = SAMA ? 'Valitse ikkunat, joihin teet saman muutoksen.' : empty.getAttribute('data-t0'); }
+        $$('[data-rack]', V).forEach(function (c2) { c2.hidden = !!SAMA && c2.getAttribute('data-rack') === SAMA; });
       }
     }
     if (massBanner) {
@@ -11021,9 +11136,15 @@ renderGlass29(); renderK210();
       return;
     }
     if (V.contains(e.target)) {
-      if (e.target.closest('.x-ramass')) { e.preventDefault(); SEL = {}; lastMass = null; massSnap = null; raRender(); return; }
-      if (e.target.closest('.x-ramasscancel')) { e.preventDefault(); SEL = null; raRender(); return; }
-      if (e.target.closest('.x-ramassgo')) { e.preventDefault(); startMass(); return; }
+      var samaL = e.target.closest('.x-rasama');
+      if (samaL) {
+        e.preventDefault(); SEL = {}; SAMA = samaL.getAttribute('data-rasama'); lastMass = null; massSnap = null; raRender();
+        if (mwEl && mwEl.scrollIntoView) mwEl.scrollIntoView({ block: 'start' });
+        return;
+      }
+      if (e.target.closest('.x-ramass')) { e.preventDefault(); SEL = {}; SAMA = null; lastMass = null; massSnap = null; raRender(); return; }
+      if (e.target.closest('.x-ramasscancel')) { e.preventDefault(); SEL = null; SAMA = null; raRender(); return; }
+      if (e.target.closest('.x-ramassgo')) { e.preventDefault(); if (SAMA) teeSama(); else startMass(); return; }
       if (e.target.closest('.x-ramassundo')) {
         e.preventDefault();
         if (massSnap) { snapPut(massSnap.rows); massSnap = null; }
@@ -11033,6 +11154,7 @@ renderGlass29(); renderK210();
       if (ck) {
         e.preventDefault();
         var cid = ck.getAttribute('data-rack');
+        if (cid === SAMA) return;
         SEL = SEL || {}; SEL[cid] = !SEL[cid];
         raRender(); return;
       }
@@ -12107,10 +12229,12 @@ function svg38(inner) { return '<svg viewBox="0 0 96 112" width="48" height="56"
 function glass38(f) { return '<rect x="20" y="16" width="56" height="80" fill="' + (f || '#e9edee') + '" stroke="currentColor" stroke-width="2"/>'; }
 function slats38(y0, y1) { var s = ''; for (var y = y0; y <= y1; y += 8) s += '<line x1="23" y1="' + y + '" x2="73" y2="' + y + '" stroke="currentColor" stroke-width="2.5"/>'; return s; }
 function pleats38(light) { var s = '', st = light ? 'currentColor' : '#fff'; for (var y = light ? 24 : 22; y <= (light ? 60 : 63); y += 9) s += '<path d="M' + (light ? 23 : 20) + ',' + y + ' l12.5,5 l12.5,-5 l12.5,5 l12.5,-5" fill="none" stroke="' + st + '" stroke-width="2.2"/>'; return s; }
+/* Sälekaihtimen tyypit valokuvina (Gemini-kuvat samasta ikkunasta, Olli 30.11.2026) */
+function bimg38(f) { return '<img class="x-bimg38" src="img/' + f + '" width="64" height="76" alt="" loading="lazy">'; }
 var BLIND38 = {
-  pinta: svg38(glass38() + '<rect x="15" y="10" width="66" height="11" fill="#fff" stroke="currentColor" stroke-width="2.5"/>' + slats38(27, 59)),
-  vekki: svg38(glass38() + pleats38(true)),
-  vekpim: svg38('<rect x="20" y="16" width="56" height="52" fill="#8e8a88"/>' + glass38('none') + pleats38(false))
+  pinta: bimg38('salek-pinta-asennus.jpg'),
+  vekki: bimg38('salek-vekki-classic.jpg'),
+  vekpim: bimg38('salek-vekki-pimentava.jpg')
 };
 function grid38(w, dash) { var a = ' stroke="currentColor" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="6 4"' : ''); return '<line x1="48" y1="16" x2="48" y2="96"' + a + '/><line x1="20" y1="56" x2="76" y2="56"' + a + '/>'; }
 var RIST38 = {
@@ -12299,7 +12423,7 @@ var mSs38 = null;
     l.querySelector('span.b').textContent = SK38[i].t;
     var w = l.querySelector('.why'); if (w) w.textContent = SK38[i].d;
     var sp = l.querySelector('input').nextElementSibling;
-    if (sp && !sp.querySelector('svg')) sp.insertAdjacentHTML('afterbegin', '<span class="x-mimg38">' + BLIND38[SK38[i].k] + '</span>');
+    if (sp && !sp.querySelector('.x-mimg38')) sp.insertAdjacentHTML('afterbegin', '<span class="x-mimg38">' + BLIND38[SK38[i].k] + '</span>');
   });
   o.radioEls = labs.map(function (l) { return l.querySelector('input'); });
   o.radioLabs = SK38.map(function (s) { return s.t; });
@@ -12380,7 +12504,10 @@ var _re38 = renderEdit; renderEdit = function () {
     else if (kind === 'cotswold') for (var k = 22; k <= 76; k += 9) o += '<path d="M' + k + ',16 q4,10 0,20 q-4,10 0,20 q4,10 0,24" fill="none" stroke="' + INK + '" stroke-width="2" opacity="0.4"/>';
     return o;
   }
+  /* Kirkas, Crepi ja Etsattu valokuvina samasta ikkunasta (Gemini, Olli 30.11.2026) */
+  var LASIKUVA = { kirkas: 'lasi-kirkas.jpg', crepi: 'lasi-crepi.jpg', satiini: 'lasi-etsattu.jpg' };
   function swatchSvg(kind, size, alt) {
+    if (LASIKUVA[kind]) return '<img class="x-sw39 x-swimg39" src="img/' + LASIKUVA[kind] + '" width="' + size + '" height="' + size + '" alt="' + (alt ? esc(alt) : '') + '">';
     var a = alt ? ' role="img" aria-label="' + esc(alt) + '"' : ' aria-hidden="true"';
     return '<svg class="x-sw39" viewBox="14 14 68 68" width="' + size + '" height="' + size + '"' + a + '>' + (alt ? '<title>' + esc(alt) + '</title>' : '')
       + '<rect x="14" y="14" width="68" height="68" rx="6" fill="' + GLASS + '"/>' + swatchBody(kind) + '<rect x="15.25" y="15.25" width="65.5" height="65.5" rx="5" fill="none" stroke="' + INK + '" stroke-width="2.5"/></svg>';
