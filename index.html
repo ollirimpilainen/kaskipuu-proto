@@ -1815,6 +1815,47 @@ body.x-tbon .x-mbar .btn { background:var(--tb-ink,#262626);border-color:var(--t
 /* Kierros 37: tuotesivulla ei mallikohtaista kokorajaa (Kaskipuun vastaus 20), mallistojen esittelyteksti (23). */
 #v-tuote .x-wlim { display:none !important }
 .x-mdesc { max-width:60ch;margin:10px 0 0 }
+/* Kierros 38: sälekaihtimen ja ristikon kytkin, tyyppikortit kuvin, aukkojen varusteet */
+.oi.x-sw38 > label.orow { grid-template-columns:48px minmax(0,1fr) auto }
+.oi.x-sw38 > label.orow input[type=checkbox] { -webkit-appearance:none; appearance:none; width:44px; height:26px; margin:0; border-radius:13px; background:var(--ln2, #c9c6c4); position:relative; cursor:pointer; transition:background .15s }
+.oi.x-sw38 > label.orow input[type=checkbox]::before { content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.3); transition:transform .15s }
+.oi.x-sw38 > label.orow input[type=checkbox]:checked { background:var(--ink, #111010) }
+.oi.x-sw38 > label.orow input[type=checkbox]:checked::before { transform:translateX(18px) }
+.oi.x-sw38 > label.orow input[type=checkbox]:focus-visible { outline:2px solid var(--ink, #111010); outline-offset:2px }
+.x-opt38 { margin:12px 0 4px 60px; display:flex; flex-direction:column; gap:8px }
+.x-lab38 { margin:4px 0 0; font-weight:650; font-size:14px }
+.x-bc38 { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:8px }
+.x-bcard38 { display:grid; grid-template-columns:48px minmax(0,1fr); grid-template-rows:auto auto; gap:4px 10px; align-items:start; text-align:left; padding:10px; min-height:44px; border:1px solid var(--ln, #ddd); border-radius:6px; background:var(--bg, #fff); color:var(--ink, #111010); font:inherit; cursor:pointer }
+.x-bcard38 svg { grid-row:1 / span 2; display:block }
+.x-bcard38 .x-bct38 { display:flex; flex-direction:column; gap:2px; min-width:0 }
+.x-bcard38 .num { grid-column:2 }
+.x-bcard38[aria-checked="true"] { border-color:var(--ink, #111010); box-shadow:inset 0 0 0 1px var(--ink, #111010) }
+.x-bcard38:focus-visible { outline:2px solid var(--ink, #111010); outline-offset:2px }
+.x-bcard38.dis, .x-bcard38:disabled { cursor:not-allowed; opacity:.55 }
+.x-ss38 { display:flex; flex-wrap:wrap; gap:4px 18px }
+.x-ss38 .rad { display:flex; gap:8px; align-items:center; min-height:44px; font-weight:400; border:0; padding:0 }
+.x-ssn38, .x-luuk38 { margin:0 }
+.x-rd38 summary { cursor:pointer; min-height:44px; display:flex; align-items:center; text-decoration:underline }
+.x-rg38 { display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:10px 14px; padding:6px 0 4px }
+.x-rf38 { display:flex; flex-direction:column; gap:4px; font-weight:400 }
+.x-rf38[hidden] { display:none }
+.x-rf38 .in { min-height:44px }
+.x-rcol38 { grid-column:1 / -1; margin:0 }
+.oi.x-old38 { display:none }
+.x-aul38 { display:flex; flex-direction:column; gap:16px }
+.x-au38 { display:flex; flex-direction:column; gap:8px }
+.x-aut38 { margin:0 }
+.x-auo38 { display:flex; flex-wrap:wrap; gap:4px 24px; margin-left:4px }
+.x-auo38[hidden] { display:none }
+.x-auo38 label.chk { display:flex; gap:8px; align-items:center; min-height:44px; font-weight:400 }
+.x-vn38 { margin:8px 0 0 }
+.x-mimg38 { float:left; margin:0 10px 2px 0 }
+.x-mimg38 svg { width:34px; height:40px }
+.x-mss38 > p { margin:4px 0 0 }
+@media (max-width: 767px) {
+  .x-opt38 { margin-left:0 }
+  .x-bc38 { grid-template-columns:1fr }
+}
 
 /* mobiili */
 .x-mbar { display:none }
@@ -8464,21 +8505,21 @@ renderGlass29(); renderK210();
     kuva: 'img/ovi-alumiini.jpg', info: '1390 × 2090 mm, tummanruskea, kirkas lasi',
     ulkovari: 'RR32', lasi: 'kirkas', turva: true, karmi: 170,
     valinnat: [['Rakenne', 'Lämpimämpi'], ['Lasi', 'Kirkas, karkaistu'],
-    ['Lukitus', 'Käyttölukko ja turvalukko'], ['Väri', 'Tummanruskea, sisältä valkoinen']]
+    ['Lukitus', 'Käyttölukko ja turvalukko'], ['Väri', 'Ulkoa tummanruskea, sisältä valkoinen']]
   };
   var OVI_ETE = {
     door: true, rajat: ['oviUlko', 'oviEiLeviketta'], w: 990, h: 2090, hinta: 417196, nimi: 'Ulko-ovi, Kaski Design', malli: 'Ofelia',
     kuva: 'img/ovi-design.jpg', info: '990 × 2090 mm, tummanruskea, kirkas lasi',
     ulkovari: 'RR32', lasi: 'kirkas', turva: true, karmi: 170,
     valinnat: [['Rakenne', 'Lämpimämpi'], ['Lasi', 'Kirkas'],
-    ['Lukitus', 'Käyttölukko ja turvalukko'], ['Väri', 'Tummanruskea, sisältä valkoinen']]
+    ['Lukitus', 'Käyttölukko ja turvalukko'], ['Väri', 'Ulkoa tummanruskea, sisältä valkoinen']]
   };
   var OVI_VAR = {
     door: true, rajat: ['oviUlko', 'oviEiLeviketta'], w: 990, h: 2090, hinta: 336286, nimi: 'Varasto-ovi', laji: 'varasto-ovi', malli: 'Varasto-ovi VO3',
     kuva: 'img/ovi-varasto.jpg', info: '990 × 2090 mm, tummanruskea',
     ulkovari: 'RR32', turva: false, lampo: false,
     valinnat: [['Lasi', 'Ei lasia'], ['Lukitus', 'Yksi lukko'],
-    ['Väri', 'Tummanruskea, sisältä valkoinen']]
+    ['Väri', 'Ulkoa tummanruskea, sisältä valkoinen']]
   };
   /* kiintea: tarjouksen MEKA-aukot eivät aukea. ulko: aukon ulkopinnan väri,
      kun se poikkeaa talon mustasta. */
@@ -11137,6 +11178,390 @@ renderK96(); renderFreightTotal(); renderFreight36(); kuka36(); kukaRow36(); ren
     paint();
   });
 })();
+/* Kierros 38: tilaajan demo 30.11.2026. Sälekaihdin, ristikko ja aukkojen varusteet kuten Kasken stagingissa
+   (WindowLisavarusteet.tsx, properties-windows.md), ja värin sanamuoto riveillä: "ulkoa musta, sisältä valkoinen"
+   tai "valkoinen ulkoa ja sisältä". Tila ikkunan asetuksissa: salekType 0-2, salekSide, rist, varu.
+   Hinnat: pinta-asennus on proton oma 180 €, vekit, liima- ja irtoristikko sekä aukkojen varusteet pyöreinä arvioina. */
+var SK38 = [
+  { t: 'Pinta-asennus', k: 'pinta', d: 'Kaihdin kiinnitetään puitteen pintaan.', amt: '180 €' },
+  { t: 'Vekki Classic', k: 'vekki', d: 'Laskostettu kangas, päästää valoa läpi.', amt: '250 €' },
+  { t: 'Vekki pimentävä', k: 'vekpim', d: 'Laskostettu kangas, pimentää huoneen.', amt: '290 €' }
+];
+var SS38 = { sarana: 'Saranapuoli', vasen: 'Vasen', oikea: 'Oikea', lukko: 'Lukkopuoli' };
+var SSW38 = { sarana: 'saranapuolella', vasen: 'vasemmalla', oikea: 'oikealla', lukko: 'lukkopuolella' };
+var RT38 = [
+  { t: 'Kehäristikko', k: 'keha', d: 'Kiinnitetään puitteen kehään.', amt: null },
+  { t: 'Liimaristikko', k: 'liima', d: 'Liimataan lasin pintaan.', amt: '150 €' },
+  { t: 'Irtoristikko', k: 'irto', d: 'Irrotettava, saat sen pois pesun ajaksi.', amt: '120 €' }
+];
+var RM38 = ['Perinteinen', 'Sakara', 'T-malli', 'Atrain'];
+var RP38 = ['30 mm A+A', '30 mm B+A', '30 mm B+B', '30 mm A+B', '60 mm', '90 mm'];
+var RL38 = ['26 mm', '60 mm', '90 mm'];
+var VN38 = { ei: 'Ei', tuul: 'Tuuletusikkuna', hata: 'Hätäpoistumisikkuna', luukku: 'Tuuletusluukku' };
+var VD38 = { ei: 'Tavallinen avattava aukko.', tuul: 'Avaat tuuletukseen yhdellä painikkeella.', hata: 'Aukeaa kokonaan, poistumistie esimerkiksi makuuhuoneesta.', luukku: 'Kapea umpinainen luukku tuuletukseen.' };
+var VP38 = { tuul: (CFG.massPrices && CFG.massPrices['Tuuletusikkuna']) || '33,75 €', hata: '60 €', luukku: '190 €', h: '60 €', i: '40 €' };
+var ristJ38 = -1, tuulJ38 = -1;
+adds.forEach(function (r, j) { var t = String(r.title || ''); if (/^ristikko$/i.test(t)) ristJ38 = j; if (/^tuuletusikkuna$/i.test(t)) tuulJ38 = j; });
+darkLabel = '';
+
+function sh38(o) { var x = {}; for (var k in o) x[k] = o[k]; return x; }
+function partsN38(c) { var p = c && jakos[c.jako] ? parseInt(jakos[c.jako].parts, 10) : 1; return p > 0 ? p : 1; }
+function fixed38(c) { return !c || c.type !== refType; }
+function ssOpts38(c) { return fixed38(c) ? ['vasen', 'oikea'] : ['sarana', 'vasen', 'oikea', 'lukko']; }
+function ssOf38(c) { var o = ssOpts38(c); return c && c.salekSide && o.indexOf(c.salekSide) >= 0 ? c.salekSide : o[0]; }
+function skOf38(c) { var t = c && c.salekType; return t === 1 || t === 2 ? t : 0; }
+function ristOf38(c) {
+  var r = (c && c.rist) || {};
+  return { t: r.t === 1 || r.t === 2 ? r.t : 0, m: r.m > 0 ? r.m : 0, p: r.p > 0 ? r.p : 0, l: r.l > 0 ? r.l : 0,
+    v: r.v != null ? r.v : 1, s: r.s != null ? r.s : 1, y: r.y != null ? r.y : 400 };
+}
+function tuulDef38(c, n) { var nm = jakos[c.jako] ? jakos[c.jako].name : ''; return /kapeampi oikealla/i.test(nm) ? n - 1 : 0; }
+function varuOf38(c) {
+  var n = partsN38(c), src = (c && c.varu) || [], V = [];
+  for (var k = 0; k < n; k++) { var x = src[k] || {}; V.push({ v: VN38[x.v] ? x.v : 'ei', h: !!x.h, i: !!x.i }); }
+  var fx = fixed38(c), on = tuulJ38 >= 0 && c && c.chk && !!c.chk[tuulJ38], okT = !fx && fitsVent(c);
+  V.forEach(function (x) {
+    if (fx || (x.v === 'tuul' && (!okT || !on)) || (x.v === 'luukku' && n < 2)) x.v = 'ei';
+    if (x.v !== 'tuul' && x.v !== 'hata') { x.h = false; x.i = false; }
+  });
+  if (okT && on && !V.some(function (x) { return x.v === 'tuul'; })) {
+    var d = tuulDef38(c, n);
+    if (V[d].v !== 'ei') d = V.map(function (x) { return x.v; }).indexOf('ei');
+    if (d >= 0) V[d].v = 'tuul';
+  }
+  return V;
+}
+function varuText38(c) {
+  var V = varuOf38(c), n = V.length;
+  return V.map(function (x, k) {
+    if (x.v === 'ei') return '';
+    var o = [x.h ? 'hyttyspuite' : '', x.i ? 'invasulkija' : ''].filter(Boolean);
+    return VN38[x.v].toLowerCase() + (n > 1 ? ' aukossa ' + (k + 1) : '') + (o.length ? ' (' + o.join(', ') + ')' : '');
+  }).filter(Boolean).join(', ');
+}
+function varuItems38(c) {
+  var V = varuOf38(c), n = V.length, out = [];
+  V.forEach(function (x, k) {
+    if (x.v === 'ei') return;
+    var a = n > 1 ? ', aukko ' + (k + 1) : '';
+    out.push([VN38[x.v] + a, VP38[x.v]]);
+    if (x.h) out.push(['Hyttyspuite' + a, VP38.h]);
+    if (x.i) out.push(['Invasulkija' + a, VP38.i]);
+  });
+  return out;
+}
+function luukut38(c) { var k = []; varuOf38(c).forEach(function (x, i) { if (x.v === 'luukku') k.push(i + 1); }); return k; }
+function ristText38(c) {
+  var r = ristOf38(c), x = ['ristikko, ' + RT38[r.t].t.toLowerCase() + ' ' + r.v + ' × ' + r.s];
+  if (r.m) x.push(RM38[r.m].toLowerCase());
+  if (r.t === 1 && r.p) x.push('profiili ' + RP38[r.p]);
+  if (r.t !== 1 && r.l) x.push('listat ' + RL38[r.l]);
+  return x.join(', ');
+}
+function salekText38(c) {
+  var s = ', ' + SK38[skOf38(c)].t.toLowerCase(), side = ssOf38(c);
+  return side !== ssOpts38(c)[0] ? s + ', säädin ' + SSW38[side] : s;
+}
+/* ---------- hinta ---------- */
+var _po38 = priceOf; priceOf = function (c, sel) {
+  var c2 = c;
+  if (c && c.chk && salekJ >= 0 && c.chk[salekJ] && skOf38(c)) { c2 = sh38(c); c2.salekType = 0; }
+  var P = _po38.call(this, c2, sel);
+  if (!P || !c || !c.chk) return P;
+  var Q = sh38(P); Q.ph = (P.ph || []).slice();
+  if (c2 !== c) { var i = Q.ph.indexOf(adds[salekJ].amt); if (i >= 0) Q.ph[i] = SK38[skOf38(c)].amt; }
+  if (ristJ38 >= 0 && c.chk[ristJ38] && !adds[ristJ38].dis) {
+    var r = ristOf38(c);
+    if (r.t) { if (adds[ristJ38].kind === 'exact') Q.ex -= adds[ristJ38].val; Q.ph.push(RT38[r.t].amt); }
+  }
+  var V = varuOf38(c), nt = 0;
+  V.forEach(function (x) {
+    if (x.v === 'tuul') { nt++; if (nt > 1) Q.ph.push(VP38.tuul); }
+    else if (x.v !== 'ei') Q.ph.push(VP38[x.v]);
+    if (x.h) Q.ph.push(VP38.h);
+    if (x.i) Q.ph.push(VP38.i);
+  });
+  return Q;
+};
+
+/* ---------- tekstit ---------- */
+salekText = function (c) { return c && c.chk && salekJ >= 0 && c.chk[salekJ] ? salekText38(c) : ''; };
+colorText = function (c) {
+  var outer = colors[0] ? colors[0][c.col[0]] || '' : '';
+  if (!outer) return '';
+  if (!c.inDiff || !colors[1]) return outer + ' ulkoa ja sisältä';
+  var fin = (fins.length && c.fin !== fin0) ? ', ' + fins[c.fin].split(',')[0].toLowerCase() : '';
+  var inn = String(colors[1][c.col[1]] || '').toLowerCase();
+  if (inn === outer.toLowerCase()) return outer + ' ulkoa ja sisältä' + fin;
+  return 'Ulkoa ' + outer.toLowerCase() + ', sisältä ' + inn + fin;
+};
+var dIn38 = (typeof dByClass === 'function') && dByClass('ccard').some(function (g) { return /in$/.test(g.k); });
+var _di38 = doorInfo; doorInfo = function (o) {
+  var r = _di38.apply(this, arguments);
+  if (r && r.color) {
+    var m = /^(.*), sisäpuoli (.*)$/.exec(r.color);
+    if (m) r.color = 'Ulkoa ' + m[1].toLowerCase() + ', sisältä ' + m[2];
+    else if (dIn38 && !/ulkoa/i.test(r.color)) r.color += ' ulkoa ja sisältä';
+  }
+  return r;
+};
+function fixList38(s, c, top) {
+  if (!c || !c.chk) return s;
+  if (ristJ38 >= 0 && c.chk[ristJ38]) s = s.replace(/(^|, )([Rr])istikko(?=,|$)/, function (m, a, r) { return a + r + ristText38(c).slice(1); });
+  var vt = varuText38(c), re = /(^|, )([Tt])uuletusikkuna(?=,|$)/;
+  if (re.test(s)) { s = s.replace(re, function (m, a, t) { return vt ? a + (t === 'T' ? cap(vt) : vt) : ''; }).replace(/^, /, ''); if (top && s) s = cap(s); return s || (top ? addNone : s); }
+  if (!vt) return s;
+  if (top) return s === addNone ? cap(vt) : s + ', ' + vt;
+  var k = s.search(/, (Kaski asentaa|asennat itse)/);
+  return k >= 0 ? s.slice(0, k) + ', ' + vt + s.slice(k) : s + ', ' + vt;
+}
+var _ri38 = rowInfo; rowInfo = function (c) { return fixList38(_ri38.apply(this, arguments), c, false); };
+var _at38 = addText; addText = function (c) { return fixList38(_at38.apply(this, arguments), c, true); };
+
+/* Erittely: tyyppi nimessä ja aukkojen varusteet omina riveinään */
+var _wr38 = winRowsNow; winRowsNow = function () {
+  var R = _wr38(); if (!draft || !R) return R;
+  R.rows = R.rows.filter(function (r) {
+    if (r[0] !== 'Tuuletusikkuna') return true;
+    var n = pnum(r[1]); if (n !== null) R.sum -= n; return false;
+  });
+  R.rows.forEach(function (r) {
+    if (r[0] === 'Sälekaihdin' && salekJ >= 0 && draft.chk[salekJ]) r[0] = 'Sälekaihdin' + salekText38(draft);
+    if (r[0] === 'Ristikko' && ristJ38 >= 0 && draft.chk[ristJ38]) r[0] = cap(ristText38(draft));
+  });
+  varuItems38(draft).forEach(function (x) { var n = pnum('+' + x[1]); R.rows.push([x[0], '+' + x[1]]); if (n === null) R.ok = false; else R.sum += n; });
+  return R;
+};
+
+/* ---------- kuvat ---------- */
+function svg38(inner) { return '<svg viewBox="0 0 96 112" width="48" height="56" aria-hidden="true" focusable="false"><rect x="10" y="6" width="76" height="100" rx="3" fill="#fff" stroke="currentColor" stroke-width="3"/>' + inner + '</svg>'; }
+function glass38(f) { return '<rect x="20" y="16" width="56" height="80" fill="' + (f || '#e9edee') + '" stroke="currentColor" stroke-width="2"/>'; }
+function slats38(y0, y1) { var s = ''; for (var y = y0; y <= y1; y += 8) s += '<line x1="23" y1="' + y + '" x2="73" y2="' + y + '" stroke="currentColor" stroke-width="2.5"/>'; return s; }
+function pleats38(light) { var s = '', st = light ? 'currentColor' : '#fff'; for (var y = light ? 24 : 22; y <= (light ? 60 : 63); y += 9) s += '<path d="M' + (light ? 23 : 20) + ',' + y + ' l12.5,5 l12.5,-5 l12.5,5 l12.5,-5" fill="none" stroke="' + st + '" stroke-width="2.2"/>'; return s; }
+var BLIND38 = {
+  pinta: svg38(glass38() + '<rect x="15" y="10" width="66" height="11" fill="#fff" stroke="currentColor" stroke-width="2.5"/>' + slats38(27, 59)),
+  vekki: svg38(glass38() + pleats38(true)),
+  vekpim: svg38('<rect x="20" y="16" width="56" height="52" fill="#8e8a88"/>' + glass38('none') + pleats38(false))
+};
+function grid38(w, dash) { var a = ' stroke="currentColor" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="6 4"' : ''); return '<line x1="48" y1="16" x2="48" y2="96"' + a + '/><line x1="20" y1="56" x2="76" y2="56"' + a + '/>'; }
+var RIST38 = {
+  keha: svg38(glass38() + '<rect x="24" y="20" width="48" height="72" fill="none" stroke="currentColor" stroke-width="1.5"/>' + grid38(3)),
+  liima: svg38(glass38() + grid38(6)),
+  irto: svg38(glass38() + grid38(3, true))
+};
+var VARU38 = {
+  ei: svg38(glass38()),
+  tuul: svg38(glass38() + '<rect x="30" y="26" width="36" height="40" fill="#fff" stroke="currentColor" stroke-width="2"/><path d="M48 76 v-8 m-5 5 l5 -5 l5 5" fill="none" stroke="currentColor" stroke-width="2"/>'),
+  hata: svg38(glass38() + '<path d="M34 56 h28 m-8 -8 l8 8 l-8 8" fill="none" stroke="currentColor" stroke-width="3"/>'),
+  luukku: svg38('<rect x="20" y="16" width="56" height="80" fill="#cfd3d4" stroke="currentColor" stroke-width="2"/>' + '<line x1="26" y1="30" x2="70" y2="30" stroke="currentColor" stroke-width="2"/><line x1="26" y1="40" x2="70" y2="40" stroke="currentColor" stroke-width="2"/><line x1="26" y1="50" x2="70" y2="50" stroke="currentColor" stroke-width="2"/>')
+};
+function card38(key, i, img, title, desc, price) {
+  return '<button type="button" class="x-bcard38" role="radio" aria-checked="false" data-' + key + '="' + i + '">' + img
+    + '<span class="x-bct38"><span class="b">' + title + '</span><span class="sm mu">' + desc + '</span></span><span class="num sm">' + price + '</span></button>';
+}
+function pick38(box, attr, val) { $$('.x-bcard38', box).forEach(function (b) { if (b.hasAttribute('data-' + attr)) b.setAttribute('aria-checked', b.getAttribute('data-' + attr) === String(val) ? 'true' : 'false'); }); }
+
+/* ---------- konfiguraattori: sälekaihdin ---------- */
+var skBox38 = null, skSide38 = null, skNote38 = null, skLuuk38 = null;
+function swRow38(j) {
+  var r = adds[j]; if (!r || !r.cb) return;
+  r.el.classList.add('x-sw38'); r.cb.setAttribute('role', 'switch');
+}
+if (salekJ >= 0 && adds[salekJ].el && !adds[salekJ].dis) {
+  swRow38(salekJ);
+  skBox38 = D.createElement('div'); skBox38.className = 'x-opt38'; skBox38.hidden = true;
+  skBox38.innerHTML = '<p class="x-lab38" id="x-sk38-h">Kaihtimen tyyppi</p><div class="x-bc38" role="radiogroup" aria-labelledby="x-sk38-h">'
+    + SK38.map(function (s, i) { return card38('sk', i, BLIND38[s.k], s.t, s.d, '+' + s.amt); }).join('') + '</div>'
+    + '<p class="x-lab38" id="x-ss38-h">Säätimen puoli</p><div class="x-ss38" role="radiogroup" aria-labelledby="x-ss38-h"></div>'
+    + '<p class="sm mu x-ssn38"></p><p class="sm x-luuk38" hidden></p>';
+  adds[salekJ].el.appendChild(skBox38);
+  skSide38 = skBox38.querySelector('.x-ss38'); skNote38 = skBox38.querySelector('.x-ssn38'); skLuuk38 = skBox38.querySelector('.x-luuk38');
+  skBox38.addEventListener('click', function (e) {
+    var b = e.target.closest('.x-bcard38'); if (!b || !draft) return;
+    draft.salekType = +b.getAttribute('data-sk'); render();
+  });
+  skBox38.addEventListener('change', function (e) {
+    e.stopPropagation(); if (!draft || e.target.name !== 'x-ss38') return;
+    draft.salekSide = e.target.value; render();
+  });
+}
+function renderSk38() {
+  if (!skBox38 || !draft) return;
+  var on = !!draft.chk[salekJ]; skBox38.hidden = !on;
+  var num = $$('span.num', $('label.orow', adds[salekJ].el)).pop();
+  if (num) num.textContent = '+' + SK38[skOf38(draft)].amt;
+  if (!on) return;
+  pick38(skBox38, 'sk', skOf38(draft));
+  var opts = ssOpts38(draft), cur = ssOf38(draft), key = opts.join();
+  if (skSide38.getAttribute('data-k') !== key) {
+    skSide38.setAttribute('data-k', key);
+    skSide38.innerHTML = opts.map(function (o, i) { return '<label class="rad"><input type="radio" name="x-ss38" value="' + o + '"><span><span class="b">' + SS38[o] + (i === 0 && !fixed38(draft) ? ' (oletus)' : '') + '</span></span></label>'; }).join('');
+  }
+  $$('input', skSide38).forEach(function (i) { i.checked = i.value === cur; });
+  skNote38.textContent = fixed38(draft) ? 'Kiinteässä ikkunassa säädin on vasemmalla tai oikealla.' : 'Saranapuolella säädin ei ole tiellä, kun avaat ikkunan.';
+  var L = luukut38(draft); skLuuk38.hidden = !L.length;
+  if (L.length) skLuuk38.textContent = 'Kaihdinta ei tule ' + (L.length === 1 ? 'aukkoon ' + L[0] + ', jossa' : 'aukkoihin ' + L.join(' ja ') + ', joissa') + ' on tuuletusluukku.';
+}
+
+/* ---------- konfiguraattori: ristikko ---------- */
+var rBox38 = null;
+function sel38(f, label, opts) {
+  return '<label class="x-rf38"><span class="sm">' + label + '</span><select class="in" data-rf="' + f + '">' + opts.map(function (o, i) { return '<option value="' + i + '">' + o + '</option>'; }).join('') + '</select></label>';
+}
+if (ristJ38 >= 0 && adds[ristJ38].el && !adds[ristJ38].dis) {
+  swRow38(ristJ38);
+  var rwhy38 = adds[ristJ38].el.querySelector('.why');
+  if (rwhy38) rwhy38.textContent = rwhy38.textContent.replace(/\s*Valittaessa:[^.]*\./, '').trim();
+  var n07 = [0, 1, 2, 3, 4, 5, 6];
+  rBox38 = D.createElement('div'); rBox38.className = 'x-opt38'; rBox38.hidden = true;
+  rBox38.innerHTML = '<p class="x-lab38" id="x-rt38-h">Ristikon tyyppi</p><div class="x-bc38" role="radiogroup" aria-labelledby="x-rt38-h">'
+    + RT38.map(function (s, i) { return card38('rt', i, RIST38[s.k], s.t, s.d, '+' + (s.amt || eur(adds[ristJ38].val || 0))); }).join('') + '</div>'
+    + '<details class="x-rd38"><summary class="sm"></summary><div class="x-rg38">'
+    + sel38('m', 'Malli', RM38) + sel38('p', 'Profiili', RP38) + sel38('l', 'Listojen leveys', RL38)
+    + sel38('v', 'Vaakapuita', n07) + sel38('s', 'Pystypuita', n07)
+    + '<label class="x-rf38" data-rfw="y"><span class="sm">Vaakapuun paikka, mm karmin yläreunasta</span><input class="in" type="text" inputmode="numeric" data-rf="y"></label>'
+    + '<p class="sm mu x-rcol38">Väri: ikkunan ulkovärin mukaan.</p></div></details><p class="sm x-luuk38" hidden></p>';
+  adds[ristJ38].el.appendChild(rBox38);
+  rBox38.addEventListener('click', function (e) {
+    var b = e.target.closest('.x-bcard38'); if (!b || !draft) return;
+    var r = ristOf38(draft); r.t = +b.getAttribute('data-rt'); draft.rist = r; render();
+  });
+  rBox38.addEventListener('change', function (e) {
+    e.stopPropagation(); if (!draft) return;
+    var f = e.target.getAttribute('data-rf'); if (!f) return;
+    var r = ristOf38(draft), v = parseInt(String(e.target.value).replace(/\D/g, ''), 10);
+    if (f === 'y') v = isNaN(v) ? 400 : Math.max(100, Math.min(2190, v));
+    if (!isNaN(v)) r[f] = v;
+    draft.rist = r; render();
+  });
+}
+function renderRist38() {
+  if (!rBox38 || !draft) return;
+  var on = !!draft.chk[ristJ38]; rBox38.hidden = !on;
+  var r = ristOf38(draft), num = $$('span.num', $('label.orow', adds[ristJ38].el)).pop();
+  if (num) num.textContent = '+' + (r.t ? RT38[r.t].amt : eur(adds[ristJ38].val || 0));
+  if (!on) return;
+  pick38(rBox38, 'rt', r.t);
+  $$('[data-rf]', rBox38).forEach(function (el) { var f = el.getAttribute('data-rf'); if (D.activeElement !== el) el.value = String(r[f]); });
+  var show = { p: r.t === 1, l: r.t !== 1, y: r.v > 0 };
+  $$('.x-rf38', rBox38).forEach(function (l) { var el = l.querySelector('[data-rf]'), f = el.getAttribute('data-rf'); l.hidden = f in show ? !show[f] : false; });
+  rBox38.querySelector('.x-rcol38').hidden = r.t === 1;
+  var sm = [RM38[r.m], r.v + ' vaaka- ja ' + r.s + ' pystypuu' + (r.s === 1 ? '' : 'ta'), r.t === 1 ? 'profiili ' + RP38[r.p] : 'listat ' + RL38[r.l]];
+  rBox38.querySelector('summary').textContent = 'Tarkemmat valinnat: ' + sm.join(', ');
+  var L = luukut38(draft), lu = rBox38.querySelector('.x-luuk38'); lu.hidden = !L.length;
+  if (L.length) lu.textContent = 'Ristikkoa ei tule ' + (L.length === 1 ? 'aukkoon ' + L[0] + ', jossa' : 'aukkoihin ' + L.join(' ja ') + ', joissa') + ' on tuuletusluukku.';
+}
+
+/* ---------- konfiguraattori: aukkojen varusteet ---------- */
+var vSec38 = null, vList38 = null, vNote38 = null;
+(function () {
+  var v3 = VIEW['lisavarusteet']; if (!v3 || tuulJ38 < 0) return;
+  var ilma = v3.querySelector('section[aria-labelledby^="g-ilma"]') || adds[tuulJ38].el.closest('section');
+  if (!ilma) return;
+  adds[tuulJ38].el.classList.add('x-old38');
+  vSec38 = D.createElement('section'); vSec38.className = 'sec x-varu38'; vSec38.setAttribute('aria-labelledby', 'g-varu38');
+  vSec38.innerHTML = '<div class="lab"><h2 id="g-varu38" class="t3">Aukkojen varusteet</h2><p class="sm mu x-vh38"></p></div><div><div class="x-aul38"></div><p class="sm x-vn38" hidden></p></div>';
+  ilma.parentNode.insertBefore(vSec38, ilma.nextSibling);
+  vList38 = vSec38.querySelector('.x-aul38'); vNote38 = vSec38.querySelector('.x-vn38');
+  vSec38.addEventListener('click', function (e) {
+    var b = e.target.closest('.x-bcard38'); if (!b || !draft || b.disabled) return;
+    var k = +b.closest('.x-au38').getAttribute('data-au'), V = varuOf38(draft), v = b.getAttribute('data-va');
+    V[k] = { v: v, h: V[k].v === v ? V[k].h : false, i: V[k].v === v ? V[k].i : false };
+    setVaru38(V);
+  });
+  vSec38.addEventListener('change', function (e) {
+    e.stopPropagation(); if (!draft) return;
+    var f = e.target.getAttribute('data-vo'); if (!f) return;
+    var k = +e.target.closest('.x-au38').getAttribute('data-au'), V = varuOf38(draft);
+    V[k][f] = e.target.checked; setVaru38(V);
+  });
+})();
+function setVaru38(V) {
+  draft.varu = V;
+  var on = V.some(function (x) { return x.v === 'tuul'; });
+  draft.chk[tuulJ38] = on; if (adds[tuulJ38].cb) adds[tuulJ38].cb.checked = on;
+  render();
+}
+function renderVaru38() {
+  if (!vSec38 || !draft) return;
+  var n = partsN38(draft), fx = fixed38(draft), okT = !fx && fitsVent(draft), V = varuOf38(draft);
+  vSec38.hidden = fx;
+  vSec38.querySelector('.x-vh38').textContent = fx ? 'Kiinteä ikkuna ei aukea.' : (n > 1 ? 'Valitse jokaiselle aukolle. Aukot numeroidaan vasemmalta oikealle ja ylhäältä alas.' : 'Valitse, mitä ikkunan aukko on.');
+  var key = [n, fx, okT].join();
+  if (vList38.getAttribute('data-k') !== key) {
+    vList38.setAttribute('data-k', key);
+    var h = '';
+    if (!fx) for (var k = 0; k < n; k++) {
+      var lab = n > 1 ? 'Aukko ' + (k + 1) : 'Ikkunan aukko';
+      h += '<div class="x-au38" data-au="' + k + '"><p class="b x-aut38" id="x-au38-' + k + '">' + lab + '</p><div class="x-bc38" role="radiogroup" aria-labelledby="x-au38-' + k + '">'
+        + ['ei', 'tuul', 'hata', 'luukku'].filter(function (v) { return v !== 'luukku' || n > 1; }).map(function (v) {
+          return card38('va', v, VARU38[v], VN38[v], VD38[v], v === 'ei' ? 'Sisältyy' : (v === 'tuul' && !okT ? 'Ei saatavilla' : '+' + VP38[v]));
+        }).join('') + '</div>'
+        + '<div class="x-auo38" hidden><label class="chk"><input type="checkbox" data-vo="h"><span>Hyttyspuite</span><span class="num">+' + VP38.h + '</span></label>'
+        + '<label class="chk"><input type="checkbox" data-vo="i"><span>Invasulkija</span><span class="num">+' + VP38.i + '</span></label></div></div>';
+    }
+    vList38.innerHTML = h;
+    $$('.x-bcard38[data-va="tuul"]', vList38).forEach(function (b) { b.disabled = !okT; b.classList.toggle('dis', !okT); });
+  }
+  $$('.x-au38', vList38).forEach(function (el) {
+    var x = V[+el.getAttribute('data-au')] || { v: 'ei' };
+    pick38(el, 'va', x.v);
+    var o = el.querySelector('.x-auo38'); o.hidden = x.v !== 'tuul' && x.v !== 'hata';
+    $$('input[data-vo]', o).forEach(function (i) { i.checked = !!x[i.getAttribute('data-vo')]; });
+  });
+  vNote38.hidden = fx || okT;
+  vNote38.textContent = n > 1 ? 'Tuuletusikkuna vaatii avattavan ikkunan.' : 'Tuuletusikkunaa ei saa näin leveään yhden osan ikkunaan. Kahden osan jaossa tuuletusikkuna tulee kapeampaan osaan.';
+}
+var _rn38 = render; render = function () {
+  _rn38();
+  if (!draft) return;
+  renderSk38(); renderRist38(); renderVaru38();
+  if (current === 'lisavarusteet' && typeof renderErWin === 'function') renderErWin();
+};
+
+/* ---------- massamuokkaus: kaihtimen tyyppi ja säätimen puoli ---------- */
+var mSs38 = null;
+(function () {
+  var o = M && M.salek; if (!o || !o.sub || !o.radioEls || o.radioEls.length < 2) return;
+  var labs = $$('label.rad', o.sub), grp = labs[0].parentNode;
+  var l3 = labs[1].cloneNode(true); grp.appendChild(l3); labs.push(l3);
+  labs.forEach(function (l, i) {
+    var inp = l.querySelector('input'); inp.checked = i === 0; inp.value = SK38[i].k;
+    l.querySelector('span.b').textContent = SK38[i].t;
+    var w = l.querySelector('.why'); if (w) w.textContent = SK38[i].d;
+    var sp = l.querySelector('input').nextElementSibling;
+    if (sp && !sp.querySelector('svg')) sp.insertAdjacentHTML('afterbegin', '<span class="x-mimg38">' + BLIND38[SK38[i].k] + '</span>');
+  });
+  o.radioEls = labs.map(function (l) { return l.querySelector('input'); });
+  o.radioLabs = SK38.map(function (s) { return s.t; });
+  o.radioNums = labs.map(function (l) { var ns = $$('span.num', l); return ns[ns.length - 1] || null; });
+  var sm = o.sub.querySelector('summary'); if (sm) sm.textContent = 'Kaihtimen tyyppi';
+  var d = D.createElement('details'); d.className = 'vp x-mss38'; d.open = true;
+  d.innerHTML = '<summary>Säätimen puoli</summary><div role="radiogroup" aria-label="Säätimen puoli">'
+    + ['sarana', 'vasen', 'oikea', 'lukko'].map(function (k) { return '<label class="rad"><input type="radio" name="x-mss38" value="' + k + '"><span><span class="b">' + SS38[k] + (k === 'sarana' ? ' (oletus)' : '') + '</span></span></label>'; }).join('')
+    + '</div><p class="sm mu">Kiinteään ikkunaan säädin tulee vasemmalle, jos valitset saranapuolen tai lukkopuolen.</p>';
+  o.sub.appendChild(d); mSs38 = d;
+  d.addEventListener('change', function (e) { e.stopPropagation(); if (!E) return; E.ss38 = e.target.value === 'sarana' ? null : e.target.value; renderEdit(); });
+})();
+var _an38 = applyNeed; applyNeed = function (c, o, k, st) {
+  _an38.apply(this, arguments);
+  if (M && o === M.salek && k === o.last && E && E.ss38) c.salekSide = E.ss38;
+};
+var _cl38 = choiceLabel; choiceLabel = function (o) {
+  if (o && o.feat && o.feat.kind === 'color') {
+    var ou = E.colOuter != null ? String(colors[0][E.colOuter]).toLowerCase() : '', inn = E.colInner != null && colors[1] ? String(colors[1][E.colInner]).toLowerCase() : '';
+    if (ou && inn) return ou === inn ? ou + ' ulkoa ja sisältä' : 'ulkoa ' + ou + ', sisältä ' + inn;
+    if (ou) return ou + ' ulkoa ja sisältä';
+    return inn ? 'sisältä ' + inn : '';
+  }
+  var lab = _cl38.apply(this, arguments);
+  if (M && o === M.salek && E && E.ch[o.nid] === o.last) lab = 'sälekaihdin, ' + SK38[E.salekType === 1 || E.salekType === 2 ? E.salekType : 0].t.toLowerCase() + (E.ss38 ? ', säädin ' + SSW38[E.ss38] : '');
+  return lab;
+};
+var _re38 = renderEdit; renderEdit = function () {
+  _re38.apply(this, arguments);
+  if (mSs38 && E) $$('input', mSs38).forEach(function (i) { i.checked = i.value === (E.ss38 || 'sarana'); });
+};
 })();
 
 route();
