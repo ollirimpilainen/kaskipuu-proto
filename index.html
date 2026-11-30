@@ -2110,6 +2110,16 @@ body.x-tbon .x-mbar .btn { background:var(--tb-ink,#262626);border-color:var(--t
 .x-tb.x-hifi header.top p { color:var(--tb-ink) }
 .x-tb.x-hifi .x-logo { color:var(--tb-ink) }
 .x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
 /* Kierros 36: kassan rahti, toimitusaika ja kommentti, mittauskäynti yhteydenottopyyntönä, 96 mm:n karmi */
 .x-call36 { margin:0;align-self:start }
 .x-k96[hidden], .x-k96n[hidden], [aria-labelledby="s-kuka"] > .pc[hidden] { display:none }
@@ -7521,7 +7531,7 @@ var OPTS = [
   ['Värit', 'Puuosat maalataan tai kuultokäsitellään, vakiona listavalkoinen NCS S 0502-Y. Ulkopuitteen alumiini valitaan erikseen, joten sisä- ja ulkopuoli voivat olla eri väriset. Vakiosävyt RAL 9010, RR21, RR23, RR32 ja RR33. Koko NCS-, RR- ja RAL-kartta on käytettävissä.', 'img/7739bb2ba425f01937a61abb5ad0883f.jpg', null],
   ['Lasit', 'Selektiivi-, turva-, auringonsuoja- ja näkösuojalasit (etsattu tai crepi). Turvalasin voi valita sisäpuolelle, ulkopuolelle tai molemmille. Lasivalinta ei muuta rakennetta.', 'img/918524f32317c7a7459756101343cf32.jpg', 'turva'],
   ['Kaski Musta', 'Musta on väri, ei rakenne. Kaski Musta -kokonaisuudessa myös lasien väliset välilistat, silikonit ja kahva ovat mustia.', 'img/a84250796554348e54561f8c6b89b90e.jpg', null],
-  ['Sälekaihtimet lasien välissä', 'Pinta-asennus, Vekki Classic tai Vekki pimentävä. Lasien välissä kaihdin ei kerää pölyä eikä ole tiellä ikkunaa pestäessä.', 'img/ac0e8e52b763aaff400207cec1bf74f1.jpg', ['Sälekaihdin', '+180 €']],
+  ['Sälekaihtimet lasien välissä', 'Perinteinen, integroitu tai kelaava, myös pimentävänä. Lasien välissä kaihdin ei kerää pölyä eikä ole tiellä ikkunaa pestäessä.', 'img/ac0e8e52b763aaff400207cec1bf74f1.jpg', ['Sälekaihdin', '+180 €']],
   ['Hyttyspuitteet', 'Ulkopuolinen hyttyspuite. Saatavana avattaviin malleihin, siis kaikkiin MSEA-rakenteisiin.', 'img/8ecf7ad5702fa610dc1ed090ff7d86ba.jpg', null],
   ['Venttiilit', 'Korvausilmaventtiili Biobe VS-40, VS-40 dB, VS-30 tai DUO30 dB. Kaski One-Way -tuloilmaventtiili tuo ulkoilman lämmitettynä.', 'img/991c392030f0a14e21d39588447e37fb.jpg', ['Korvausilmaventtiili Biobe VS-40', '+116,80 €']]
 ];
@@ -8108,7 +8118,7 @@ var OPT27 = [
   { n: 'Värit', d: 'Valitse ulkoväri julkisivun mukaan ja sisäväri huoneen mukaan. Ulkopuolen alumiini ja sisäpuolen puuosat valitaan erikseen, joten ne voivat olla eri väriset. Ulkopuolelle on kuusi perusväriä ja koko RAL-kartta, puuosat maalataan tai kuultokäsitellään.', i: 'img/7739bb2ba425f01937a61abb5ad0883f.jpg', a: 'Kasken perusvärejä', p: ['Valkoinen sisältä ja ulkoa', 'Sisältyy'], pos: '50% 0%' },
   { n: 'Lasit', d: 'Näkösuojalasi päästää valon läpi mutta ei näkymää, esimerkiksi kylpyhuoneeseen. Auringonsuojalasi vähentää lämpöä aurinkoisella puolella. Turvalasi ei rikkoutuessaan putoa teräviksi sirpaleiksi.', i: IMG27.lasit, a: 'Ikkuna, jossa on kuvioitu näkösuojalasi', p: 'turva' },
   { n: 'Kaski Musta', d: 'Kun haluat ikkunan, joka on musta joka kohdasta. Pintojen lisäksi lasien väliset välilistat, silikonit ja kahva ovat mustia, joten mikään vaalea osa ei erotu tummasta karmista.', i: 'img/1c9fb352dd623ccdc93cf79685a5e264.jpg', a: 'Kaski Musta -ikkuna leikattuna', p: ['Musta toteutus', '[Kasken hinta]'] },
-  { n: 'Sälekaihtimet lasien välissä', d: 'Kaihdin on suojassa lasien välissä: se ei kerää pölyä eikä ole tiellä, kun peset ikkunaa. Valittavana Vekki Classic tai pimentävä Vekki.', i: 'img/ac0e8e52b763aaff400207cec1bf74f1.jpg', a: 'Sälekaihdin lasien välissä', p: ['Sälekaihdin', '+180 €'] },
+  { n: 'Sälekaihtimet lasien välissä', d: 'Kaihdin on suojassa lasien välissä: se ei kerää pölyä eikä ole tiellä, kun peset ikkunaa. Valittavana perinteinen, integroitu tai kelaava, myös pimentävänä.', i: 'img/ac0e8e52b763aaff400207cec1bf74f1.jpg', a: 'Sälekaihdin lasien välissä', p: ['Sälekaihdin', '+180 €'] },
   { n: 'Hyttyspuitteet', d: 'Kun tuuletat kesällä ikkuna auki, hyttyspuite pitää hyönteiset ulkona. Se kiinnitetään ikkunan ulkopuolelle, ja sen saa kaikkiin avattaviin MSEA-ikkunoihin.', i: 'img/673cc87b7f27f1e1206d00b2e5421efd.jpg', a: 'Koira hyttyspuitteen takana', p: ['Hyttyspuite', '[Kasken hinta]'], pos: '100% 50%' },
   { n: 'Venttiilit', d: 'Korvausilmaventtiili tuo raitista ulkoilmaa sisään, kun talossa on koneellinen poistoilmanvaihto. Kaski One-Way -tuloilmaventtiili lämmittää tulevan ilman.', i: 'img/991c392030f0a14e21d39588447e37fb.jpg', a: 'Tuloilmaventtiili ikkunan karmissa', p: ['Korvausilmaventtiili Biobe VS-40', '+116,80 €'] }
 ];
@@ -12129,11 +12139,28 @@ renderK96(); renderFreightTotal(); renderFreight36(); kuka36(); kukaRow36(); ren
    (WindowLisavarusteet.tsx, properties-windows.md), ja värin sanamuoto riveillä: "ulkoa musta, sisältä valkoinen"
    tai "valkoinen ulkoa ja sisältä". Tila ikkunan asetuksissa: salekType 0-2, salekSide, rist, varu.
    Hinnat: pinta-asennus on proton oma 180 €, vekit, liima- ja irtoristikko sekä aukkojen varusteet pyöreinä arvioina. */
+/* Sälekaihtimet kuten Kasken rajapinnassa (Ikkunat a0000001...0001, ominaisuus Sälekaihdin, luettu 30.11.2026):
+   avattava MSEA ja MSEA Thermo 2+2: perinteinen, integroitu, kelaava ja niiden pimentävät; alle 400 mm korkeaan
+   avattavaan vain perinteinen ja integroitu. Kiinteä MEKA: pinta-asennus, Vekki Classic, Vekki pimentävä.
+   Hinnat /Price-rajapinnasta oletusmitoilla. Vekeille ja pimentäville rajapinta ei anna hintaa (amt null). */
 var SK38 = [
-  { t: 'Pinta-asennus', k: 'pinta', d: 'Kaihdin kiinnitetään puitteen pintaan.', amt: '180 €' },
-  { t: 'Vekki Classic', k: 'vekki', d: 'Laskostettu kangas, päästää valoa läpi.', amt: '250 €' },
-  { t: 'Vekki pimentävä', k: 'vekpim', d: 'Laskostettu kangas, pimentää huoneen.', amt: '290 €' }
+  { t: 'Perinteinen', k: 'perinteinen', d: 'Puitteiden välissä. Säätö ja nosto pinnalla olevilla mekanismeilla.', amt: '20,02 €' },
+  { t: 'Integroitu', k: 'integroitu', d: 'Puitteiden välissä. Säätö ja nosto yhdestä nupista.', amt: '35,26 €' },
+  { t: 'Kelaava', k: 'kelaava', d: 'Puitteiden välissä, kelautuu ylös rullalle.', amt: '43,69 €' },
+  { t: 'Pimentävä perinteinen', k: 'pimper', d: 'Pimentävä. Säätö ja nosto pinnalla olevilla mekanismeilla.', amt: null },
+  { t: 'Pimentävä integroitu', k: 'pimint', d: 'Pimentävä. Säätö ja nosto yhdestä nupista.', amt: null },
+  { t: 'Pimentävä kelaava', k: 'pimkel', d: 'Pimentävä, kelautuu ylös rullalle.', amt: null },
+  { t: 'Pinta-asennus', k: 'pinta', d: 'Ikkunan pintaan. Nosto narulla, säätö akryylitangolla.', amt: '28,19 €' },
+  { t: 'Vekki Classic', k: 'vekki', d: 'Laskostettu kangas, päästää valoa läpi.', amt: null },
+  { t: 'Vekki pimentävä', k: 'vekpim', d: 'Laskostettu kangas, pimentää huoneen.', amt: null }
 ];
+function hMm38(c) { return Math.round((parseFloat(String(c && c.h).replace(',', '.')) || 0) * (c && c.exact ? 1 : 10)); }
+function skList38(c) {
+  if (fixed38(c)) return [6, 7, 8];
+  if (hMm38(c) > 0 && hMm38(c) < 400) return [0, 1];
+  return [0, 1, 2, 3, 4, 5];
+}
+function skAmt38(i) { return SK38[i].amt ? '+' + SK38[i].amt : 'Hinta tarkentuu'; }
 var SS38 = { sarana: 'Saranapuoli', vasen: 'Vasen', oikea: 'Oikea', lukko: 'Lukkopuoli' };
 var SSW38 = { sarana: 'saranapuolella', vasen: 'vasemmalla', oikea: 'oikealla', lukko: 'lukkopuolella' };
 var RT38 = [
@@ -12156,7 +12183,7 @@ function partsN38(c) { var p = c && jakos[c.jako] ? parseInt(jakos[c.jako].parts
 function fixed38(c) { return !c || c.type !== refType; }
 function ssOpts38(c) { return fixed38(c) ? ['vasen', 'oikea'] : ['sarana', 'vasen', 'oikea', 'lukko']; }
 function ssOf38(c) { var o = ssOpts38(c); return c && c.salekSide && o.indexOf(c.salekSide) >= 0 ? c.salekSide : o[0]; }
-function skOf38(c) { var t = c && c.salekType; return t === 1 || t === 2 ? t : 0; }
+function skOf38(c) { var L = skList38(c), t = c && c.salekType; return L.indexOf(t) >= 0 ? t : L[0]; }
 function ristOf38(c) {
   var r = (c && c.rist) || {};
   return { t: r.t === 1 || r.t === 2 ? r.t : 0, m: r.m > 0 ? r.m : 0, p: r.p > 0 ? r.p : 0, l: r.l > 0 ? r.l : 0,
@@ -12212,11 +12239,11 @@ function salekText38(c) {
 /* ---------- hinta ---------- */
 var _po38 = priceOf; priceOf = function (c, sel) {
   var c2 = c;
-  if (c && c.chk && salekJ >= 0 && c.chk[salekJ] && skOf38(c)) { c2 = sh38(c); c2.salekType = 0; }
+  if (c && c.chk && salekJ >= 0 && c.chk[salekJ]) { c2 = sh38(c); c2.salekType = 0; }
   var P = _po38.call(this, c2, sel);
   if (!P || !c || !c.chk) return P;
   var Q = sh38(P); Q.ph = (P.ph || []).slice();
-  if (c2 !== c) { var i = Q.ph.indexOf(adds[salekJ].amt); if (i >= 0) Q.ph[i] = SK38[skOf38(c)].amt; }
+  if (c2 !== c) { var i = Q.ph.indexOf(adds[salekJ].amt); if (i >= 0) { if (SK38[skOf38(c)].amt) Q.ph[i] = SK38[skOf38(c)].amt; else Q.ph.splice(i, 1); } }
   if (ristJ38 >= 0 && c.chk[ristJ38] && !adds[ristJ38].dis) {
     var r = ristOf38(c);
     if (r.t) { if (adds[ristJ38].kind === 'exact') Q.ex -= adds[ristJ38].val; Q.ph.push(RT38[r.t].amt); }
@@ -12288,9 +12315,9 @@ function pleats38(light) { var s = '', st = light ? 'currentColor' : '#fff'; for
 /* Sälekaihtimen tyypit valokuvina (Gemini-kuvat samasta ikkunasta, Olli 30.11.2026) */
 function bimg38(f) { return '<img class="x-bimg38" src="img/' + f + '" width="64" height="76" alt="" loading="lazy">'; }
 var BLIND38 = {
-  pinta: bimg38('salek-pinta-asennus.jpg'),
-  vekki: bimg38('salek-vekki-classic.jpg'),
-  vekpim: bimg38('salek-vekki-pimentava.jpg')
+  perinteinen: bimg38('salek-perinteinen.jpg'), integroitu: bimg38('salek-integroitu.jpg'), kelaava: bimg38('salek-kelaava.jpg'),
+  pimper: bimg38('salek-pimentava-perinteinen.jpg'), pimint: bimg38('salek-pimentava-integroitu.jpg'), pimkel: bimg38('salek-pimentava-kelaava.jpg'),
+  pinta: bimg38('salek-kiintea-pinta-asennus.jpg'), vekki: bimg38('salek-kiintea-vekki-classic.jpg'), vekpim: bimg38('salek-kiintea-vekki-pimentava.jpg')
 };
 function grid38(w, dash) { var a = ' stroke="currentColor" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="6 4"' : ''); return '<line x1="48" y1="16" x2="48" y2="96"' + a + '/><line x1="20" y1="56" x2="76" y2="56"' + a + '/>'; }
 var RIST38 = {
@@ -12320,7 +12347,7 @@ if (salekJ >= 0 && adds[salekJ].el && !adds[salekJ].dis) {
   swRow38(salekJ);
   skBox38 = D.createElement('div'); skBox38.className = 'x-opt38'; skBox38.hidden = true;
   skBox38.innerHTML = '<p class="x-lab38" id="x-sk38-h">Kaihtimen tyyppi</p><div class="x-bc38" role="radiogroup" aria-labelledby="x-sk38-h">'
-    + SK38.map(function (s, i) { return card38('sk', i, BLIND38[s.k], s.t, s.d, '+' + s.amt); }).join('') + '</div>'
+    + SK38.map(function (s, i) { return card38('sk', i, BLIND38[s.k], s.t, s.d, skAmt38(i)); }).join('') + '</div>'
     + '<p class="x-lab38" id="x-ss38-h">Säätimen puoli</p><div class="x-ss38" role="radiogroup" aria-labelledby="x-ss38-h"></div>'
     + '<p class="sm mu x-ssn38"></p><p class="sm x-luuk38" hidden></p>';
   adds[salekJ].el.appendChild(skBox38);
@@ -12338,7 +12365,9 @@ function renderSk38() {
   if (!skBox38 || !draft) return;
   var on = !!draft.chk[salekJ]; skBox38.hidden = !on;
   var num = $$('span.num', $('label.orow', adds[salekJ].el)).pop();
-  if (num) num.textContent = '+' + SK38[skOf38(draft)].amt;
+  if (num) num.textContent = skAmt38(skOf38(draft));
+  var skL = skList38(draft);
+  $$('.x-bcard38[data-sk]', skBox38).forEach(function (b) { b.hidden = skL.indexOf(+b.getAttribute('data-sk')) < 0; });
   if (!on) return;
   pick38(skBox38, 'sk', skOf38(draft));
   var opts = ssOpts38(draft), cur = ssOf38(draft), key = opts.join();
