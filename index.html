@@ -943,7 +943,6 @@ select.x-sel[data-pro="hela"] { width:100%;max-width:none }
   #v-tuote .x-pbox .x-pgo, #v-tuote .x-pbox .big { display:none }
   #v-tuote .x-himg { order:-1 }
 }
-
 /* Kierros 25: Muu-huoneen nimi, karmisyvyyden ilmoitus, levike */
 .x-muu { margin-top:16px;max-width:360px;gap:6px }
 .x-muu p { margin:0 }
@@ -1329,234 +1328,6 @@ select.x-sel[data-pro="hela"] { width:100%;max-width:none }
 @media (max-width:760px){
   #v-ra-tarjous .room2 .it{padding:16px}
 }
-/* Kierros 32: talotehtaan brändikerros ra-näkymissä.
-   Kaikki värit tulevat r32.js:n TB-objektista muuttujina, joten toisen
-   talotehtaan ilme ei vaadi muutoksia tähän tiedostoon. Typografia on Kasken. */
-.x-tb, .x-tb > .w { background:var(--tb-sivu) }
-.x-tb header.top { background:var(--tb-palkki);border-bottom:1px solid var(--tb-viiva) }
-.x-tb .x-tblogo { color:var(--tb-ink);letter-spacing:normal;font-weight:400;line-height:1 }
-.x-tb .x-tblogo svg, .x-tb .x-tblogo img { display:block;max-width:180px;max-height:26px;width:auto;height:auto }
-.x-tb .x-ramaker { color:var(--tb-mu) }
-.x-tb .x-tbkaski { color:var(--tb-kaski);font-weight:700;letter-spacing:.02em }
-
-/* Typografia on Kasken: brändi ei muuta fonttia, kokoja, painoja eikä versaaleja.
-   Otsikot ja ingressi ottavat värinsä poleteista, jotka brändi on jo asettanut. */
-
-.x-tb .btn:hover, .x-tb .btn:focus-visible { background:var(--tb-inkh);border-color:var(--tb-inkh) }
-.x-tb .btn2:hover { background:var(--tb-ink);color:#fff }
-
-.x-tb .ysum { background:var(--tb-pinta) }
-.x-tb .x-rahelp { background:var(--tb-lampo);border-color:var(--tb-viiva) }
-
-/* Inspiraatiokuvat: talotehtaan omat kodit. Valokuvat pysyvät värillisinä. */
-.x-tbgal { margin-top:36px;max-width:100% }
-.x-tbgal > h2 { margin:0 }
-.x-tbgal > p { margin:4px 0 0;max-width:60ch }
-.x-tbgal-g { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px }
-.x-tbgal-g figure { margin:0 }
-.x-tbgal-g img { display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover }
-@media (max-width: 900px) {
-  .x-tbgal-g { grid-template-columns:repeat(2,minmax(0,1fr)) }
-}
-@media (max-width: 480px) {
-  .x-tbgal-g { gap:8px }
-}
-
-/* Sivun tausta ja mobiilin alapalkki kuuluvat samaan näkymään. */
-body.x-tbon { background:var(--tb-sivu,#fff) }
-body.x-tbon .x-mbar { background:var(--tb-sivu,#fff);border-top-color:var(--tb-ink,#262626) }
-body.x-tbon .x-mbar .btn { background:var(--tb-ink,#262626);border-color:var(--tb-ink,#262626);color:#fff }
-
-/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
-   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
-   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
-.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
-.x-tb.x-hifi header.top a,
-.x-tb.x-hifi header.top .sm,
-.x-tb.x-hifi header.top .b,
-.x-tb.x-hifi header.top p { color:var(--tb-ink) }
-.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
-.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
-/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
-   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
-   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
-.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
-.x-tb.x-hifi header.top a,
-.x-tb.x-hifi header.top .sm,
-.x-tb.x-hifi header.top .b,
-.x-tb.x-hifi header.top p { color:var(--tb-ink) }
-.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
-.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
-/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
-   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
-   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
-.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
-.x-tb.x-hifi header.top a,
-.x-tb.x-hifi header.top .sm,
-.x-tb.x-hifi header.top .b,
-.x-tb.x-hifi header.top p { color:var(--tb-ink) }
-.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
-.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
-/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
-   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
-   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
-.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
-.x-tb.x-hifi header.top a,
-.x-tb.x-hifi header.top .sm,
-.x-tb.x-hifi header.top .b,
-.x-tb.x-hifi header.top p { color:var(--tb-ink) }
-.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
-.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
-/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
-   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
-   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
-.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
-.x-tb.x-hifi header.top a,
-.x-tb.x-hifi header.top .sm,
-.x-tb.x-hifi header.top .b,
-.x-tb.x-hifi header.top p { color:var(--tb-ink) }
-.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
-.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
-/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
-   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
-   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
-.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
-.x-tb.x-hifi header.top a,
-.x-tb.x-hifi header.top .sm,
-.x-tb.x-hifi header.top .b,
-.x-tb.x-hifi header.top p { color:var(--tb-ink) }
-.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
-.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
-/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
-   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
-   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
-.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
-.x-tb.x-hifi header.top a,
-.x-tb.x-hifi header.top .sm,
-.x-tb.x-hifi header.top .b,
-.x-tb.x-hifi header.top p { color:var(--tb-ink) }
-.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
-.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
-/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
-   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
-   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
-.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
-.x-tb.x-hifi header.top a,
-.x-tb.x-hifi header.top .sm,
-.x-tb.x-hifi header.top .b,
-.x-tb.x-hifi header.top p { color:var(--tb-ink) }
-.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
-.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
-/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
-   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
-   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
-.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
-.x-tb.x-hifi header.top a,
-.x-tb.x-hifi header.top .sm,
-.x-tb.x-hifi header.top .b,
-.x-tb.x-hifi header.top p { color:var(--tb-ink) }
-.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
-.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
-/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
-   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
-   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
-.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
-.x-tb.x-hifi header.top a,
-.x-tb.x-hifi header.top .sm,
-.x-tb.x-hifi header.top .b,
-.x-tb.x-hifi header.top p { color:var(--tb-ink) }
-.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
-.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
-/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
-   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
-   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
-.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
-.x-tb.x-hifi header.top a,
-.x-tb.x-hifi header.top .sm,
-.x-tb.x-hifi header.top .b,
-.x-tb.x-hifi header.top p { color:var(--tb-ink) }
-.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
-.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
-/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
-   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
-   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
-.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
-.x-tb.x-hifi header.top a,
-.x-tb.x-hifi header.top .sm,
-.x-tb.x-hifi header.top .b,
-.x-tb.x-hifi header.top p { color:var(--tb-ink) }
-.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
-.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
-/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
-   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
-   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
-.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
-.x-tb.x-hifi header.top a,
-.x-tb.x-hifi header.top .sm,
-.x-tb.x-hifi header.top .b,
-.x-tb.x-hifi header.top p { color:var(--tb-ink) }
-.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
-.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
-/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
-   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
-   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
-.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
-.x-tb.x-hifi header.top a,
-.x-tb.x-hifi header.top .sm,
-.x-tb.x-hifi header.top .b,
-.x-tb.x-hifi header.top p { color:var(--tb-ink) }
-.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
-.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
-/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
-   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
-   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
-.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
-.x-tb.x-hifi header.top a,
-.x-tb.x-hifi header.top .sm,
-.x-tb.x-hifi header.top .b,
-.x-tb.x-hifi header.top p { color:var(--tb-ink) }
-.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
-.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
-/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
-   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
-   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
-.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
-.x-tb.x-hifi header.top a,
-.x-tb.x-hifi header.top .sm,
-.x-tb.x-hifi header.top .b,
-.x-tb.x-hifi header.top p { color:var(--tb-ink) }
-.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
-.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
-/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
-   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
-   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
-.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
-.x-tb.x-hifi header.top a,
-.x-tb.x-hifi header.top .sm,
-.x-tb.x-hifi header.top .b,
-.x-tb.x-hifi header.top p { color:var(--tb-ink) }
-.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
-.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
-/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
-   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
-   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
-.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
-.x-tb.x-hifi header.top a,
-.x-tb.x-hifi header.top .sm,
-.x-tb.x-hifi header.top .b,
-.x-tb.x-hifi header.top p { color:var(--tb-ink) }
-.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
-.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
-/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
-   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
-   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
-.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
-.x-tb.x-hifi header.top a,
-.x-tb.x-hifi header.top .sm,
-.x-tb.x-hifi header.top .b,
-.x-tb.x-hifi header.top p { color:var(--tb-ink) }
-.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
-.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
 /* Kierros 31: hi-fi koko polulle. Kierroksen 27 x-hifi-kerros laajennettu tuotesivulta
    kaikkiin näkymiin: Kasken fontit ja värit, typografinen hierarkia, tilat ja kosketusalueet.
    Tuotesivun omat säännöt (#v-tuote.x-hifi) ovat tarkempia ja voittavat, joten se pysyy ennallaan. */
@@ -1808,6 +1579,11 @@ body.x-tbon .x-mbar .btn { background:var(--tb-ink,#262626);border-color:var(--t
   .x-view.x-hifi .ysum .tot .v, .x-view.x-hifi .big { font-size:34px }
   .x-view.x-hifi .navb { padding-top:24px }
   body.x-hifi-on:not(.x-tbon) .x-mbar { background:#fff;border-top:1.5px solid #ddd8d7;font-family:'Ciutadella', system-ui, -apple-system, sans-serif }
+  /* Typografia on Kasken myös talotehtaan ilmeessä (x-tbon): vain värit vaihtuvat r32:ssa. */
+  body.x-hifi-on .x-mbar { font-family:'Ciutadella', system-ui, -apple-system, sans-serif }
+  body.x-hifi-on .x-mbar .v { font-weight:600;font-variant-numeric:tabular-nums lining-nums }
+  body.x-hifi-on .x-mbar .btn, body.x-hifi-on .x-mbar .btn2 { font-weight:500;min-height:48px }
+  body.x-hifi-on.x-tbon .x-mbar .l { color:var(--tb-mu,#606060) }
   body.x-hifi-on:not(.x-tbon) .x-mbar .l { color:#6b6766 }
   body.x-hifi-on:not(.x-tbon) .x-mbar .v { font-weight:600;font-variant-numeric:tabular-nums lining-nums }
   body.x-hifi-on:not(.x-tbon) .x-mbar .btn { background:#b60022;border-color:#b60022;color:#fff;border-radius:4px;font-weight:500;min-height:48px }
@@ -1815,6 +1591,54 @@ body.x-tbon .x-mbar .btn { background:var(--tb-ink,#262626);border-color:var(--t
   body.x-hifi-on:not(.x-tbon) .x-mbar .btn2, body.x-hifi-on:not(.x-tbon) .x-mrow2 a.x-mback { border-radius:4px;font-weight:500;border:1.5px solid #ddd8d7;background:#fff;color:#111010 }
   body.x-hifi-on:not(.x-tbon) .x-mchip { border:1.5px solid #ddd8d7;border-radius:6px }
 }
+/* Kierros 32: talotehtaan brändikerros ra-näkymissä.
+   Kaikki värit tulevat r32.js:n TB-objektista muuttujina, joten toisen
+   talotehtaan ilme ei vaadi muutoksia tähän tiedostoon. Typografia on Kasken. */
+.x-tb, .x-tb > .w { background:var(--tb-sivu) }
+.x-tb header.top { background:var(--tb-palkki);border-bottom:1px solid var(--tb-viiva) }
+.x-tb .x-tblogo { color:var(--tb-ink);letter-spacing:normal;font-weight:400;line-height:1 }
+.x-tb .x-tblogo svg, .x-tb .x-tblogo img { display:block;max-width:180px;max-height:26px;width:auto;height:auto }
+.x-tb .x-ramaker { color:var(--tb-mu) }
+.x-tb .x-tbkaski { color:var(--tb-kaski);font-weight:700;letter-spacing:.02em }
+
+/* Typografia on Kasken: brändi ei muuta fonttia, kokoja, painoja eikä versaaleja.
+   Otsikot ja ingressi ottavat värinsä poleteista, jotka brändi on jo asettanut. */
+
+.x-tb .btn:hover, .x-tb .btn:focus-visible { background:var(--tb-inkh);border-color:var(--tb-inkh) }
+.x-tb .btn2:hover { background:var(--tb-ink);color:#fff }
+
+.x-tb .ysum { background:var(--tb-pinta) }
+.x-tb .x-rahelp { background:var(--tb-lampo);border-color:var(--tb-viiva) }
+
+/* Inspiraatiokuvat: talotehtaan omat kodit. Valokuvat pysyvät värillisinä. */
+.x-tbgal { margin-top:36px;max-width:100% }
+.x-tbgal > h2 { margin:0 }
+.x-tbgal > p { margin:4px 0 0;max-width:60ch }
+.x-tbgal-g { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px }
+.x-tbgal-g figure { margin:0 }
+.x-tbgal-g img { display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover }
+@media (max-width: 900px) {
+  .x-tbgal-g { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media (max-width: 480px) {
+  .x-tbgal-g { gap:8px }
+}
+
+/* Sivun tausta ja mobiilin alapalkki kuuluvat samaan näkymään. */
+body.x-tbon { background:var(--tb-sivu,#fff) }
+body.x-tbon .x-mbar { background:var(--tb-sivu,#fff);border-top-color:var(--tb-ink,#262626) }
+body.x-tbon .x-mbar .btn { background:var(--tb-ink,#262626);border-color:var(--tb-ink,#262626);color:#fff }
+
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
 
 /* mobiili */
 .x-mbar { display:none }
@@ -8408,8 +8232,8 @@ renderGlass29(); renderK210();
       syy: 'Talon lämmitys on mitoitettu näille kahdelle lasitasolle, joten muut eivät ole valittavissa.'
     },
     avattava: {
-      otsikko: 'Avattava vai kiinteä', lukkoOtsikko: 'Ikkunan tyyppi', lukko: true, salli: ['Avattava'],
-      syy: 'Makuuhuoneen ikkuna on hätäpoistumistie, joten sen on oltava avattava.'
+      otsikko: 'Avattava vai kiinteä', lukkoOtsikko: 'Ikkunan tyyppi', lukko: true, salli: ['Kiinteä'],
+      syy: '[Talotehtaan perustelu]'
     }
   };
   /* Esimerkki on Kasken stagingin tarjous 27632, talomalli Auma 100/114 (Kannustalo).
@@ -8433,26 +8257,59 @@ renderGlass29(); renderK210();
   /* hinta on tarjouksen rivihinta sisältäen alv:n, eli mitä talotehtaan valinta maksaa.
      Se ei ole sama kuin ostajan maksama erotus, joka tulee proton omasta hinnoittelusta.
      nimi ja laji ovat ovilla tarjoukselta, koska proton oletusovi ei ole sama tuote. */
+  /* Ovien valinnat tarjoukselta ostajan kielellä. Proton ovikonfiguraattori ei tunne
+     näitä tuotteita, joten rivin tiedot tulevat suoraan tarjoukselta. */
+  var OVI_KHH = {
+    door: true, w: 990, h: 2090, hinta: 480230, nimi: 'Parvekeovi, alumiini', laji: 'parvekeovi',
+    kuva: 'img/ovi-alumiini.jpg', info: '990 × 2090 mm, valkoinen, kuvioitu näkösuojalasi',
+    valinnat: [['Rakenne', 'Lämpimämpi'], ['Lasi', 'Kuvioitu näkösuoja'],
+    ['Lukitus', 'Käyttölukko ja turvalukko'], ['Väri', 'Valkoinen']]
+  };
+  var OVI_OHH = {
+    door: true, w: 1390, h: 2090, hinta: 746740, nimi: 'Parvekeovi, alumiini', laji: 'parvekeovi',
+    kuva: 'img/ovi-alumiini.jpg', info: '1390 × 2090 mm, tummanruskea, kirkas lasi',
+    valinnat: [['Rakenne', 'Lämpimämpi'], ['Lasi', 'Kirkas, karkaistu'],
+    ['Lukitus', 'Käyttölukko ja turvalukko'], ['Väri', 'Tummanruskea, sisältä valkoinen']]
+  };
+  var OVI_ETE = {
+    door: true, w: 990, h: 2090, hinta: 417196, nimi: 'Ulko-ovi, Kaski Design',
+    kuva: 'img/ovi-design.jpg', info: '990 × 2090 mm, tummanruskea, kirkas lasi',
+    valinnat: [['Rakenne', 'Lämpimämpi'], ['Lasi', 'Kirkas'],
+    ['Lukitus', 'Käyttölukko ja turvalukko'], ['Väri', 'Tummanruskea, sisältä valkoinen']]
+  };
+  var OVI_VAR = {
+    door: true, w: 990, h: 2090, hinta: 336286, nimi: 'Varasto-ovi', laji: 'varasto-ovi',
+    kuva: 'img/ovi-varasto.jpg', info: '990 × 2090 mm, tummanruskea',
+    valinnat: [['Lasi', 'Ei lasia'], ['Lukitus', 'Yksi lukko'],
+    ['Väri', 'Tummanruskea, sisältä valkoinen']]
+  };
+  /* kiintea: tarjouksen MEKA-aukot eivät aukea. ulko: aukon ulkopinnan väri,
+     kun se poikkeaa talon mustasta. */
   var OFFER = [
-    { room: 'Mh1', preset: 'Makuuhuone', items: [{ w: 990, h: 2090, hinta: 99516 }] },
-    { room: 'Mh2', preset: 'Makuuhuone', items: [{ w: 990, h: 2090, hinta: 99516 }] },
-    { room: 'Khh', preset: 'Muu', items: [{ door: true, w: 990, h: 2090, hinta: 480230, nimi: 'Parvekeovi, alumiini', laji: 'parvekeovi', kuva: 'img/ovi-alumiini.jpg' }] },
+    { room: 'Mh1', preset: 'Makuuhuone', items: [{ w: 990, h: 2090, hinta: 99516, kiintea: true }] },
+    { room: 'Mh2', preset: 'Makuuhuone', items: [{ w: 990, h: 2090, hinta: 99516, kiintea: true }] },
+    { room: 'Khh', preset: 'Muu', items: [OVI_KHH] },
     {
       room: 'Sauna ja Ph', preset: 'Kylpyhuone',
-      items: [{ w: 690, h: 690, hinta: 53022 }, { w: 690, h: 690, hinta: 56398, nimi: 'Tuuletusikkuna, 1 osa' }]
+      items: [{ w: 690, h: 690, hinta: 53022, ulko: 'RAL 9010' },
+      { w: 690, h: 690, hinta: 56398, ulko: 'RAL 9010', nimi: 'Tuuletusikkuna, 1 osa' }]
     },
     {
-      room: 'Ohh', preset: 'Olohuone', items: [{ w: 690, h: 2090, hinta: 82484 }, { w: 890, h: 2090, hinta: 93839 },
-      { door: true, w: 1390, h: 2090, hinta: 746740, nimi: 'Parvekeovi, alumiini', laji: 'parvekeovi', kuva: 'img/ovi-alumiini.jpg' }, { w: 690, h: 2090, hinta: 82484 }]
+      room: 'Ohh', preset: 'Olohuone',
+      items: [{ w: 690, h: 2090, hinta: 82484, kiintea: true }, { w: 890, h: 2090, hinta: 93839, kiintea: true },
+      OVI_OHH, { w: 690, h: 2090, hinta: 82484, kiintea: true }]
     },
-    { room: 'Keittiö', preset: 'Keittiö', items: [{ w: 1390, h: 690, hinta: 63320 }] },
-    { room: 'Eteinen', preset: 'Eteinen', items: [{ door: true, w: 990, h: 2090, hinta: 417196, nimi: 'Ulko-ovi, Kaski Design', kuva: 'img/ovi-design.jpg' }] },
-    { room: 'Varasto', preset: 'Muu', items: [{ door: true, w: 990, h: 2090, hinta: 336286, nimi: 'Varasto-ovi', laji: 'varasto-ovi', kuva: 'img/ovi-varasto.jpg' }] }
+    { room: 'Keittiö', preset: 'Keittiö', items: [{ w: 1390, h: 690, hinta: 63320, kiintea: true }] },
+    { room: 'Eteinen', preset: 'Eteinen', items: [OVI_ETE] },
+    { room: 'Varasto', preset: 'Muu', items: [OVI_VAR] }
   ];
 
   var RW = [], built = false, rseq = 0, active = null, sentSig = null;
 
   function roomIdx(name) { var k = 0; rooms.forEach(function (r, i) { if (!k && r.name === name) k = i; }); return k; }
+
+  var TI_KIINTEA = -1;
+  if (typeof types !== 'undefined' && types) types.forEach(function (t, k) { if (TI_KIINTEA < 0 && /^kiinte/i.test(String(t || ''))) TI_KIINTEA = k; });
 
   var TI_THERMO = -1;
   if (typeof TIERS !== 'undefined' && TIERS) TIERS.forEach(function (t, k) { if (TI_THERMO < 0 && /^thermo$/i.test(String(t.n || ''))) TI_THERMO = k; });
@@ -8481,8 +8338,11 @@ renderGlass29(); renderK210();
     c.open = adds.map(function () { return false; });
     c.salekType = 0; c.inDiff = false;
     if (typeof setTier === 'function') setTier(c, x.lampo && TI_THERMO >= 0 ? TI_THERMO : 0);
-    var ulko = colIdx(0, 'RR33'), sisa = colIdx(1, 'RAL 9010');
-    if (ulko !== null) { c.col[0] = ulko; c.inDiff = true; }
+    if (x.kiintea && TI_KIINTEA >= 0) c.type = TI_KIINTEA;
+    /* Valkoinen on ikkunakartassa RAL 9010 ja se vastaa tarjouksen NCS S 0502-Y:tä. */
+    var ulkoNimi = x.ulko || 'RR33';
+    var ulko = colIdx(0, ulkoNimi), sisa = colIdx(1, 'RAL 9010');
+    if (ulko !== null) { c.col[0] = ulko; c.inDiff = ulkoNimi !== 'RAL 9010'; }
     if (sisa !== null) c.col[1] = sisa;
     return c;
   }
@@ -8525,10 +8385,11 @@ renderGlass29(); renderK210();
           var d = doorSnapBase(x);
           if (!d) return;
           if (x.nimi) d.name = x.nimi;
+          if (x.info) d.info = x.info;
           nd2++;
           RW.push({
             id: 'ra' + (++rseq), room: g.room, isDoor: true, no: nd2, laji: x.laji || 'ulko-ovi', nimi: x.nimi || null,
-            kuva: x.kuva || null, kuvaton: !!x.nimi && !x.kuva,
+            kuva: x.kuva || null, kuvaton: !!x.nimi && !x.kuva, valinnat: x.valinnat || null,
             dbase: d, dsnap: null, rajat: rajat, oprice: x.hinta || 0
           });
         } else {
@@ -8800,8 +8661,7 @@ renderGlass29(); renderK210();
       else if (im && r.kuvaton && !changed(r)) { im.setAttribute('src', PHIMG); im.setAttribute('alt', ''); }
       else if (im && s.img) { im.setAttribute('src', s.img); im.setAttribute('alt', s.name); }
       if (nm) nm.textContent = s.name;
-      /* Tarjouksen ovesta tiedetään tuote ja mitat, ei muuta. */
-      if (inf) inf.textContent = (r.nimi && !changed(r)) ? String(s.info).split(',')[0] : s.info;
+      if (inf) inf.textContent = s.info;
     } else {
       var c = r.cfg || r.base;
       if (im && jakos[c.jako]) {
@@ -8903,9 +8763,8 @@ renderGlass29(); renderK210();
       var sn = snapOf(r);
       out.push(['Ovi', sn.name]);
       out.push(['Koko', String(sn.info).split(',')[0]]);
-      /* Tarjous kertoo ovesta vain tuotteen, mitat ja hinnan. Muut valinnat
-         tulisivat proton oletusovesta, joten niitä ei esitetä Kasken tietoina. */
-      if (r.nimi && !changed(r)) { out.push(['Muut valinnat', '[Kasken tarjouksen tiedot]']); return out; }
+      /* Talotehtaan valinnat tulevat tarjoukselta, eivät proton oletusovesta. */
+      if (r.valinnat && !changed(r)) { r.valinnat.forEach(function (x) { out.push(x); }); return out; }
       var di = null;
       try { di = doorInfo(sn.state); } catch (e) { }
       if (di) {
@@ -9573,6 +9432,69 @@ renderGlass29(); renderK210();
     if (RAKEYS.indexOf(k) >= 0) raRender();
   };
 })();
+/* Kierros 31: hi-fi koko polulle. Kytkee x-hifi-kerroksen kaikkiin näkymiin, vaihtaa Kasken logon
+   kaikkiin yläpalkkeihin ja merkitsee nykyisen osion päävalikkoon. Rakenne ja tekstit ennallaan. */
+(function () {
+  var OVI = { 'v-ovi': 1, 'v-ovi-ominaisuudet': 1, 'v-ovi-lisavarusteet': 1 };
+  /* Mobiilin kiinteä alapalkki on bodyn lapsi, joten se tarvitsee oman merkin */
+  D.body.classList.add('x-hifi-on');
+  $$('.x-view').forEach(function (v) {
+    /* Typografia ja mitoitus ovat Kasken kaikkialla, myös räätälöintialustassa: muuten
+       ostajan fontti vaihtuisi kesken polun, kun hän siirtyy tarjouksesta muokkaamaan ja
+       takaisin. Räätälöintialustan näkymissä pysähdytään tähän, koska logo ja päävalikko
+       ovat talotehtaan (x-tb), eivät Kasken. */
+    v.classList.add('x-hifi');
+    if (v.id.indexOf('v-ra-') === 0) return;
+    /* Kasken logo tekstilogon tilalle, sama merkki kuin tuotesivulla */
+    $$('header.top .logo', v).forEach(function (a) {
+      if (a.querySelector('svg')) return;
+      a.innerHTML = typeof LOGO27 === 'string' ? LOGO27 : a.textContent;
+      a.classList.add('x-logo');
+    });
+    /* Nykyinen osio päävalikossa, jotta ostaja näkee missä hän on */
+    var want = OVI[v.id] ? 'Ovet' : 'Ikkunat';
+    $$('header.top .nav a', v).forEach(function (a) {
+      if (a.textContent.trim() === want) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+  });
+})();
+/* Sivupaneelin pääpainike seuraa sivun alareunan painikkeen tilaa, jotta se ei näytä
+   käytettävältä silloin kun mitään ei ole vielä valittu. */
+var _reaR31 = renderEditAside;
+renderEditAside = function () {
+  _reaR31();
+  if (!editAside || !editAside._nb) return;
+  if (editAside._nb.getAttribute('aria-disabled') === 'true') editAside.setAttribute('aria-disabled', 'true');
+  else editAside.removeAttribute('aria-disabled');
+};
+renderEditAside();
+
+/* Sivupalkki pysyy kiinnitettynä vain, kun se mahtuu ruutuun kokonaan. Pidempi palkki
+   (lyhyt näyttö, avattu erittely tai aukkolista) rullaa sivun mukana, jotta pääpainike
+   ei jää koskaan sisäkkäisen vierityksen taakse. Vain kiinnitetyt palkit mitataan, joten
+   mobiilin oma asettelu ei muutu. */
+(function () {
+  var SEL = '.x-hifi .side, .x-hifi .lay > .ysum';
+  var ro = typeof ResizeObserver === 'function' ? new ResizeObserver(function () { fit(); }) : null;
+  var seen = [];
+  function fit() {
+    $$(SEL).forEach(function (a) {
+      if (ro && seen.indexOf(a) < 0) { seen.push(a); ro.observe(a); }
+      if (!a.offsetParent) return;
+      a.classList.remove('x-long');
+      var c = getComputedStyle(a);
+      if (c.position !== 'sticky') return;
+      var top = parseFloat(c.top) || 0;
+      if (a.offsetHeight + top * 2 > window.innerHeight) a.classList.add('x-long');
+    });
+  }
+  window.addEventListener('resize', fit);
+  D.addEventListener('toggle', fit, true);
+  var _showFit = show;
+  show = function (k) { _showFit.apply(this, arguments); fit(); };
+  fit();
+})();
 /* Kierros 32: talotehtaan brändikerros räätälöintialustan ostajanäkymään (27.11.2026).
    ra-näkymät saavat talotehtaan ilmeen: logo, värit, typografia, inspiraatiokuvat ja yhteyshenkilö.
    Kaikki luetaan yhdestä objektista TB, joten toisen talotehtaan ilme on yhden objektin vaihto.
@@ -9644,25 +9566,39 @@ renderGlass29(); renderK210();
     return rgb(h).map(function (n) { n /= 255; return n <= 0.03928 ? n / 12.92 : Math.pow((n + 0.055) / 1.055, 2.4); })
       .reduce(function (a, n, i) { return a + n * [0.2126, 0.7152, 0.0722][i]; }, 0);
   }
-  function kontrasti(h) { return 1.05 / (valo(h) + 0.05); }
-  /* tummennetaan askel kerrallaan, kunnes teksti erottuu valkoiselta */
-  function turva(h) {
-    for (var i = 0; i < 20 && kontrasti(h) < 4.5; i++) h = seos(h, 0.9, '#000000');
+  /* kontrasti kahden värin välillä; toinen oletuksena valkoinen */
+  function kontrasti(h, tausta) {
+    var a = valo(h), b = valo(tausta || '#ffffff');
+    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  }
+  /* Tummennetaan askel kerrallaan, kunnes teksti erottuu jokaiselta pinnalta,
+     jolla sitä käytetään: valkoinen sivu, vaalea pinta ja korostusvärin nosto. */
+  function turva(h, taustat) {
+    taustat = taustat || ['#ffffff'];
+    var ok = function (c) { return taustat.every(function (t) { return kontrasti(c, t) >= 4.5; }); };
+    for (var i = 0; i < 30 && !ok(h); i++) h = seos(h, 0.9, '#000000');
+    return h;
+  }
+  /* Korostusväri on tekstin taustana, joten liian tumma korostus vaalennetaan,
+     kunnes leipäteksti erottuu siltä. */
+  function vaalea(h, teksti) {
+    for (var i = 0; i < 30 && kontrasti(teksti, h) < 4.5; i++) h = seos(h, 0.85, '#ffffff');
     return h;
   }
 
   function paletti() {
     var paa = turva(TB.paavari);
+    var pinta = seos(paa, 0.09), lampo = vaalea(TB.korostus, paa);
     return {
       ink: paa,                      /* teksti ja painikkeet */
       inkHover: seos(paa, 0.72),
       ink2: seos(paa, 0.88),
-      mu: turva(seos(paa, 0.68)),    /* toissijainen teksti */
+      mu: turva(seos(paa, 0.68), ['#ffffff', pinta, lampo]),  /* toissijainen teksti kaikilla pinnoilla */
       sivu: '#ffffff',               /* sivun ja korttien tausta */
       palkki: '#ffffff',
       viiva: seos(paa, 0.18),
-      pinta: seos(paa, 0.09),        /* vaalea pinta, esim. yhteenveto */
-      lampo: TB.korostus             /* nosto talotehtaan korostusvärilla */
+      pinta: pinta,                  /* vaalea pinta, esim. yhteenveto */
+      lampo: lampo                   /* nosto talotehtaan korostusvärillä */
     };
   }
 
@@ -9898,69 +9834,6 @@ renderGlass29(); renderK210();
   };
   D.body.classList.toggle('x-tbon', tbOn(typeof current !== 'undefined' ? current : ''));
 })();
-/* Kierros 31: hi-fi koko polulle. Kytkee x-hifi-kerroksen kaikkiin näkymiin, vaihtaa Kasken logon
-   kaikkiin yläpalkkeihin ja merkitsee nykyisen osion päävalikkoon. Rakenne ja tekstit ennallaan. */
-(function () {
-  var OVI = { 'v-ovi': 1, 'v-ovi-ominaisuudet': 1, 'v-ovi-lisavarusteet': 1 };
-  /* Mobiilin kiinteä alapalkki on bodyn lapsi, joten se tarvitsee oman merkin */
-  D.body.classList.add('x-hifi-on');
-  $$('.x-view').forEach(function (v) {
-    /* Typografia ja mitoitus ovat Kasken kaikkialla, myös räätälöintialustassa: muuten
-       ostajan fontti vaihtuisi kesken polun, kun hän siirtyy tarjouksesta muokkaamaan ja
-       takaisin. Räätälöintialustan näkymissä pysähdytään tähän, koska logo ja päävalikko
-       ovat talotehtaan (x-tb), eivät Kasken. */
-    v.classList.add('x-hifi');
-    if (v.id.indexOf('v-ra-') === 0) return;
-    /* Kasken logo tekstilogon tilalle, sama merkki kuin tuotesivulla */
-    $$('header.top .logo', v).forEach(function (a) {
-      if (a.querySelector('svg')) return;
-      a.innerHTML = typeof LOGO27 === 'string' ? LOGO27 : a.textContent;
-      a.classList.add('x-logo');
-    });
-    /* Nykyinen osio päävalikossa, jotta ostaja näkee missä hän on */
-    var want = OVI[v.id] ? 'Ovet' : 'Ikkunat';
-    $$('header.top .nav a', v).forEach(function (a) {
-      if (a.textContent.trim() === want) a.setAttribute('aria-current', 'page');
-      else a.removeAttribute('aria-current');
-    });
-  });
-})();
-/* Sivupaneelin pääpainike seuraa sivun alareunan painikkeen tilaa, jotta se ei näytä
-   käytettävältä silloin kun mitään ei ole vielä valittu. */
-var _reaR31 = renderEditAside;
-renderEditAside = function () {
-  _reaR31();
-  if (!editAside || !editAside._nb) return;
-  if (editAside._nb.getAttribute('aria-disabled') === 'true') editAside.setAttribute('aria-disabled', 'true');
-  else editAside.removeAttribute('aria-disabled');
-};
-renderEditAside();
-
-/* Sivupalkki pysyy kiinnitettynä vain, kun se mahtuu ruutuun kokonaan. Pidempi palkki
-   (lyhyt näyttö, avattu erittely tai aukkolista) rullaa sivun mukana, jotta pääpainike
-   ei jää koskaan sisäkkäisen vierityksen taakse. Vain kiinnitetyt palkit mitataan, joten
-   mobiilin oma asettelu ei muutu. */
-(function () {
-  var SEL = '.x-hifi .side, .x-hifi .lay > .ysum';
-  var ro = typeof ResizeObserver === 'function' ? new ResizeObserver(function () { fit(); }) : null;
-  var seen = [];
-  function fit() {
-    $$(SEL).forEach(function (a) {
-      if (ro && seen.indexOf(a) < 0) { seen.push(a); ro.observe(a); }
-      if (!a.offsetParent) return;
-      a.classList.remove('x-long');
-      var c = getComputedStyle(a);
-      if (c.position !== 'sticky') return;
-      var top = parseFloat(c.top) || 0;
-      if (a.offsetHeight + top * 2 > window.innerHeight) a.classList.add('x-long');
-    });
-  }
-  window.addEventListener('resize', fit);
-  D.addEventListener('toggle', fit, true);
-  var _showFit = show;
-  show = function (k) { _showFit.apply(this, arguments); fit(); };
-  fit();
-})();
 /* Kierros 33: taulukkonäkymä pois 27.11.2026 (Ollin linjaus: ei tarvita nyt eikä jatkossa).
    Ostoskori on aina huoneittain, myös ammattilaisella. Näkymän vaihtokytkin poistetaan
    molemmista koreista, ja osoite #ap-hanke ohjataan huonenäkymään. */
@@ -9987,6 +9860,7 @@ renderEditAside();
   };
   if (location.hash === '#ap-hanke') { history.replaceState(null, '', '#' + K4); }
 })();
+
 /* Kierros 35: summittainen koko millimetreinä. Malli pitää edelleen senttimetrit (hinnat ja rajat), ostaja näkee ja syöttää millimetrit. */
 function mm35(v) { var n = num(v); return n === null ? String(v || '') : String(Math.round(n * 10)); }
 sizeText = function (c) { return c.exact ? c.w + ' × ' + c.h + ' mm' : 'noin ' + mm35(c.w) + ' × ' + mm35(c.h) + ' mm'; };
