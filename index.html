@@ -7036,7 +7036,9 @@ function renderTierI2() {
 /* ---------- Tuotesivu ---------- */
 var IMG_MSEA = 'img/a69235fc93458b75485f6498af36dcbd.jpg', IMG_22 = 'img/fd7f6345ee913e1b6600ae078995f648.jpg';
 var PDF = 'https://kaskipuu.kinsta.cloud/app/uploads/';
-var PS = { w: 120, h: 140, tier: 0 };
+var PS = { w: 120, h: 140, wm: 1200, hm: 1400, tier: 0 };
+/* Tuotesivun kentät ovat millimetreinä, hinnoittelu käyttää senttejä */
+function pMm(id) { return parseInt(String(PV.querySelector(id).value).replace(/\D/g, ''), 10); }
 var PV = D.createElement('div'); PV.id = 'v-tuote'; PV.className = 'x-view'; PV.setAttribute('data-view', 'tuote'); PV.hidden = true;
 var FAQ = [
   ['Mitä MSEA tarkoittaa?', '<p>Mallitunnus ei kerro puulajia vaan rakenteen ja aukeamissuunnan. Tunnukset perustuvat RT 41-10947 -korttiin: M = moduulimittainen (moduulimitta 100 mm, koot ilmoitetaan esimerkiksi 12M × 12M), S = sisään aukeava, U = ulos aukeava, E = eristyslasi- eli umpiolasielementti sisäpuitteessa, A = alumiininen ulkopuite ja karmin ulko-osa eli puu-alumiini-ikkuna. K tarkoittaa MEK-ikkunassa kiinteää ja MSK-ikkunassa kolmipuitteista.</p><p>MSEA on siis moduulimittainen, sisään aukeava, kaksipuitteinen ja kolmilasinen ikkuna, jonka sisäpuitteessa on eristyslasielementti ja jonka ulkopuite ja karmin ulko-osa ovat alumiinia. MSA-mallista puuttuu E: siinä ei ole eristyslasielementtiä vaan kaksinkertainen lasitus. Puuosat ovat Kaskella mäntyä, mutta puulaji on materiaalivalinta eikä näy tunnuksessa.</p>'],
@@ -7086,8 +7088,8 @@ var SVC_I = '<svg class="svc-i" viewBox="0 0 32 32" aria-hidden="true"><rect x="
     + '<div class="navb x-pnav"><a class="btn x-pgo3" href="#rakenne">Suunnittele tämä ikkuna</a></div>'
     + '</div>'
     + '<aside class="side x-pside" aria-labelledby="t-side"><div class="x-pbox"><h2 id="t-side" class="t3"></h2>'
-    + '<div class="s8" id="t-koko"><div class="g2 x-psz"><div class="f"><label for="p-lev">Leveys, cm</label><input id="p-lev" class="in num" type="text" inputmode="numeric" value="120" aria-describedby="p-vihje p-err"></div>'
-    + '<div class="f"><label for="p-kor">Korkeus, cm</label><input id="p-kor" class="in num" type="text" inputmode="numeric" value="140" aria-describedby="p-vihje p-err"></div></div>'
+    + '<div class="s8" id="t-koko"><div class="g2 x-psz"><div class="f"><label for="p-lev">Leveys, mm</label><input id="p-lev" class="in num" type="text" inputmode="numeric" value="1200" aria-describedby="p-vihje p-err"></div>'
+    + '<div class="f"><label for="p-kor">Korkeus, mm</label><input id="p-kor" class="in num" type="text" inputmode="numeric" value="1400" aria-describedby="p-vihje p-err"></div></div>'
     + '<p id="p-vihje" class="sm mu">Esimerkkinä yleinen koko. Vaihda omasi, niin hinnat päivittyvät. Suunnilleen riittää, tarkat mitat annat myöhemmin.</p><p id="p-err" class="sm x-perr" role="alert" hidden></p></div>'
     + '<dl class="sum"><dt>Ikkuna</dt><dd>Avattava, 1 osa</dd><dt>Lämmöneristys</dt><dd class="x-su"></dd><dt>Ääneneristys</dt><dd class="x-sr"></dd></dl>'
     + '<div class="s4"><p class="big" aria-live="polite"></p><p class="sm x-pnote"></p></div>'
@@ -7109,7 +7111,7 @@ function pCfg(k) {
 function renderTuote() {
   var t = PS.tier, c = pCfg(t);
   PV.querySelector('#t-side').textContent = 'Kaski MSEA, ' + TIERS[t].n;
-  PV.querySelector('.x-pfor').textContent = 'Hinnat koolle noin ' + PS.w + ' × ' + PS.h + ' cm, yksi osa.';
+  PV.querySelector('.x-pfor').textContent = 'Hinnat koolle noin ' + PS.wm + ' × ' + PS.hm + ' mm, yksi osa.';
   $$('.x-trow', PV).forEach(function (r) {
     var k = +r.getAttribute('data-tier'), on = k === t;
     r.setAttribute('aria-checked', on ? 'true' : 'false'); r.setAttribute('tabindex', on ? '0' : '-1');
@@ -7131,16 +7133,16 @@ function renderTuote() {
 var _rnR24 = render; render = function () { _rnR24(); renderTierI2(); if (current === 'tuote') renderTuote(); };
 /* Koko: kelvollinen arvo päivittää hinnat, muuten virheilmoitus kentän alle */
 function pSize(quiet) {
-  var w = parseInt(String(PV.querySelector('#p-lev').value).replace(/\D/g, ''), 10), h = parseInt(String(PV.querySelector('#p-kor').value).replace(/\D/g, ''), 10);
+  var wm = pMm('#p-lev'), hm = pMm('#p-kor'), w = Math.round(wm / 10), h = Math.round(hm / 10);
   var e = PV.querySelector('.x-perr'), msg = '';
-  if (!(w >= 23 && w <= 329)) msg = 'Leveys voi olla 23-329 cm.';
-  else if (!(h >= 27 && h <= 329)) msg = 'Korkeus voi olla 27-329 cm.';
+  if (!(wm >= 230 && wm <= 3290)) msg = 'Leveys voi olla 230-3290 mm.';
+  else if (!(hm >= 270 && hm <= 3290)) msg = 'Korkeus voi olla 270-3290 mm.';
   if (msg && quiet) return false;
   e.textContent = msg; e.hidden = !msg;
   PV.querySelector('#p-lev').setAttribute('aria-invalid', /Leveys/.test(msg) ? 'true' : 'false');
   PV.querySelector('#p-kor').setAttribute('aria-invalid', /Korkeus/.test(msg) ? 'true' : 'false');
   if (msg) return false;
-  PS.w = w; PS.h = h; renderTuote(); return true;
+  PS.w = w; PS.h = h; PS.wm = wm; PS.hm = hm; renderTuote(); return true;
 }
 PV.addEventListener('input', function (e) { if (e.target.matches('#p-lev,#p-kor')) pSize(true); });
 PV.addEventListener('change', function (e) { if (e.target.matches('#p-lev,#p-kor')) pSize(); });
@@ -7528,9 +7530,9 @@ function renderWLim() {
 var pLim = D.createElement('p'); pLim.className = 'sm x-note x-wlim'; pLim.setAttribute('role', 'status'); pLim.hidden = true;
 (function () { var e = PV.querySelector('#p-err'); if (e) e.parentNode.insertBefore(pLim, e.nextSibling); })();
 function renderPLim() {
-  var w = parseInt(String(PV.querySelector('#p-lev').value).replace(/\D/g, ''), 10), h = parseInt(String(PV.querySelector('#p-kor').value).replace(/\D/g, ''), 10);
+  var wm = pMm('#p-lev'), hm = pMm('#p-kor'), w = Math.round(wm / 10), h = Math.round(hm / 10);
   var err = !PV.querySelector('#p-err').hidden, m = '';
-  if (!err && w >= 23 && w <= 329 && h >= 27 && h <= 329) { var c = pCfg(PS.tier); c.w = String(w); c.h = String(h); m = sizeLimit(c).join(' '); }
+  if (!err && wm >= 230 && wm <= 3290 && hm >= 270 && hm <= 3290) { var c = pCfg(PS.tier); c.w = String(w); c.h = String(h); m = sizeLimit(c).join(' '); }
   if (pLim.textContent !== m) pLim.textContent = m;
   pLim.hidden = !m;
 }
