@@ -1315,7 +1315,7 @@ select.x-sel[data-pro="hela"] { width:100%;max-width:none }
 
 /* Sivulla vaimea pinta ja jokainen aukko omana valkoisena korttinaan.
    Varit tulevat talotehtaan poleteista, jotta seuraava talotehdas saa omansa. */
-#v-ra-tarjous, #v-ra-tarjous > .w{background:var(--tb-pinta,#f2f1ef)}
+#v-ra-tarjous, #v-ra-tarjous > .w{background:var(--tb-tausta,#f4f4f4)}
 #v-ra-tarjous .room2 .it{align-items:start;background:var(--tb-sivu,#fff);border-top:0;border-bottom:0;
   border-radius:10px;padding:18px 20px;margin-bottom:12px}
 #v-ra-tarjous .room2 .it+.it{border-top:0}
@@ -1408,6 +1408,10 @@ button.ccard .b{font-weight:400;color:var(--mu,#6b6b6b)}
    tuotesummat ja kuluttajan suunnitelmaluvut eivät kuulu ostajan tilaan. */
 .x-ramassview aside .x-newtot,
 .x-ramassview aside .opt2 .lines{display:none}
+
+/* Oven valokuva ilman reunusta ja kehystä: reunus on osa ikkunan piirrosta,
+   ei valokuvaa. Kuvan koko ei muutu, koska reunus oli laatikon sisäpuolella. */
+#v-ra-tarjous .it.x-raovi > img.it-img{border:0;border-radius:0;background:transparent}
 /* Kierros 31: hi-fi koko polulle. Kierroksen 27 x-hifi-kerros laajennettu tuotesivulta
    kaikkiin näkymiin: Kasken fontit ja värit, typografinen hierarkia, tilat ja kosketusalueet.
    Tuotesivun omat säännöt (#v-tuote.x-hifi) ovat tarkempia ja voittavat, joten se pysyy ennallaan. */
@@ -1709,6 +1713,16 @@ body.x-tbon { background:var(--tb-sivu,#fff) }
 body.x-tbon .x-mbar { background:var(--tb-sivu,#fff);border-top-color:var(--tb-ink,#262626) }
 body.x-tbon .x-mbar .btn { background:var(--tb-ink,#262626);border-color:var(--tb-ink,#262626);color:#fff }
 
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
 /* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
    tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
    on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
@@ -9238,6 +9252,7 @@ renderGlass29(); renderK210();
     var st = $('.stepper', el); if (st) st.parentNode.removeChild(st);
     var im = $('img', el), nm = $('.it-txt p.b', el), inf = $('.it-txt p.sm', el), pe = $('.it-p', el);
     if (r.isDoor) {
+      el.classList.add('x-raovi');
       var s = snapOf(r);
       /* Tarjouksen ovituote on eri kuin proton oletusovi, joten rivillä on Kasken
          kuva siitä tuoteryhmästä. Ostajan oma valinta saa taas proton kuvan.
@@ -10485,16 +10500,17 @@ renderEditAside();
 
   function paletti() {
     var paa = turva(TB.paavari);
-    var pinta = seos(paa, 0.09), lampo = vaalea(TB.korostus, paa);
+    var pinta = seos(paa, 0.09), tausta = seos(paa, 0.05), lampo = vaalea(TB.korostus, paa);
     return {
       ink: paa,                      /* teksti ja painikkeet */
       inkHover: seos(paa, 0.72),
       ink2: seos(paa, 0.88),
-      mu: turva(seos(paa, 0.68), ['#ffffff', pinta, lampo]),  /* toissijainen teksti kaikilla pinnoilla */
+      mu: turva(seos(paa, 0.68), ['#ffffff', pinta, tausta, lampo]),  /* toissijainen teksti kaikilla pinnoilla */
       sivu: '#ffffff',               /* sivun ja korttien tausta */
       palkki: '#ffffff',
       viiva: seos(paa, 0.18),
       pinta: pinta,                  /* vaalea pinta, esim. yhteenveto */
+      tausta: tausta,                /* sivun pohja valkoisten korttien takana, pintaa vaaleampi */
       lampo: lampo                   /* nosto talotehtaan korostusvärillä */
     };
   }
@@ -10522,6 +10538,7 @@ renderEditAside();
     s.setProperty('--tb-palkki', c.palkki);
     s.setProperty('--tb-viiva', c.viiva);
     s.setProperty('--tb-pinta', c.pinta);
+    s.setProperty('--tb-tausta', c.tausta);
     s.setProperty('--tb-lampo', c.lampo);
     s.setProperty('--tb-kaski', TB.tekija.vari);
     /* proton omat polettimuuttujat talotehtaan arvoille, jotta koko kehys kääntyy kerralla */
@@ -10661,7 +10678,7 @@ renderEditAside();
      silloin, kun näkymään tultiin ostajan polulta. Kuluttajalle samat näkymät pysyvät
      Kasken näköisinä, koska laatikko on silloin piilossa. (Kierros 33) */
   var FLOW = ['rakenne', 'ominaisuudet', 'lisavarusteet', 'ovi', 'ovi-ominaisuudet', 'ovi-lisavarusteet', 'muokkaa'];
-  var TOKENS = ['--tb-ink', '--tb-inkh', '--tb-mu', '--tb-sivu', '--tb-palkki', '--tb-viiva', '--tb-pinta',
+  var TOKENS = ['--tb-ink', '--tb-inkh', '--tb-mu', '--tb-sivu', '--tb-palkki', '--tb-viiva', '--tb-pinta', '--tb-tausta',
     '--tb-lampo', '--tb-kaski',
     '--ink', '--ink2', '--mu', '--ln', '--sf', '--bg', '--act', '--act2', '--dk', '--tint', '--red', '--dkst'];
 
