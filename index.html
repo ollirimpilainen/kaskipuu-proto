@@ -9865,9 +9865,12 @@ renderGlass29(); renderK210();
   /* Mobiilin kiinteä alapalkki on bodyn lapsi, joten se tarvitsee oman merkin */
   D.body.classList.add('x-hifi-on');
   $$('.x-view').forEach(function (v) {
-    /* Räätälöintialustan näkymät ovat talotehtaan omassa ilmeessä (x-tb), eivät Kasken */
-    if (v.id.indexOf('v-ra-') === 0) return;
+    /* Typografia ja mitoitus ovat Kasken kaikkialla, myös räätälöintialustassa: muuten
+       ostajan fontti vaihtuisi kesken polun, kun hän siirtyy tarjouksesta muokkaamaan ja
+       takaisin. Räätälöintialustan näkymissä pysähdytään tähän, koska logo ja päävalikko
+       ovat talotehtaan (x-tb), eivät Kasken. */
     v.classList.add('x-hifi');
+    if (v.id.indexOf('v-ra-') === 0) return;
     /* Kasken logo tekstilogon tilalle, sama merkki kuin tuotesivulla */
     $$('header.top .logo', v).forEach(function (a) {
       if (a.querySelector('svg')) return;
