@@ -1292,9 +1292,11 @@ select.x-sel[data-pro="hela"] { width:100%;max-width:none }
 #v-ra-tarjous .acts{flex-wrap:wrap}
 #v-ra-tarjous .acts .act{align-items:flex-start}
 
-/* Avattu aukkolista ei saa tyontaa maksettavaa summaa ja painiketta ruudun alle,
-   koska sivupalkki on kiinnitetty. */
-#v-ra-tarjous aside.ysum{max-height:calc(100vh - 48px);overflow:auto}
+/* Sivupalkissa ei ole omaa vierityspalkkia: sisäkkäinen vieritys katkaisi Lähetä valinnat
+   -painikkeen kesken ja piilotti sen. Palkki pysyy kiinnitettynä vain, kun se mahtuu ruutuun
+   kokonaan; muuten se rullaa sivun mukana ja painike tulee näkyviin tavallisella vierityksellä.
+   Mittaus r30.js:n lopussa (x-ralong). */
+#v-ra-tarjous aside.ysum.x-ralong{position:static}
 #v-ra-tarjous .x-rabaseh{margin-bottom:2px}
 
 /* Vahvistus ennen lähettämistä: sama valintaruudun mitoitus kuin lisävarusteissa. */
@@ -1308,7 +1310,7 @@ select.x-sel[data-pro="hela"] { width:100%;max-width:none }
 #v-ra-tarjous .x-rano{margin:0 0 2px}
 .x-sell{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:8px 0 0;font-size:14px}
 .x-sell dt{margin:0;color:var(--ink2, inherit)}
-.x-sell dd{margin:0;text-align:right}
+.x-sell dd{margin:0;text-align:left}
 
 /* Prototyypin tyokalu erottuu tuotteesta: vaimea katkoviivakehys sivun lopussa. */
 .x-raproto{margin-top:48px;padding-top:16px;border-top:1px dashed var(--ln2, #ccc);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -1323,6 +1325,8 @@ select.x-sel[data-pro="hela"] { width:100%;max-width:none }
   border-radius:var(--tb-r,6px);padding:18px 20px;margin-bottom:12px}
 #v-ra-tarjous .room2 .it+.it{border-top:0}
 #v-ra-tarjous .ysum{background:var(--tb-sivu,#fff)}
+/* Tilaviestit ovat samaa pintaa kuin kortit, muuten ne katoavat taustaan. */
+#v-ra-tarjous .banner{background:var(--tb-sivu,#fff)}
 #v-ra-tarjous .x-rahelp{background:var(--tb-lampo,#fff)}
 /* Valittu kortti erottuu myos korttina, ei vain rastitettuna ruutuna. */
 #v-ra-tarjous .room2 .it:has(.ck[aria-checked="true"]){box-shadow:inset 0 0 0 2px var(--tb-ink,#262626)}
@@ -8655,6 +8659,7 @@ renderGlass29(); renderK210();
   function resetDemo() {
     RW.forEach(function (r) { if (r.isDoor) r.dsnap = null; else r.cfg = null; });
     sentSig = null; lastMass = null; massSnap = null; SEL = null; massOn = false;
+    release();
     okClear();
     raRender();
     if (location.hash !== '#ra-tarjous') location.hash = '#ra-tarjous';
@@ -8767,7 +8772,8 @@ renderGlass29(); renderK210();
       else if (im && r.kuvaton && !changed(r)) { im.setAttribute('src', PHIMG); im.setAttribute('alt', ''); }
       else if (im && s.img) { im.setAttribute('src', s.img); im.setAttribute('alt', s.name); }
       if (nm) nm.textContent = s.name;
-      if (inf) inf.textContent = s.info;
+      /* Tarjouksen ovesta tiedetään tuote ja mitat, ei muuta. */
+      if (inf) inf.textContent = (r.nimi && !changed(r)) ? String(s.info).split(',')[0] : s.info;
     } else {
       var c = r.cfg || r.base;
       if (im && jakos[c.jako]) {
@@ -8866,10 +8872,14 @@ renderGlass29(); renderK210();
   function selPairs(r) {
     var out = [];
     if (r.isDoor) {
-      var sn = snapOf(r), di = null;
-      try { di = doorInfo(sn.state); } catch (e) { }
+      var sn = snapOf(r);
       out.push(['Ovi', sn.name]);
       out.push(['Koko', String(sn.info).split(',')[0]]);
+      /* Tarjous kertoo ovesta vain tuotteen, mitat ja hinnan. Muut valinnat
+         tulisivat proton oletusovesta, joten niitä ei esitetä Kasken tietoina. */
+      if (r.nimi && !changed(r)) { out.push(['Muut valinnat', '[Kasken tarjouksen tiedot]']); return out; }
+      var di = null;
+      try { di = doorInfo(sn.state); } catch (e) { }
       if (di) {
         if (di.rak) out.push(['Rakenne', di.rak]);
         if (di.lasi) out.push(['Lasi', di.lasi]);
@@ -8880,10 +8890,12 @@ renderGlass29(); renderK210();
       return out;
     }
     var c = r.cfg || r.base;
-    out.push(['Ikkuna', typeText(c)]);
+    out.push(['Ikkuna', (r.nimi && !changed(r)) ? r.nimi : typeText(c)]);
     out.push(['Koko', sizeText(c)]);
     out.push(['Väri', colorText(c)]);
-    var gl = tileInfo(c); out.push(['Lasit', gl.charAt(0).toUpperCase() + gl.slice(1)]);
+    var gl = '';
+    try { gl = glassText(c, 'i1'); } catch (e) { gl = tileInfo(c); }
+    out.push(['Lasit', gl.charAt(0).toUpperCase() + gl.slice(1)]);
     var lis = [];
     adds.forEach(function (x, i) { if (c.chk[i]) lis.push(x.title); });
     out.push(['Lisävarusteet', lis.length ? lis.join(', ') : 'Ei lisävarusteita']);
@@ -9407,13 +9419,22 @@ renderGlass29(); renderK210();
     if (keep) return;
     keep = {
       draft: copy(draft), editing: editing, target: target, committed: committed,
-      door: (typeof door !== 'undefined' && door) ? copy(door) : null
+      door: (typeof door !== 'undefined' && door) ? copy(door) : null,
+      /* Massamuokkaus lainaa hanke-rakenteen, joten kuluttajan ostoskori
+         otetaan talteen ja palautetaan, kun räätälöinnistä poistutaan. */
+      hanke: copy(hanke), seq: (typeof seq === 'undefined' ? null : seq)
     };
   }
   function release() {
     if (!keep) return;
     draft = keep.draft; editing = keep.editing; target = keep.target; committed = keep.committed;
     if (keep.door) door = keep.door;
+    if (keep.hanke) {
+      hanke = keep.hanke;
+      if (keep.seq !== null && typeof seq !== 'undefined') seq = keep.seq;
+      if (typeof saveHanke === 'function') saveHanke();
+      if (typeof renderHanke === 'function') renderHanke();
+    }
     keep = null;
   }
 
@@ -9532,6 +9553,32 @@ renderGlass29(); renderK210();
     paint();
     if (RAKEYS.indexOf(k) >= 0) raRender();
   };
+})();
+
+/* Sivupalkin kiinnitys vain silloin, kun palkki mahtuu ruutuun kokonaan.
+   Pidempi palkki (lyhyt näyttö tai avattu aukkolista) rullaa sivun mukana, jotta
+   Lähetä valinnat -painike ei jää koskaan sisäkkäisen vierityksen taakse. */
+(function () {
+  var v = typeof VIEW !== 'undefined' && VIEW ? VIEW['ra-tarjous'] : null;
+  if (!v) return;
+  function fit() {
+    var a = v.querySelector('aside.ysum');
+    if (!a) return;
+    var top = parseFloat(getComputedStyle(a).top) || 0;
+    a.classList.toggle('x-ralong', a.offsetHeight + top * 2 > window.innerHeight);
+  }
+  window.addEventListener('resize', fit);
+  v.addEventListener('toggle', fit, true);
+  if (typeof ResizeObserver === 'function') {
+    var ro = new ResizeObserver(fit), seen = null;
+    var hook = function () {
+      var a = v.querySelector('aside.ysum');
+      if (a && a !== seen) { if (seen) ro.unobserve(seen); ro.observe(a); seen = a; }
+      fit();
+    };
+    if (typeof MutationObserver === 'function') new MutationObserver(hook).observe(v, { childList: true, subtree: true });
+    hook();
+  } else fit();
 })();
 /* Kierros 32: talotehtaan brändikerros räätälöintialustan ostajanäkymään (27.11.2026).
    ra-näkymät saavat talotehtaan ilmeen: logo, värit, typografia, inspiraatiokuvat ja yhteyshenkilö.
