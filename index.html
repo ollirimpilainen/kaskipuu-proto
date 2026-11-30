@@ -1537,6 +1537,16 @@ body.x-tbon .x-mbar .btn { background:var(--tb-ink,#262626);border-color:var(--t
 .x-tb.x-hifi header.top p { color:var(--tb-ink) }
 .x-tb.x-hifi .x-logo { color:var(--tb-ink) }
 .x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
 /* Kierros 31: hi-fi koko polulle. Kierroksen 27 x-hifi-kerros laajennettu tuotesivulta
    kaikkiin näkymiin: Kasken fontit ja värit, typografinen hierarkia, tilat ja kosketusalueet.
    Tuotesivun omat säännöt (#v-tuote.x-hifi) ovat tarkempia ja voittavat, joten se pysyy ennallaan. */
@@ -8656,7 +8666,7 @@ renderGlass29(); renderK210();
   function resetDemo() {
     RW.forEach(function (r) { if (r.isDoor) r.dsnap = null; else r.cfg = null; });
     sentSig = null; lastMass = null; massSnap = null; SEL = null; massOn = false;
-    release();
+    release(); restoreHanke();
     okClear();
     raRender();
     if (location.hash !== '#ra-tarjous') location.hash = '#ra-tarjous';
@@ -8680,7 +8690,15 @@ renderGlass29(); renderK210();
   /* ---------- massamuokkaus: ostaja muuttaa useaa aukkoa kerralla ----------
      Sama näkymä ja sama tapa kuin kuluttajan ostoskorissa. Ovet eivät ole mukana,
      kuten ei kuluttajallakaan. */
-  var SEL = null, massOn = false, massSnap = null;
+  var SEL = null, massOn = false, massSnap = null, keepHanke = null;
+  function restoreHanke() {
+    if (!keepHanke) return;
+    hanke = keepHanke.rows;
+    if (keepHanke.seq !== null && typeof seq !== 'undefined') seq = keepHanke.seq;
+    keepHanke = null;
+    if (typeof saveHanke === 'function') saveHanke();
+    if (typeof renderHanke === 'function') renderHanke();
+  }
   var hhEl = V.querySelector('.hh');
   var massLink = D.createElement('a');
   massLink.className = 'lk x-ramass';
@@ -8714,6 +8732,9 @@ renderGlass29(); renderK210();
     var ids = selIds();
     if (!ids.length) return;
     hold();
+    /* Massamuokkaus lainaa hanke-rakenteen, joten kuluttajan oma ostoskori
+       otetaan talteen ja palautetaan, kun muokkauksesta poistutaan. */
+    if (!keepHanke) keepHanke = { rows: copy(hanke), seq: (typeof seq === 'undefined' ? null : seq) };
     massSnap = { rows: snapTake(), ids: ids };
     var secs = {}, out = [];
     ids.forEach(function (id) {
@@ -9416,22 +9437,13 @@ renderGlass29(); renderK210();
     if (keep) return;
     keep = {
       draft: copy(draft), editing: editing, target: target, committed: committed,
-      door: (typeof door !== 'undefined' && door) ? copy(door) : null,
-      /* Massamuokkaus lainaa hanke-rakenteen, joten kuluttajan ostoskori
-         otetaan talteen ja palautetaan, kun räätälöinnistä poistutaan. */
-      hanke: copy(hanke), seq: (typeof seq === 'undefined' ? null : seq)
+      door: (typeof door !== 'undefined' && door) ? copy(door) : null
     };
   }
   function release() {
     if (!keep) return;
     draft = keep.draft; editing = keep.editing; target = keep.target; committed = keep.committed;
     if (keep.door) door = keep.door;
-    if (keep.hanke) {
-      hanke = keep.hanke;
-      if (keep.seq !== null && typeof seq !== 'undefined') seq = keep.seq;
-      if (typeof saveHanke === 'function') saveHanke();
-      if (typeof renderHanke === 'function') renderHanke();
-    }
     keep = null;
   }
 
@@ -9535,7 +9547,7 @@ renderGlass29(); renderK210();
   show = function (k) {
     /* Massamuokkaus palaa talon valintoihin, ei kuluttajan ostoskoriin. */
     if (massOn && k !== K5) {
-      massOn = false; SEL = null; release();
+      massOn = false; SEL = null; release(); restoreHanke();
       if (k === K4) {
         history.replaceState(null, '', '#ra-tarjous');
         _show('ra-tarjous'); paint(); raRender();
@@ -9965,7 +9977,6 @@ renderEditAside();
   };
   if (location.hash === '#ap-hanke') { history.replaceState(null, '', '#' + K4); }
 })();
-
 /* Kierros 35: summittainen koko millimetreinä. Malli pitää edelleen senttimetrit (hinnat ja rajat), ostaja näkee ja syöttää millimetrit. */
 function mm35(v) { var n = num(v); return n === null ? String(v || '') : String(Math.round(n * 10)); }
 sizeText = function (c) { return c.exact ? c.w + ' × ' + c.h + ' mm' : 'noin ' + mm35(c.w) + ' × ' + mm35(c.h) + ' mm'; };
