@@ -1449,6 +1449,11 @@ button.ccard .b{font-weight:400;color:var(--mu,#6b6b6b)}
   .x-yhtl{grid-template-columns:minmax(0,1fr)}
   .x-yhtl dd{margin:0 0 4px}
 }
+
+/* Läpikäynnin merkki on hiljainen: brändin tekstiväri, ei pilleri eikä laatikko. */
+#v-ra-tarjous .x-rakaytym{display:inline-flex;align-items:center;gap:4px;margin-left:10px;font-weight:400}
+#v-ra-tarjous .x-rakaytym .x-lok-i{opacity:.75}
+.x-rakayty{margin:8px 0 0}
 /* Kierros 31: hi-fi koko polulle. Kierroksen 27 x-hifi-kerros laajennettu tuotesivulta
    kaikkiin näkymiin: Kasken fontit ja värit, typografinen hierarkia, tilat ja kosketusalueet.
    Tuotesivun omat säännöt (#v-tuote.x-hifi) ovat tarkempia ja voittavat, joten se pysyy ennallaan. */
@@ -8944,6 +8949,7 @@ renderGlass29(); renderK210();
     + '<span class="sm x-raextnote">Sis. alv. Maksat vain valitsemasi lisät.</span></div>'
     + '<details class="x-er x-raer" hidden><summary>Näytä lisien erittely</summary><dl class="x-erl"></dl></details>'
     + '<div class="sr x-rakok" hidden><span>Talon kokonaishinta</span><span class="num x-rakokp"></span></div>'
+    + '<p class="sm mu x-rakayty"></p>'
     + '<p class="sm mu x-rabasen">Talotehtaan valinnat sisältyvät talokauppaan, et maksa niitä erikseen.</p>'
     + '<div class="routes" role="group" aria-labelledby="ra-mj"><h3 id="ra-mj" class="sm b">Miten jatketaan?</h3>'
     + '<div class="jr"><a class="btn x-pri x-rasend" href="#ra-laheta" role="button">Lähetä valinnat</a>'
@@ -8961,6 +8967,7 @@ renderGlass29(); renderK210();
     + '<aside class="ysum" aria-labelledby="ral-yh"><h2 id="ral-yh" class="ysum-h">Yhteenveto</h2><div class="ysum-b">'
     + '<div class="tot x-raltot"><span class="sm b">Maksat nyt</span><span class="v num x-ralamt"></span>'
     + '<span class="sm">Sis. alv. Talotehtaan valinnat sisältyvät talokauppaan.</span></div>'
+    + '<p class="sm mu x-rakayty"></p>'
     + '<label class="x-ralok"><input type="checkbox">'
     + '<span class="ttl">Olen käynyt valinnat läpi</span></label>'
     + '<p style="margin-top:24px"><a class="btn x-pri x-ralgo" href="#ra-vahvistus" role="button"'
@@ -9003,7 +9010,7 @@ renderGlass29(); renderK210();
   });
 
   function resetDemo() {
-    RW.forEach(function (r) { if (r.isDoor) r.dsnap = null; else r.cfg = null; });
+    RW.forEach(function (r) { if (r.isDoor) r.dsnap = null; else r.cfg = null; r.kayty = false; });
     sentSig = null; lastMass = null; massSnap = null; SEL = null; massOn = false;
     raClear();
     release(); restoreHanke();
@@ -9143,6 +9150,7 @@ renderGlass29(); renderK210();
       s.rows.forEach(function (row) {
         var r = find(row.id);
         if (!r || r.isDoor) return;
+        if (massSnap && massSnap.ids && massSnap.ids.indexOf(r.id) >= 0) r.kayty = true;
         var c = lukitutArvot(copy(row.cfg), r);
         r.cfg = winLook(c) === winLook(r.base) ? null : c;
       });
@@ -9495,6 +9503,16 @@ renderGlass29(); renderK210();
       if (nm) nm.textContent = (r.nimi && !changed(r)) ? r.nimi : rowName(c);
       if (inf) inf.textContent = rowInfo(c);
     }
+    /* Hiljainen merkki siitä, että ostaja on jo katsonut tämän aukon läpi. */
+    if (nm && kayty(r)) {
+      var km = D.createElement('span');
+      km.className = 'sm mu x-rakaytym';
+      var ki = D.createElement('span');
+      ki.innerHTML = VALINTA_IKONI;
+      if (ki.firstChild) km.appendChild(ki.firstChild);
+      km.appendChild(D.createTextNode(' Käyty läpi'));
+      nm.appendChild(km);
+    }
     /* Aukon tunnus vain, kun huoneessa on useampi samanlainen aukko. */
     var samoja = RW.filter(function (x) { return x.room === r.room && !!x.isDoor === !!r.isDoor; }).length;
     if (nm && samoja > 1) {
@@ -9648,6 +9666,18 @@ renderGlass29(); renderK210();
   }
 
   function changedRows() { return RW.filter(changed); }
+
+  /* Läpikäynnin merkintä on ostajan apuväline, ei ehto lähettämiselle: se
+     kertoo, mitkä aukot hän on jo katsonut läpi. Muutettu aukko on aina käyty,
+     koska muutos syntyy vain läpi käymällä. */
+  function kayty(r) { return !!r.kayty || changed(r); }
+  function kaytyja() { return RW.filter(kayty).length; }
+  function merkitseKayty(r) {
+    if (!r || r.kayty) return;
+    r.kayty = true;
+    raSave();
+    raRender();
+  }
 
   /* ---------- lahetettavien valintojen yhteenveto ----------
      Ostaja näkee ennen lähetystä, mitä hän on lähettämässä: jokainen aukko ja
@@ -9952,6 +9982,7 @@ renderGlass29(); renderK210();
     try {
       sessionStorage.setItem(RAKEY, JSON.stringify({
         rows: RW.map(function (r) { return r.isDoor ? (r.dsnap || null) : (r.cfg || null); }),
+        kayty: RW.map(function (r) { return !!r.kayty; }),
         sent: sentSig
       }));
     } catch (e) { }
@@ -9964,6 +9995,7 @@ renderGlass29(); renderK210();
       var st = JSON.parse(sessionStorage.getItem(RAKEY) || 'null');
       if (!st || !st.rows || st.rows.length !== RW.length) return;
       RW.forEach(function (r, i) {
+        if (st.kayty && st.kayty[i]) r.kayty = true;
         if (!st.rows[i]) return;
         if (r.isDoor) r.dsnap = st.rows[i]; else r.cfg = st.rows[i];
       });
@@ -10040,6 +10072,10 @@ renderGlass29(); renderK210();
     if (kok) kok.hidden = !TALON_HINTA;
     if (kokp && TALON_HINTA) kokp.textContent = eur(TALON_HINTA);
 
+    /* Tieto, ei mittari: luku kertoo edistymisen eikä lukitse mitään. */
+    $$('.x-rakayty').forEach(function (el) {
+      el.textContent = 'Käyty läpi ' + kaytyja() + ' / ' + RW.length;
+    });
     var T = extrasTotal(), pay = !T.tuntematon && T.s > 0;
     var note = V.querySelector('.x-raextnote');
     if (note) note.textContent = T.ph
@@ -10643,7 +10679,10 @@ renderGlass29(); renderK210();
         $$('.navb a.btn', v).forEach(function (a) {
           if (mine) {
             if (!a.hasAttribute('data-ra-u')) a.setAttribute('data-ra-u', a.getAttribute('href') || '');
-            setText(a, 'Tallenna valinta');
+            /* Muuttamattomassa aukossa ei ole mitään tallennettavaa, joten
+               painike kuittaa talotehtaan valinnan kunnossa olevaksi. */
+            var rt = find(active);
+            setText(a, (rt && elava(rt)) ? 'Tallenna valinta' : 'Valinnat ovat kunnossa');
             a.setAttribute('href', '#ra-tarjous');
             a.classList.add('x-raback');
           } else if (a.hasAttribute('data-ra-u')) {
@@ -10869,6 +10908,19 @@ renderGlass29(); renderK210();
 
   var _render = render;
   render = function () { _render(); paint(); };
+
+  /* Aukko on käyty läpi, kun ostaja poistuu viimeisestä vaiheesta: joko
+     tallentamalla muutoksen tai kuittaamalla valinnat kunnossa oleviksi.
+     Pelkkä avaaminen ja ensimmäisestä vaiheesta palaaminen ei riitä. */
+  D.addEventListener('click', function (e) {
+    /* Vain viimeisen vaiheen pääpainike merkitsee: ensimmäisen vaiheen
+       Takaisin-linkillä on sama luokka mutta se on btn2. */
+    var bk = e.target.closest ? e.target.closest('a.btn.x-raback') : null;
+    if (bk && active) {
+      var rk = find(active);
+      if (rk) setTimeout(function () { merkitseKayty(rk); }, 0);
+    }
+  }, true);
 
   D.addEventListener('click', function (e) {
     var sw = e.target.closest ? e.target.closest('.x-yhtsw') : null;
