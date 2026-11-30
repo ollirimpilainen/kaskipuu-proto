@@ -1302,34 +1302,47 @@ select.x-sel[data-pro="hela"] { width:100%;max-width:none }
 #v-ra-laheta .x-ralok input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;accent-color:#111010}
 #v-ra-laheta .x-ralok .ttl{font-weight:650;font-size:16px}
 #v-ra-laheta .x-ralwhy{margin-top:8px}
+
+/* Aukon valintalista: nimi vasemmalla, arvo oikealla, teksti saa rivittya. */
+#v-ra-tarjous .x-rasel{margin:8px 0 10px}
+#v-ra-tarjous .x-rano{margin:0 0 2px}
+.x-sell{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:8px 0 0;font-size:14px}
+.x-sell dt{margin:0;color:var(--ink2, inherit)}
+.x-sell dd{margin:0;text-align:right}
+
+/* Prototyypin tyokalu erottuu tuotteesta: vaimea katkoviivakehys sivun lopussa. */
+.x-raproto{margin-top:48px;padding-top:16px;border-top:1px dashed var(--ln2, #ccc);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.x-raprotob{font:inherit;font-size:14px;padding:6px 12px;background:transparent;color:var(--mu, #6b6b6b);border:1px dashed var(--ln2, #ccc);border-radius:4px;cursor:pointer}
+.x-raprotob:hover{color:var(--ink, #262626);border-color:var(--ink, #262626)}
+.x-raproto p{margin:0;color:var(--mu, #6b6b6b)}
+
+/* Sivulla vaimea pinta ja jokainen aukko omana valkoisena korttinaan.
+   Varit tulevat talotehtaan poleteista, jotta seuraava talotehdas saa omansa. */
+#v-ra-tarjous, #v-ra-tarjous > .w{background:var(--tb-pinta,#f2f1ef)}
+#v-ra-tarjous .room2 .it{align-items:start;background:var(--tb-sivu,#fff);border-top:0;border-bottom:0;
+  border-radius:var(--tb-r,6px);padding:18px 20px;margin-bottom:12px}
+#v-ra-tarjous .room2 .it+.it{border-top:0}
+#v-ra-tarjous .ysum{background:var(--tb-sivu,#fff)}
+#v-ra-tarjous .x-rahelp{background:var(--tb-lampo,#fff)}
+/* Valittu kortti erottuu myos korttina, ei vain rastitettuna ruutuna. */
+#v-ra-tarjous .room2 .it:has(.ck[aria-checked="true"]){box-shadow:inset 0 0 0 2px var(--tb-ink,#262626)}
+@media (max-width:760px){
+  #v-ra-tarjous .room2 .it{padding:16px}
+}
 /* Kierros 32: talotehtaan brändikerros ra-näkymissä.
-   Kaikki värit ja fontit tulevat r32.js:n TB-objektista muuttujina, joten
-   toisen talotehtaan ilme ei vaadi muutoksia tähän tiedostoon. */
-.x-tb, .x-tb > .w { font-family:var(--tb-font);background:var(--tb-sivu) }
+   Kaikki värit tulevat r32.js:n TB-objektista muuttujina, joten toisen
+   talotehtaan ilme ei vaadi muutoksia tähän tiedostoon. Typografia on Kasken. */
+.x-tb, .x-tb > .w { background:var(--tb-sivu) }
 .x-tb header.top { background:var(--tb-palkki);border-bottom:1px solid var(--tb-viiva) }
 .x-tb .x-tblogo { color:var(--tb-ink);letter-spacing:normal;font-weight:400;line-height:1 }
-.x-tb .x-tblogo svg, .x-tb .x-tblogo img { display:block;width:var(--tb-logow,168px);height:auto }
+.x-tb .x-tblogo svg, .x-tb .x-tblogo img { display:block;max-width:180px;max-height:26px;width:auto;height:auto }
 .x-tb .x-ramaker { color:var(--tb-mu) }
 .x-tb .x-tbkaski { color:var(--tb-kaski);font-weight:700;letter-spacing:.02em }
 
-/* Talotehtaan otsikkotyyli. Pääotsikko jää pienaakkosiin, koska text-transform
-   muuttaa myös innerTextin ja check-tmp.js lukee otsikot sellaisinaan. */
-.x-tbvers h1, .x-tbvers .ysum-h, .x-tbvers .x-tbgal-h {
-  font-family:var(--tb-disp);font-weight:900;letter-spacing:0;color:var(--tb-ink)
-}
-.x-tbvers h1 { font-size:34px;line-height:1.08;letter-spacing:-.01em }
-.x-tbvers .ysum-h, .x-tbvers .x-tbgal-h { font-size:14px;letter-spacing:.06em;text-transform:uppercase }
+/* Typografia on Kasken: brändi ei muuta fonttia, kokoja, painoja eikä versaaleja.
+   Otsikot ja ingressi ottavat värinsä poleteista, jotka brändi on jo asettanut. */
 
-.x-tb .x-raintro {
-  font-family:var(--tb-serif);font-style:italic;font-size:21px;line-height:1.35;
-  color:var(--tb-ink);max-width:48ch;margin-top:12px
-}
-.x-tb .room2 .t3 { font-family:var(--tb-disp);font-weight:700 }
-
-.x-tb .btn, .x-tb .btn2, .x-tb .ysum, .x-tb .x-rahelp, .x-tb .x-racx { border-radius:var(--tb-r) }
-.x-tb .btn { letter-spacing:.5px;font-weight:500 }
 .x-tb .btn:hover, .x-tb .btn:focus-visible { background:var(--tb-inkh);border-color:var(--tb-inkh) }
-.x-tb .btn2 { letter-spacing:.5px;font-weight:500 }
 .x-tb .btn2:hover { background:var(--tb-ink);color:#fff }
 
 .x-tb .ysum { background:var(--tb-pinta) }
@@ -1341,24 +1354,29 @@ select.x-sel[data-pro="hela"] { width:100%;max-width:none }
 .x-tbgal > p { margin:4px 0 0;max-width:60ch }
 .x-tbgal-g { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px }
 .x-tbgal-g figure { margin:0 }
-.x-tbgal-g img { display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--tb-r) }
+.x-tbgal-g img { display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover }
 @media (max-width: 900px) {
   .x-tbgal-g { grid-template-columns:repeat(2,minmax(0,1fr)) }
 }
 @media (max-width: 480px) {
-  .x-tbvers h1 { font-size:27px }
-  .x-tb .x-raintro { font-size:19px }
   .x-tbgal-g { gap:8px }
 }
 
 /* Sivun tausta ja mobiilin alapalkki kuuluvat samaan näkymään. */
 body.x-tbon { background:var(--tb-sivu,#fff) }
 body.x-tbon .x-mbar { background:var(--tb-sivu,#fff);border-top-color:var(--tb-ink,#262626) }
-body.x-tbon .x-mbar .btn {
-  background:var(--tb-ink,#262626);border-color:var(--tb-ink,#262626);color:#fff;
-  border-radius:var(--tb-r,2px);letter-spacing:.5px;font-weight:500
-}
+body.x-tbon .x-mbar .btn { background:var(--tb-ink,#262626);border-color:var(--tb-ink,#262626);color:#fff }
 
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
 /* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
    tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
    on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
@@ -8351,7 +8369,7 @@ renderGlass29(); renderK210();
   if (typeof WH === 'undefined' || !WH || typeof rowTpl === 'undefined' || !rowTpl) return;
 
   var FACT = '[Talotehdas]';
-  var DL = '11.12.2026';
+  var DL = '6.12.2026';
   /* ---------- talotehtaan rajaukset ----------
      Talotehdas päättää osan valinnoista talon mukaan. Kaksi tapausta:
      lukittu (vain yksi vaihtoehto jäljellä) ja rajattu (osa vaihtoehdoista).
@@ -8373,18 +8391,17 @@ renderGlass29(); renderK210();
       syy: 'Makuuhuoneen ikkuna on hätäpoistumistie, joten sen on oltava avattava.'
     }
   };
-  /* Esimerkki on Kasken stagingin tarjous 27608, talomalli Auma 100/114 (Kannustalo).
+  /* Esimerkki on Kasken stagingin tarjous 27632, talomalli Auma 100/114 (Kannustalo).
      Huoneet, aukot ja millimitat ovat tarjouksesta sellaisinaan, samoin talotehtaan
      värivalinta: ulkopuolen alumiini RR 33 musta, puuosat valkoiset. Tarjouksessa ei
      ole yhtään rajausta, joten yksikään valinta ei ole lukossa. */
   var MALLI = 'Auma 100/114';
   /* Tarjouksella on tuoterivien lisäksi kuluerä, joka tulee Kasken tarjouksen
      omista kuluriveistä. Rajapinta antaa vain niiden summan, ei yksittäisiä rivejä.
-     Luku on tarjouksen loppusumma 27 119,83 € miinus tuoterivit 26 172,11 €, jotta
-     näkyvä sarake täsmää tarjouksen omaan loppusummaan: erästä itsestään laskettuna
-     (755,16 € × 1,255) pyöristyisi 947,73 € ja sarake summautuisi senttiä yli.
+     Luku on tarjouksen loppusumma 27 057,11 € miinus tuoterivit 26 110,31 €, jotta
+     näkyvä sarake täsmää tarjouksen omaan loppusummaan.
      Asennustyö ja asennusmateriaali ovat tarjouksella erikseen eivätkä kuulu tähän. */
-  var KULUT = 94772;
+  var KULUT = 94680;
   /* Kuvapaikka tuotteelle, jota ei ole proton kuvissa. */
   var PHIMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'
@@ -8397,7 +8414,7 @@ renderGlass29(); renderK210();
      nimi ja laji ovat ovilla tarjoukselta, koska proton oletusovi ei ole sama tuote. */
   var OFFER = [
     { room: 'Mh1', preset: 'Makuuhuone', items: [{ w: 990, h: 2090, hinta: 99516 }] },
-    { room: 'Mh2', preset: 'Makuuhuone', items: [{ w: 990, h: 2090, hinta: 105696 }] },
+    { room: 'Mh2', preset: 'Makuuhuone', items: [{ w: 990, h: 2090, hinta: 99516 }] },
     { room: 'Khh', preset: 'Muu', items: [{ door: true, w: 990, h: 2090, hinta: 480230, nimi: 'Parvekeovi, alumiini', laji: 'parvekeovi', kuva: 'img/ovi-alumiini.jpg' }] },
     {
       room: 'Sauna ja Ph', preset: 'Kylpyhuone',
@@ -8480,15 +8497,16 @@ renderGlass29(); renderK210();
     if (built) return;
     built = true;
     OFFER.forEach(function (g) {
-      var ri = roomIdx(g.preset || g.room), n = 0;
+      var ri = roomIdx(g.preset || g.room), n = 0, nd2 = 0;
       g.items.forEach(function (x) {
         var rajat = x.rajat || VAKIO;
         if (x.door) {
           var d = doorSnapBase(x);
           if (!d) return;
           if (x.nimi) d.name = x.nimi;
+          nd2++;
           RW.push({
-            id: 'ra' + (++rseq), room: g.room, isDoor: true, laji: x.laji || 'ulko-ovi',
+            id: 'ra' + (++rseq), room: g.room, isDoor: true, no: nd2, laji: x.laji || 'ulko-ovi',
             kuva: x.kuva || null, kuvaton: !!x.nimi && !x.kuva,
             dbase: d, dsnap: null, rajat: rajat, oprice: x.hinta || 0
           });
@@ -8616,6 +8634,33 @@ renderGlass29(); renderK210();
   });
   var RAKEYS = ['ra-tarjous', 'ra-laheta', 'ra-vahvistus'];
 
+  /* Prototyypin työkalu, ei osa ostajan näkymää: esimerkki takaisin koskemattomaksi
+     ennen seuraavaa katsojaa. Erotettu tuotteesta omalla vaimealla kehyksellään. */
+  [V, VL, VC].forEach(function (v) {
+    var m = v.querySelector('main');
+    if (!m) return;
+    var box = D.createElement('div');
+    box.className = 'x-raproto';
+    var b2 = D.createElement('button');
+    b2.type = 'button'; b2.className = 'x-raprotob';
+    b2.textContent = 'Palauta esimerkki alkutilaan';
+    var note = D.createElement('p');
+    note.className = 'sm';
+    note.textContent = 'Prototyypin työkalu, ei osa ostajan näkymää.';
+    box.appendChild(b2); box.appendChild(note);
+    m.appendChild(box);
+    b2.addEventListener('click', resetDemo);
+  });
+
+  function resetDemo() {
+    RW.forEach(function (r) { if (r.isDoor) r.dsnap = null; else r.cfg = null; });
+    sentSig = null; lastMass = null; massSnap = null; SEL = null; massOn = false;
+    okClear();
+    raRender();
+    if (location.hash !== '#ra-tarjous') location.hash = '#ra-tarjous';
+    if (typeof toast === 'function') toast('Esimerkki palautettu alkutilaan.');
+  }
+
   var roomsEl = V.querySelector('.x-rarooms');
 
   /* Ostaja kuittaa valinnat kerran ennen lähettämistä, ei jokaista aukkoa erikseen. */
@@ -8735,6 +8780,13 @@ renderGlass29(); renderK210();
       if (inf) inf.textContent = rowInfo(c);
     }
     if (nm && changed(r)) { var t = D.createElement('span'); t.className = 'tag'; t.textContent = 'Oma valinta'; nm.appendChild(t); }
+    /* Aukon tunnus, jotta saman huoneen samanlaiset aukot erottuvat listassa. */
+    if (nm) {
+      var no = D.createElement('p');
+      no.className = 'sm mu x-rano';
+      no.textContent = (r.isDoor ? 'Ovi ' : 'Ikkuna ') + r.no;
+      nm.parentNode.insertBefore(no, nm);
+    }
     /* Rivi kertoo, mitkä valinnat tulevat talon suunnitelmasta, jottei ostajan tarvitse
        avata jokaista aukkoa nähdäkseen mitä hän voi vaihtaa. */
     var lukitut = (r.rajat || []).filter(function (k) { return LIM[k] && LIM[k].lukko; });
@@ -8754,6 +8806,7 @@ renderGlass29(); renderK210();
       inf.parentNode.insertBefore(was, inf.nextSibling);
     }
     var acts = $('.acts', el);
+    if (acts) acts.parentNode.insertBefore(selEl(r), acts);
     if (acts) {
       var as = $$('a', acts);
       as.forEach(function (a, i) { if (i > 1) a.parentNode.removeChild(a); });
@@ -8806,6 +8859,52 @@ renderGlass29(); renderK210();
       }
     }
     return el;
+  }
+
+  /* Aukon kaikki valinnat samalla sanastolla kuin konfiguraattorin yhteenvedossa.
+     Kasken katalogin tekniset kentät jäävät pois: ostaja ei valitse niitä. */
+  function selPairs(r) {
+    var out = [];
+    if (r.isDoor) {
+      var sn = snapOf(r), di = null;
+      try { di = doorInfo(sn.state); } catch (e) { }
+      out.push(['Ovi', sn.name]);
+      out.push(['Koko', String(sn.info).split(',')[0]]);
+      if (di) {
+        if (di.rak) out.push(['Rakenne', di.rak]);
+        if (di.lasi) out.push(['Lasi', di.lasi]);
+        if (di.luk) out.push(['Lukitus', di.luk]);
+        if (di.color) out.push(['Väri', di.color]);
+        out.push(['Lisävarusteet', di.adds.length ? di.adds.join(', ') : 'Ei lisävarusteita']);
+      }
+      return out;
+    }
+    var c = r.cfg || r.base;
+    out.push(['Ikkuna', typeText(c)]);
+    out.push(['Koko', sizeText(c)]);
+    out.push(['Väri', colorText(c)]);
+    var gl = tileInfo(c); out.push(['Lasit', gl.charAt(0).toUpperCase() + gl.slice(1)]);
+    var lis = [];
+    adds.forEach(function (x, i) { if (c.chk[i]) lis.push(x.title); });
+    out.push(['Lisävarusteet', lis.length ? lis.join(', ') : 'Ei lisävarusteita']);
+    return out;
+  }
+
+  function selEl(r) {
+    var d = D.createElement('details');
+    d.className = 'x-er x-rasel';
+    var sm = D.createElement('summary');
+    sm.textContent = 'Näytä kaikki valinnat';
+    d.appendChild(sm);
+    var dl = D.createElement('dl');
+    dl.className = 'x-sell';
+    selPairs(r).forEach(function (pair) {
+      var dt = D.createElement('dt'); dt.textContent = pair[0];
+      var dd = D.createElement('dd'); dd.textContent = pair[1];
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
+    d.appendChild(dl);
+    return d;
   }
 
   function changedRows() { return RW.filter(changed); }
@@ -9392,7 +9491,7 @@ renderGlass29(); renderK210();
     }
   }, true);
 
-  /* Tarjouksessa 27608 ei ole rajauksia, joten esimerkki on ilman niitä. Rajausten
+  /* Tarjouksessa 27632 ei ole rajauksia, joten esimerkki on ilman niitä. Rajausten
      esitystavan saa näkyviin osoitteella ?rajat=1 tai kutsumalla tätä. */
   window.__raRajat = function (keys) {
     build();
@@ -9445,31 +9544,22 @@ renderGlass29(); renderK210();
   var KT_LOGO = '<svg viewBox="0 0 178.031 18" role="img" aria-label="Kannustalo" focusable="false">'
     + '<path fill="currentColor" fill-rule="evenodd" transform="translate(-16 -43.938)" d="M28.305,61.5h3.4L23.365,51.47l7.9-7.1h-3.5l-9.3,8.616V44.366H16V61.5h2.47V55.91l3.03-2.76L28.305,61.5h0Zm16.21-7.2H38.2l3.123-7.584L44.515,54.3h0Zm3.03,7.2h2.82L42.837,44.366h-2.82L32.49,61.5h2.657l2.121-4.992h8.157L47.545,61.5h0Zm17.688,0H68.1V44.366h-2.47V58H65.582l-10.7-13.632H52.019V61.5h2.47V47.87h0.047L65.233,61.5h0Zm19.636,0h2.866V44.366h-2.47V58H85.219l-10.7-13.632H71.655V61.5h2.47V47.87h0.047L84.869,61.5h0Zm6.311-6.48c0,4.584,2.47,6.912,7.527,6.912s7.528-2.328,7.528-6.912V44.366h-2.471V55.334c0,3.1-2,4.392-5.057,4.392s-5.057-1.3-5.057-4.392V44.366H91.18V55.022h0Zm17.227,0.84c0,4.728,3.891,6.072,7.643,6.072,3.356,0,7.155-1.248,7.155-5.616,0-3.5-3.706-4.152-5.011-4.392l-4.078-.72c-2.051-.36-2.727-1.2-2.727-2.256,0-2.016,2.051-2.808,3.869-2.808,3.985,0,4.73,1.824,4.941,3.168h2.469c-0.232-4.128-3.752-5.376-7.084-5.376-4.265,0-6.665,2.088-6.665,5.208,0,3.336,2.96,4.152,4.94,4.488l3.776,0.648c1.911,0.336,3.1.984,3.1,2.544,0,1.872-1.864,2.9-4.5,2.9-2.517,0-5.313-.792-5.36-3.864h-2.469ZM129.86,61.5h2.471V46.574h6.292V44.366H123.568v2.208h6.292V61.5h0Zm18.3-7.2h-6.316l3.123-7.584,3.193,7.584h0Zm3.029,7.2h2.82L146.48,44.366h-2.819L136.133,61.5h2.657l2.121-4.992h8.157l2.12,4.992h0Zm4.474,0h12.585V59.294H158.133V44.366h-2.471V61.5h0Zm12.89-8.568c0,4.392,2.563,9,9.252,9s9.252-4.608,9.252-9-2.564-9-9.252-9-9.252,4.608-9.252,9h0Zm16.034,0c0,4.536-2.984,6.792-6.782,6.792s-6.782-2.256-6.782-6.792,2.983-6.792,6.782-6.792,6.782,2.256,6.782,6.792h0Zm4.541-5.317a2.454,2.454,0,1,0,2.453-2.4,2.4,2.4,0,0,0-2.453,2.4h0Zm4.357,0a1.9,1.9,0,1,1-1.9-1.9,1.878,1.878,0,0,1,1.9,1.9h0Zm-1.243,1.37h0.549l-0.8-1.2a0.722,0.722,0,0,0,.758-0.749c0-.557-0.359-0.787-1.053-0.787H190.6v2.739h0.471V47.8h0.438l0.733,1.184h0Zm-1.171-1.568V46.631h0.543c0.281,0,.621.051,0.621,0.371,0,0.384-.307.416-0.661,0.416h-0.5Z"/></svg>';
 
-  /* ---------- talotehtaan ilme: vaihda tämä objekti, ei muuta ---------- */
+  /* ---------- talotehtaan ilme ----------
+     Kaskipuun ylläpitäjä syöttää WordPressissä vain nämä: nimi, logo, pääväri,
+     korostusväri, yhteyshenkilö ja kuvat. Kaikki muut sävyt johdetaan koodissa,
+     joten määrittely on sama jokaiselle talotehtaalle eikä kukaan valitse
+     yhdeksää harmaata käsin. Kentät vastaavat kp_talotehdas-sisältötyypin
+     kenttiä: _logo_id, _primary_color, _accent_color, _contact_name, _contact_phone.
+     Typografia on Kasken: brändikerros ei vaihda fonttia, kokoja, painoja eikä
+     versaaleja, eikä se muuta kulmien pyöristystä. Tuote on Kasken. */
   var TB = {
     nimi: 'Kannustalo',
-    /* logo joko upotettuna svg:na (värittyy currentColorilla) tai kuvana: { src: 'img/xxx.svg' } */
-    logo: { svg: KT_LOGO, leveys: 168, src: '' },
-    varit: {
-      ink: '#262626',        /* teksti ja painikkeet */
-      inkHover: '#666666',
-      ink2: '#3f3d3d',
-      mu: '#6b6b6b',         /* toissijainen teksti */
-      sivu: '#ffffff',       /* sivun ja korttien tausta */
-      palkki: '#ffffff',     /* yläpalkki */
-      viiva: '#d7d7d7',
-      pinta: '#ebebeb',      /* vaalea pinta, esim. yhteenveto */
-      lampo: '#e5e3df',      /* lämpöharmaa nosto */
-      pyoristys: '2px'
-    },
-    fontit: {
-      /* ladataan ajossa, jotta index.html:aa ei tarvitse koskea; tyhjä merkkijono = ei latausta */
-      lataa: 'https://fonts.googleapis.com/css2?family=Arapey:ital@0;1&family=Roboto:wght@400;500;700;900&display=swap',
-      teksti: '"Roboto","Helvetica Neue",Arial,sans-serif',
-      otsikko: '"Roboto","Helvetica Neue",Arial,sans-serif',
-      ingressi: '"Arapey",Georgia,"Times New Roman",serif',
-      otsikkoVersaalit: true
-    },
+    /* _logo_id: logo joko upotettuna svg:na (värittyy currentColorilla) tai kuvana { src: 'img/xxx.svg' } */
+    logo: { svg: KT_LOGO, src: '' },
+    /* _primary_color: teksti, painikkeet, viivat ja pinnat johdetaan tästä */
+    paavari: '#262626',
+    /* _accent_color: valitun kortin ja nostolaatikon pohja */
+    korostus: '#e5e3df',
     yhteys: {
       nimitys: 'Kannustalon talomyyjä',
       soitto: 'Soita Kannustalon talomyyjälle',
@@ -9489,20 +9579,59 @@ renderGlass29(); renderK210();
     tekija: { nimi: 'Kaski', vari: '#b60022' }
   };
 
+  /* ---------- sävyt johdetaan pääväristä ----------
+     Yksi väri riittää, koska kaikki muut ovat saman värin seoksia valkoisen kanssa.
+     Tekstivärit tarkistetaan valkoista vastaan: jos talotehtaan väri on liian
+     vaalea, sitä tummennetaan kunnes WCAG:n 4,5:1 täyttyy. Näin mikä tahansa
+     talotehtaan väri kelpaa eikä kontrasti jaa ylläpitäjän arvioitavaksi. */
+  function rgb(h) {
+    h = String(h).replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    return [parseInt(h.slice(0, 2), 16) || 0, parseInt(h.slice(2, 4), 16) || 0, parseInt(h.slice(4, 6), 16) || 0];
+  }
+  function hx(a) {
+    return '#' + a.map(function (n) {
+      n = Math.max(0, Math.min(255, Math.round(n)));
+      return (n < 16 ? '0' : '') + n.toString(16);
+    }).join('');
+  }
+  /* osuus = päävärin osuus, loput valkoista (tai annettua toista varia) */
+  function seos(a, osuus, b) {
+    var x = rgb(a), y = rgb(b || '#ffffff');
+    return hx([0, 1, 2].map(function (i) { return x[i] * osuus + y[i] * (1 - osuus); }));
+  }
+  function valo(h) {
+    return rgb(h).map(function (n) { n /= 255; return n <= 0.03928 ? n / 12.92 : Math.pow((n + 0.055) / 1.055, 2.4); })
+      .reduce(function (a, n, i) { return a + n * [0.2126, 0.7152, 0.0722][i]; }, 0);
+  }
+  function kontrasti(h) { return 1.05 / (valo(h) + 0.05); }
+  /* tummennetaan askel kerrallaan, kunnes teksti erottuu valkoiselta */
+  function turva(h) {
+    for (var i = 0; i < 20 && kontrasti(h) < 4.5; i++) h = seos(h, 0.9, '#000000');
+    return h;
+  }
+
+  function paletti() {
+    var paa = turva(TB.paavari);
+    return {
+      ink: paa,                      /* teksti ja painikkeet */
+      inkHover: seos(paa, 0.72),
+      ink2: seos(paa, 0.88),
+      mu: turva(seos(paa, 0.68)),    /* toissijainen teksti */
+      sivu: '#ffffff',               /* sivun ja korttien tausta */
+      palkki: '#ffffff',
+      viiva: seos(paa, 0.18),
+      pinta: seos(paa, 0.09),        /* vaalea pinta, esim. yhteenveto */
+      lampo: TB.korostus             /* nosto talotehtaan korostusvärilla */
+    };
+  }
+
   var RAK = ['ra-tarjous', 'ra-laheta', 'ra-vahvistus'];
   var VS = [];
   RAK.forEach(function (k) { if (VIEW[k]) VS.push(VIEW[k]); });
   if (!VS.length) return;
 
-  /* ---------- fontit ---------- */
-  if (TB.fontit.lataa) {
-    var lk = D.createElement('link');
-    lk.rel = 'stylesheet';
-    lk.href = TB.fontit.lataa;
-    D.head.appendChild(lk);
-  }
-
-  /* ---------- värit ja fontit muuttujiksi ---------- */
+  /* ---------- värit muuttujiksi ---------- */
   /* Hi-fi-kerros asettaa proton polettimuuttujat sisempään kääreeseen (.x-hifi > .w),
      joten brändin arvot on asetettava samaan paikkaan, muuten ne jäävät alle. */
   function tokenEls(v) {
@@ -9511,7 +9640,7 @@ renderGlass29(); renderK210();
   }
 
   function tokens(v) {
-    var c = TB.varit, f = TB.fontit;
+    var c = paletti();
     var s = { setProperty: function (p, val) { tokenEls(v).forEach(function (el) { el.style.setProperty(p, val); }); } };
     s.setProperty('--tb-ink', c.ink);
     s.setProperty('--tb-inkh', c.inkHover);
@@ -9521,11 +9650,6 @@ renderGlass29(); renderK210();
     s.setProperty('--tb-viiva', c.viiva);
     s.setProperty('--tb-pinta', c.pinta);
     s.setProperty('--tb-lampo', c.lampo);
-    s.setProperty('--tb-r', c.pyoristys);
-    s.setProperty('--tb-font', f.teksti);
-    s.setProperty('--tb-disp', f.otsikko);
-    s.setProperty('--tb-serif', f.ingressi);
-    s.setProperty('--tb-logow', TB.logo.leveys + 'px');
     s.setProperty('--tb-kaski', TB.tekija.vari);
     /* proton omat polettimuuttujat talotehtaan arvoille, jotta koko kehys kääntyy kerralla */
     s.setProperty('--ink', c.ink);
@@ -9542,19 +9666,29 @@ renderGlass29(); renderK210();
     s.setProperty('--tint', c.lampo);
     s.setProperty('--red', c.ink);
     s.setProperty('--dkst', c.ink2);
-    s.setProperty('--hd', f.otsikko);
     v.classList.add('x-tb');
-    if (f.otsikkoVersaalit) v.classList.add('x-tbvers');
   }
 
   /* Sivun tausta ja mobiilin alapalkki ovat näkymän ulkopuolella, joten ne saavat
      oman kopionsa talotehtaan poleteista. Vain tb-alkuiset, ettei Kasken puoli muutu. */
   function rootTokens() {
-    var c = TB.varit, r = D.documentElement.style;
+    var c = paletti(), r = D.documentElement.style;
     r.setProperty('--tb-ink', c.ink);
     r.setProperty('--tb-inkh', c.inkHover);
     r.setProperty('--tb-sivu', c.sivu);
-    r.setProperty('--tb-r', c.pyoristys);
+  }
+
+  /* Logo sovitetaan samaan laatikkoon talotehtaasta riippumatta: leveä logo
+     rajautuu leveydestä, korkea korkeudesta. Ylläpitäjä lataa vain tiedoston. */
+  function logoMitat(lg) {
+    var sv = lg.querySelector('svg');
+    if (!sv) return;
+    var vb = (sv.getAttribute('viewBox') || '').split(/[\s,]+/);
+    var w = parseFloat(vb[2]), h = parseFloat(vb[3]);
+    if (!(w > 0 && h > 0)) return;
+    var k = Math.min(180 / w, 26 / h);
+    sv.style.width = Math.round(w * k) + 'px';
+    sv.style.height = Math.round(h * k) + 'px';
   }
 
   /* ---------- logo ja tuotteen tekijä yläpalkkiin ---------- */
@@ -9572,6 +9706,7 @@ renderGlass29(); renderK210();
       lg.textContent = '';
       if (TB.logo.svg) {
         lg.innerHTML = TB.logo.svg;
+        logoMitat(lg);
       } else if (TB.logo.src) {
         var im = D.createElement('img');
         im.src = TB.logo.src; im.alt = TB.nimi;
@@ -9653,15 +9788,15 @@ renderGlass29(); renderK210();
      Kasken näköisinä, koska laatikko on silloin piilossa. (Kierros 33) */
   var FLOW = ['rakenne', 'ominaisuudet', 'lisavarusteet', 'ovi', 'ovi-ominaisuudet', 'ovi-lisavarusteet', 'muokkaa'];
   var TOKENS = ['--tb-ink', '--tb-inkh', '--tb-mu', '--tb-sivu', '--tb-palkki', '--tb-viiva', '--tb-pinta',
-    '--tb-lampo', '--tb-r', '--tb-font', '--tb-disp', '--tb-serif', '--tb-logow', '--tb-kaski',
-    '--ink', '--ink2', '--mu', '--ln', '--sf', '--bg', '--act', '--act2', '--dk', '--tint', '--red', '--dkst', '--hd'];
+    '--tb-lampo', '--tb-kaski',
+    '--ink', '--ink2', '--mu', '--ln', '--sf', '--bg', '--act', '--act2', '--dk', '--tint', '--red', '--dkst'];
 
   function inFlow(v) { var b = v.querySelector('.x-racx'); return !!b && !b.hidden; }
 
   function brandOff(v) {
     if (!v.classList.contains('x-tb')) return;
     tokenEls(v).forEach(function (el) { TOKENS.forEach(function (p) { el.style.removeProperty(p); }); });
-    v.classList.remove('x-tb', 'x-tbvers');
+    v.classList.remove('x-tb');
     var lg = v.querySelector('header.top .logo');
     if (lg && lg.hasAttribute('data-tb0')) {
       lg.innerHTML = lg.getAttribute('data-tb0');
