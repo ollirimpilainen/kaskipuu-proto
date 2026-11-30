@@ -8378,28 +8378,28 @@ renderGlass29(); renderK210();
   /* Ovien valinnat tarjoukselta ostajan kielellä. Proton ovikonfiguraattori ei tunne
      näitä tuotteita, joten rivin tiedot tulevat suoraan tarjoukselta. */
   var OVI_KHH = {
-    door: true, w: 990, h: 2090, hinta: 480230, nimi: 'Parvekeovi, alumiini', laji: 'parvekeovi',
+    door: true, w: 990, h: 2090, hinta: 480230, nimi: 'Parvekeovi, alumiini', laji: 'parvekeovi', malli: 'Parvekeovi POAL 10x21',
     kuva: 'img/ovi-alumiini.jpg', info: '990 × 2090 mm, valkoinen, kuvioitu näkösuojalasi',
     ulkovari: 'S 0502-Y', lasi: 'nako', turva: true, karmi: 130,
     valinnat: [['Rakenne', 'Lämpimämpi'], ['Lasi', 'Kuvioitu näkösuoja'],
     ['Lukitus', 'Käyttölukko ja turvalukko'], ['Väri', 'Valkoinen']]
   };
   var OVI_OHH = {
-    door: true, w: 1390, h: 2090, hinta: 746740, nimi: 'Parvekeovi, alumiini', laji: 'parvekeovi',
+    door: true, w: 1390, h: 2090, hinta: 746740, nimi: 'Parvekeovi, alumiini', laji: 'parvekeovi', malli: 'Parvekeovi POAL 14x21',
     kuva: 'img/ovi-alumiini.jpg', info: '1390 × 2090 mm, tummanruskea, kirkas lasi',
     ulkovari: 'RR32', lasi: 'kirkas', turva: true, karmi: 170,
     valinnat: [['Rakenne', 'Lämpimämpi'], ['Lasi', 'Kirkas, karkaistu'],
     ['Lukitus', 'Käyttölukko ja turvalukko'], ['Väri', 'Tummanruskea, sisältä valkoinen']]
   };
   var OVI_ETE = {
-    door: true, w: 990, h: 2090, hinta: 417196, nimi: 'Ulko-ovi, Kaski Design',
+    door: true, w: 990, h: 2090, hinta: 417196, nimi: 'Ulko-ovi, Kaski Design', malli: 'Ofelia',
     kuva: 'img/ovi-design.jpg', info: '990 × 2090 mm, tummanruskea, kirkas lasi',
     ulkovari: 'RR32', lasi: 'kirkas', turva: true, karmi: 170,
     valinnat: [['Rakenne', 'Lämpimämpi'], ['Lasi', 'Kirkas'],
     ['Lukitus', 'Käyttölukko ja turvalukko'], ['Väri', 'Tummanruskea, sisältä valkoinen']]
   };
   var OVI_VAR = {
-    door: true, w: 990, h: 2090, hinta: 336286, nimi: 'Varasto-ovi', laji: 'varasto-ovi',
+    door: true, w: 990, h: 2090, hinta: 336286, nimi: 'Varasto-ovi', laji: 'varasto-ovi', malli: 'Varasto-ovi VO3',
     kuva: 'img/ovi-varasto.jpg', info: '990 × 2090 mm, tummanruskea',
     ulkovari: 'RR32', turva: false, lampo: false,
     valinnat: [['Lasi', 'Ei lasia'], ['Lukitus', 'Yksi lukko'],
@@ -8557,7 +8557,7 @@ renderGlass29(); renderK210();
           nd2++;
           RW.push({
             id: 'ra' + (++rseq), room: g.room, isDoor: true, no: nd2, laji: x.laji || 'ulko-ovi', nimi: x.nimi || null,
-            kuva: x.kuva || null, kuvaton: !!x.nimi && !x.kuva, valinnat: x.valinnat || null,
+            kuva: x.kuva || null, kuvaton: !!x.nimi && !x.kuva, valinnat: x.valinnat || null, malli: x.malli || null,
             dbase: d, dsnap: null, rajat: rajat, oprice: x.hinta || 0
           });
         } else {
@@ -9608,6 +9608,49 @@ renderGlass29(); renderK210();
   /* Tarjouksen ovimalli mallilistan ensimmäiseksi kortiksi, jotta ostaja pääsee
      takaisin talotehtaan malliin myös konfiguraattorin sisällä. Kortti ei kuulu
      proton mallivalintaryhmään, joten se ei sekoita ryhmän indeksejä. */
+  /* Ostajan tilassa mallin hinta on erotus talotehtaan valintaan, ei Kasken
+     absoluuttinen hinta: ostaja maksaa vain muutoksen. */
+  function setAttr(el, nimi, arvo) {
+    if (!el) return;
+    if (arvo === null) {
+      if (el.hasAttribute('data-ra-a0')) { el.setAttribute(nimi, el.getAttribute('data-ra-a0')); el.removeAttribute('data-ra-a0'); }
+      return;
+    }
+    if (!el.hasAttribute('data-ra-a0')) el.setAttribute('data-ra-a0', el.getAttribute(nimi) || '');
+    el.setAttribute(nimi, arvo);
+  }
+  function malliHinnat(v, r) {
+    var g = null;
+    try { g = dByClass('md4')[0]; } catch (e4) { return; }
+    if (!g || !g.items) return;
+    /* Erotus lasketaan mallikorttien omista hinnoista, koska oven kokonaishinta
+       on tuntematon silloin kun koko ei ole proton oletus. Nämä ovat Kasken
+       mallihintoja, joten erotus on tarkka. */
+    var arvot = g.items.map(function (el) {
+      var pe = null;
+      $$('.num', el).forEach(function (x) { if (!pe) pe = x; });
+      if (!pe) return null;
+      var t = pe.hasAttribute('data-ra-t0') ? pe.getAttribute('data-ra-t0') : txt(pe);
+      var pr = parsePrice(t);
+      return (pr && pr.kind === 'exact') ? pr.val : null;
+    });
+    var pohja = null;
+    try { pohja = arvot[r && r.dbase && r.dbase.state ? r.dbase.state.sel[g.k] : -1]; } catch (e6) { pohja = null; }
+    g.items.forEach(function (el, k) {
+      if (!v.contains(el)) return;
+      var pe = null;
+      $$('.num', el).forEach(function (x) { if (!pe) pe = x; });
+      if (!pe) return;
+      if (!r) { setText(pe, null); setAttr(el, 'aria-label', null); return; }
+      if (arvot[k] === null || pohja === null || pohja === undefined) return;
+      var d = arvot[k] - pohja;
+      var t = d === 0 ? 'Sisältyy' : (d > 0 ? '+' : '\u2212') + eur(Math.abs(d));
+      setText(pe, t);
+      var al = String(el.hasAttribute('data-ra-a0') ? el.getAttribute('data-ra-a0') : (el.getAttribute('aria-label') || ''));
+      setAttr(el, 'aria-label', al.replace(/,\s*[\d\s]+,\d{2}\s*€\s*$/, ', ' + t));
+    });
+  }
+
   function tarjousMalli(v, r) {
     var vanha = v.querySelector('.x-ratmalli');
     if (!r || !r.isDoor || !r.nimi) {
@@ -9639,12 +9682,14 @@ renderGlass29(); renderK210();
     }
     var wrap = D.createElement('span');
     wrap.className = 's4';
-    var n1 = D.createElement('span'); n1.className = 'b'; n1.textContent = r.nimi;
-    var n2 = D.createElement('span'); n2.className = 'sm mu'; n2.textContent = 'Talotehtaan valinta';
+    var mallinimi = r.malli || r.nimi;
+    var laji = cap(String(r.laji || 'ulko-ovi'));
+    var n1 = D.createElement('span'); n1.className = 'b'; n1.textContent = mallinimi;
+    var n2 = D.createElement('span'); n2.className = 'sm mu'; n2.textContent = laji + ', talotehtaan valinta';
     var n3 = D.createElement('span'); n3.className = 'sm num'; n3.textContent = 'Sisältyy';
     wrap.appendChild(n1); wrap.appendChild(n2); wrap.appendChild(n3);
     b3.appendChild(wrap);
-    b3.setAttribute('aria-label', r.nimi + ', talotehtaan valinta, sisältyy');
+    b3.setAttribute('aria-label', mallinimi + ', ' + laji.toLowerCase() + ', talotehtaan valinta, sisältyy');
     /* Valittuna niin kauan kuin ovi on kokonaan talotehtaan valinta. Tarjouksen
        tuote on protossa sama malli kuin listan ensimmäinen, joten listan oma
        valinta nollataan, ettei kahta korttia näytetä valittuna. */
@@ -9671,6 +9716,7 @@ renderGlass29(); renderK210();
       hideSel(v, HIDE_ALL.concat(isWin(k) ? HIDE_W : HIDE_D), mine);
       oletusTekstit(v, mine);
       tarjousMalli(v, mine ? r : null);
+      malliHinnat(v, mine ? r : null);
       if (mine && r) {
         setText($('.x-racxt', box), label(r));
         setText($('.x-racxi', box), 'Talotehtaan aukko ' + sizeOf(r) + '. Mitat, karmisyvyys ja asennus tulevat talosi suunnitelmasta, joten niitä ei valita tässä.');
@@ -9925,7 +9971,11 @@ renderGlass29(); renderK210();
     renderDoor = function () {
       _rd(); paint(); doorName();
       var rr = active ? find(active) : null;
-      if (rr && rr.isDoor) CKD.forEach(function (key2) { if (VIEW[key2]) tarjousMalli(VIEW[key2], rr); });
+      if (rr && rr.isDoor) CKD.forEach(function (key2) {
+        if (!VIEW[key2]) return;
+        tarjousMalli(VIEW[key2], rr);
+        malliHinnat(VIEW[key2], rr);
+      });
     };
   }
 
