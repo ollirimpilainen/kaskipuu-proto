@@ -1350,7 +1350,12 @@ select.x-sel[data-pro="hela"] { width:100%;max-width:none }
 #v-ra-tarjous .x-ramuutos{margin:8px 0 0}
 #v-ra-tarjous .x-ramuutos p{margin:0 0 2px}
 #v-ra-tarjous .x-ramuutos ul{margin:0;padding-left:18px}
-#v-ra-tarjous .x-ramuutos li{margin:0 0 2px;display:flex;justify-content:space-between;gap:16px}
+#v-ra-tarjous .x-ramuutos li{margin:0 0 2px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:baseline}
+#v-ra-tarjous .x-ramuutos .x-mnimi{color:var(--ink2,inherit)}
+@media (max-width:760px){
+  #v-ra-tarjous .x-ramuutos li{grid-template-columns:auto minmax(0,1fr)}
+  #v-ra-tarjous .x-ramuutos li .num{grid-column:2}
+}
 #v-ra-tarjous .x-ramuutos li .num{white-space:nowrap}
 
 /* Massamuokkaus ostajan tilassa on samaa pintaa kuin muu ostajan polku. */
@@ -1370,6 +1375,14 @@ button.ccard .b{font-weight:400;color:var(--mu,#6b6b6b)}
 #v-ra-laheta .lay{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
 @media (max-width:980px){
   #v-ra-laheta .lay{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Muutoslista myös lähetyksen ja vahvistuksen erittelyssä. */
+.x-erl dt .x-mlist{list-style:none;margin:4px 0 0;padding:0;font-weight:400}
+.x-mlist li{margin:0 0 2px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:baseline}
+@media (max-width:760px){
+  .x-mlist li{grid-template-columns:auto minmax(0,1fr)}
+  .x-mlist li .num{grid-column:2}
 }
 /* Kierros 31: hi-fi koko polulle. Kierroksen 27 x-hifi-kerros laajennettu tuotesivulta
    kaikkiin näkymiin: Kasken fontit ja värit, typografinen hierarkia, tilat ja kosketusalueet.
@@ -2188,7 +2201,7 @@ body.x-tbon .x-mbar .btn { background:var(--tb-ink,#262626);border-color:var(--t
   <div class="main" style="gap:0"><p class="x-mban" role="status" hidden></p>
     <div class="s8" style="margin-bottom:24px"><h1>Lisätäänkö jotain?</h1><p class="mu">Valitse, jos tarvitset. Hinta tähän oveen.</p></div>
     <div style="border-bottom:1px solid var(--ln)"><section class="sec" aria-labelledby="g-posti"><div class="lab"><h2 id="g-posti" class="t3">Posti ja vieraat</h2></div><div class="ol2"><div class="oi"><label class="orow"><input type="checkbox"><span><span class="ttl">Kirjeluukku</span><br><span class="why">Posti tulee suoraan sisään. Kun postilaatikkoa ei ole pihalla.</span></span><span class="sm num" style="padding-top:2px">+219,89 €</span></label></div><div class="oi"><label class="orow"><input type="checkbox"><span><span class="ttl">Ovisilmä</span><br><span class="why">Näet, kuka oven takana on, avaamatta ovea.</span></span><span class="sm num" style="padding-top:2px">+47,98 €</span></label></div><div class="oi"><label class="orow"><input type="checkbox"><span><span class="ttl">Ovikello</span><br><span class="why">Soittokello oven viereen.</span></span><span class="sm num" style="padding-top:2px">+95,95 €</span></label></div></div></section><section class="sec" aria-labelledby="g-kaytto"><div class="lab"><h2 id="g-kaytto" class="t3">Käyttö ja suojaus</h2></div><div class="ol2"><div class="oi"><label class="orow"><input type="checkbox"><span><span class="ttl">Tuulisalpa</span><br><span class="why">Pitää avatun oven paikallaan, ettei tuuli paiskaa sitä.</span></span><span class="sm num" style="padding-top:2px">+50 €</span></label></div><div class="oi"><label class="orow"><input type="checkbox"><span><span class="ttl">Ovijarru</span><br><span class="why">Sulkee oven hallitusti, ettei se paukahda kiinni.</span></span><span class="sm num" style="padding-top:2px">+31,98 €</span></label></div><div class="oi"><label class="orow"><input type="checkbox"><span><span class="ttl">Potkulevy</span><br><span class="why">Metallilevy oven alaosaan suojaa kolhuilta ja kengiltä. Valittaessa: teräs tai alumiini ja korkeus.</span></span><span class="sm num" style="padding-top:2px">+95,95 €</span></label></div></div></section><section class="sec" aria-labelledby="g-ulko"><div class="lab"><h2 id="g-ulko" class="t3">Ulkonäkö</h2></div><div class="ol2"><div class="oi"><label class="orow"><input type="checkbox"><span><span class="ttl">Ristikko</span><br><span class="why">Ruudut lasiin malleihin, joissa niitä ei ole valmiina. Valittaessa: ristikon malli.</span></span><span class="sm num" style="padding-top:2px">+100 €</span></label></div><div class="oi"><label class="orow"><input type="checkbox"><span><span class="ttl">Sileä ulkopinta</span><br><span class="why">Uritettu pinta on vakio. Sileä pinta antaa pelkistetymmän ilmeen.</span></span><span class="sm num" style="padding-top:2px">+80 €</span></label></div></div></section><section class="sec" aria-labelledby="g-ilma-ovi-lisavarusteet"><div class="lab"><h2 id="g-ilma-ovi-lisavarusteet" class="t3">Raitis ilma</h2></div><div class="ol2"><div class="oi"><label class="orow"><input type="checkbox"><span><span class="ttl">Lautasventtiili</span><br><span class="why">Tuo raitista ilmaa oven kautta. Valittaessa: oven ylä- tai alaosaan.</span></span><span class="sm num" style="padding-top:2px">+26,60 €</span></label></div></div></section><section class="sec" aria-labelledby="g-itse-ovi-lisavarusteet"><div class="lab"><h2 id="g-itse-ovi-lisavarusteet" class="t3">Jos asennat itse</h2></div><div class="ol2"><div class="oi"><label class="orow"><input type="checkbox"><span><span class="ttl">Karmiporaus</span><br><span class="why">Valmiit ruuvinreiät karmissa nopeuttavat asennusta.</span></span><span class="sm num" style="padding-top:2px">+10 €</span></label></div></div></section></div>
-    <section class="sec x-pro "><div><h2 class="t3">Kaikki varusteet</h2><p class="sm mu">Kasken koko varustevalikoima tälle ovelle.</p></div><div class="x-pcol"><div class="x-two"><label class="x-f1"><span class="x-lab">Ovisilmä</span><select class="x-sel" data-pro="ovisilma"><option value="Ei" selected>Ei</option><option value="Chromi">Chromi</option><option value="Pedret 14(EI30-oville)">Pedret 14(EI30-oville)</option><option value="Yale DDV500">Yale DDV500</option><option value="Koneistus Yale DDV500:lle">Koneistus Yale DDV500:lle</option><option value="Ovisilmä 4014">Ovisilmä 4014</option></select></label><label class="x-f1"><span class="x-lab">Ovikello</span><select class="x-sel" data-pro="ovikello"><option value="Ei" selected>Ei</option><option value="Primo 64L">Primo 64L</option><option value="Abloy DF64A">Abloy DF64A</option></select></label><label class="x-f1"><span class="x-lab">Sisäpuolen potkulevy</span><select class="x-sel" data-pro="potkulevy"><option value="Ei" selected>Ei</option><option value="RST Harjattu">RST Harjattu</option><option value="Alumiini Stucco">Alumiini Stucco</option><option value="Anodisoitu alumiini">Anodisoitu alumiini</option><option value="Kupari">Kupari</option><option value="Alumiini Stucco säleiköllä">Alumiini Stucco säleiköllä</option><option value="RST harjattu venttiiliporauksella">RST harjattu venttiiliporauksella</option><option value="Alumiini Stucco venttiiliporauksella">Alumiini Stucco venttiiliporauksella</option><option value="RST harjattu säleiköllä">RST harjattu säleiköllä</option><option value="Maalattu musta">Maalattu musta</option></select></label><label class="x-f1"><span class="x-lab">Korvausilmaventtiili</span><select class="x-sel" data-pro="venttiili"><option value="Ei" selected>Ei</option><option value="Biobe VS-40">Biobe VS-40</option><option value="Biobe VS-40 dB">Biobe VS-40 dB</option><option value="Biobe VS-60">Biobe VS-60</option><option value="Biobe VS-30">Biobe VS-30</option><option value="OneWay raitisilmaventtiili">OneWay raitisilmaventtiili</option><option value="Biobe DUO30 dB">Biobe DUO30 dB</option></select></label><label class="x-f1"><span class="x-lab">Ovikaihdin</span><select class="x-sel" data-pro="kaihdin"><option value="Ei" selected>Ei</option><option value="Pinta-asennus perusväri">Pinta-asennus perusväri</option><option value="Pinta-asennus">Pinta-asennus</option><option value="Vekki, Classic">Vekki, Classic</option><option value="Vekki, pimentävä">Vekki, pimentävä</option><option value="pinta-asennus perusväri akryylitangolla">pinta-asennus perusväri akryylitangolla</option><option value="pinta-asennus akryylitangolla">pinta-asennus akryylitangolla</option><option value="Lukon heloituksessa huomioidaan kaihdinmahdollisuus (koroke, ei kaihdinta)">Lukon heloituksessa huomioidaan kaihdinmahdollisuus (koroke, ei kaihdinta)</option></select></label><label class="x-f1"><span class="x-lab">Karmireikä</span><select class="x-sel" data-pro="karmireika"><option value="Ei" selected>Ei</option><option value="Poraus 14/6">Poraus 14/6</option><option value="Tuplarei&#x27;itys">Tuplarei&#x27;itys</option></select></label></div></div></section><div class="navb" style="border-top:0"><a class="btn2" href="#ovi-ominaisuudet">Takaisin</a><a class="btn" href="#hanke">Lisää suunnitelmaan</a></div>
+    <section class="sec x-pro "><div><h2 class="t3">Kaikki varusteet</h2><p class="sm mu">Kasken koko varustevalikoima tälle ovelle.</p></div><div class="x-pcol"><div class="x-two"><label class="x-f1"><span class="x-lab">Ovisilmä</span><select class="x-sel" data-pro="ovisilma"><option value="Ei" selected>Ei</option><option value="Chromi">Chromi</option><option value="Pedret 14(EI30-oville)">Pedret 14(EI30-oville)</option><option value="Yale DDV500">Yale DDV500</option><option value="Koneistus Yale DDV500:lle">Koneistus Yale DDV500:lle</option><option value="Ovisilmä 4014">Ovisilmä 4014</option></select></label><label class="x-f1"><span class="x-lab">Ovikello</span><select class="x-sel" data-pro="ovikello"><option value="Ei" selected>Ei</option><option value="Primo 64L">Primo 64L</option><option value="Abloy DF64A">Abloy DF64A</option></select></label><label class="x-f1"><span class="x-lab">Sisäpuolen potkulevy</span><select class="x-sel" data-pro="potkulevy"><option value="Ei" selected>Ei</option><option value="RST Harjattu">RST Harjattu</option><option value="Alumiini Stucco">Alumiini Stucco</option><option value="Anodisoitu alumiini">Anodisoitu alumiini</option><option value="Kupari">Kupari</option><option value="Alumiini Stucco säleiköllä">Alumiini Stucco säleiköllä</option><option value="RST harjattu venttiiliporauksella">RST harjattu venttiiliporauksella</option><option value="Alumiini Stucco venttiiliporauksella">Alumiini Stucco venttiiliporauksella</option><option value="RST harjattu säleiköllä">RST harjattu säleiköllä</option><option value="Maalattu musta">Maalattu musta</option></select></label><label class="x-f1"><span class="x-lab">Korvausilmaventtiili</span><select class="x-sel" data-pro="venttiili"><option value="Ei" selected>Ei</option><option value="Biobe VS-40">Biobe VS-40</option><option value="Biobe VS-40 dB">Biobe VS-40 dB</option><option value="Biobe VS-60">Biobe VS-60</option><option value="Biobe VS-30">Biobe VS-30</option><option value="Biobe DUO30 dB">Biobe DUO30 dB</option></select></label><label class="x-f1"><span class="x-lab">Ovikaihdin</span><select class="x-sel" data-pro="kaihdin"><option value="Ei" selected>Ei</option><option value="Pinta-asennus perusväri">Pinta-asennus perusväri</option><option value="Pinta-asennus">Pinta-asennus</option><option value="Vekki, Classic">Vekki, Classic</option><option value="Vekki, pimentävä">Vekki, pimentävä</option><option value="pinta-asennus perusväri akryylitangolla">pinta-asennus perusväri akryylitangolla</option><option value="pinta-asennus akryylitangolla">pinta-asennus akryylitangolla</option><option value="Lukon heloituksessa huomioidaan kaihdinmahdollisuus (koroke, ei kaihdinta)">Lukon heloituksessa huomioidaan kaihdinmahdollisuus (koroke, ei kaihdinta)</option></select></label><label class="x-f1"><span class="x-lab">Karmireikä</span><select class="x-sel" data-pro="karmireika"><option value="Ei" selected>Ei</option><option value="Poraus 14/6">Poraus 14/6</option><option value="Tuplarei&#x27;itys">Tuplarei&#x27;itys</option></select></label></div></div></section><div class="navb" style="border-top:0"><a class="btn2" href="#ovi-ominaisuudet">Takaisin</a><a class="btn" href="#hanke">Lisää suunnitelmaan</a></div>
   </div>
   <aside class="side pn" aria-labelledby="ih-ovi-lisavarusteet">
     <div class="pv"><div class="pvw"><span class="dw num">890 mm</span><img src="img/9fc54c3aa3e7d67a288a6512faf7413d.jpg" alt="Esikatselu: Kaski Classic UOL1, 890 × 2090 mm" style="width:90px;height:200px;object-fit:contain"><span class="dh num">2090 mm</span></div><p class="sm mu">Kuvattu ulkoa</p></div>
@@ -6424,8 +6437,7 @@ var _rnR15 = render; render = function () {
 var VENT = [
   { id: 'VS-40', t: 'Biobe VS-40', d: 'Yleisin malli. Sopii useimpiin ikkunoihin.', ex: 11680 },
   { id: 'VS-40 dB', t: 'Biobe VS-40 dB', d: 'Äänieristetty. Tien tai radan puolelle.', ex: 15130 },
-  { id: 'DUO30 dB', t: 'Biobe DUO30 dB', d: 'Paras äänieristys ja kaksi ilmakanavaa.', ex: 19931 },
-  { id: 'OneWay', t: 'OneWay raitisilmaventtiili', d: 'Edullinen perusmalli.', ex: 8061 }
+  { id: 'DUO30 dB', t: 'Biobe DUO30 dB', d: 'Paras äänieristys ja kaksi ilmakanavaa.', ex: 19931 }
 ];
 var ventAJ = -1; adds.forEach(function (r, j) { if (/korvausilma/i.test(r.title || '')) ventAJ = j; });
 var ventBox = null;
@@ -8878,18 +8890,56 @@ renderGlass29(); renderK210();
   }
   /* Yksittäisen muutoksen hinta: talotehtaan valinta, johon on tehty vain tämä
      yksi muutos. Näin rivin hinnat summautuvat rivin kokonaishintaan. */
-  function lineDelta(r, muokkaa) {
-    try {
-      var c = copy(r.base);
-      muokkaa(c);
-      var x = diff(priceOf(c), priceOf(r.base));
-      if (x.tuntematon || !x.d) return '';
-      return (x.d > 0 ? '+' : '') + hinta(x.d, x.ph);
-    } catch (e) { return ''; }
+  function needNimi(i) {
+    var nd = needs[i];
+    if (!nd) return '';
+    var h = nd.id ? D.getElementById(nd.id) : null;
+    return h ? txt(h) : '';
   }
-
+  function needArvo(i, c) {
+    var nd = needs[i];
+    if (!nd || !nd.info) return '';
+    var o = nd.info[c.sel[i]];
+    return o ? o.title : '';
+  }
+  function tierNimi(c) {
+    if (typeof TIERS === 'undefined' || !TIERS) return '';
+    var t = TIERS[c.tier];
+    return t ? String(t.n) : '';
+  }
+  /* Jokainen muutos omalle rivilleen: ominaisuus, vanha arvo, uusi arvo ja
+     tarvittaessa rivin oma hinta. Lisätyssä vanha arvo on "ei", poistetussa
+     uusi arvo on "ei". */
   function changeList(r) {
     var out = [];
+    /* Rivihinnat lasketaan kumulatiivisesti: kukin rivi kertoo, paljonko juuri
+       se muutos maksoi edellisten päälle. Näin rivit summautuvat oikean
+       sarakkeen lukuun, vaikka hinnat riippuvat toisistaan (turvalasi maksaa
+       Thermolla eri verran kuin Peruksella). */
+    var acc = null, accP = null;
+    function riviArvo(nimi, arvo, muokkaa) {
+      if (!nimi) return;
+      for (var q = 0; q < out.length; q++) {
+        if (out[q][0] === nimi && out[q][1] === arvo) return;
+      }
+      var hTxt = '';
+      if (muokkaa && acc) {
+        try {
+          var nxt = copy(acc);
+          muokkaa(nxt);
+          var p2 = priceOf(nxt);
+          var x = diff(p2, accP);
+          if (!x.tuntematon && x.d) hTxt = (x.d > 0 ? '+' : '') + hinta(x.d, x.ph);
+          acc = nxt;
+          accP = p2;
+        } catch (e3) { hTxt = ''; }
+      }
+      out.push([nimi, arvo, hTxt]);
+    }
+    function rivi(nimi, vanha, uusi, muokkaa) {
+      if (!nimi || vanha === uusi) return;
+      riviArvo(nimi, (vanha || 'ei') + ' → ' + (uusi || 'ei'), muokkaa);
+    }
     try {
       if (r.isDoor) {
         var da = doorInfo(r.dbase.state), db = doorInfo(r.dsnap.state);
@@ -8905,46 +8955,87 @@ renderGlass29(); renderK210();
         var kopioiRyhma = function (g) {
           return function (o, uusi) { if (g) o.sel[g.k] = uusi.sel[g.k]; };
         };
-        var vanha = r.nimi || (da.typeName + ', ' + da.model), uusi = db.typeName + ', ' + db.model;
-        if (vanha !== uusi) {
+        var vanhaOvi = r.malli || r.nimi || (da.typeName + ', ' + da.model);
+        var uusiOvi = db.typeName + ', ' + db.model;
+        if (vanhaOvi !== uusiOvi) {
           var dm = oviArvio(r);
-          out.push(['Ovi', vanha + ' → ' + uusi,
-            dm === null ? dHinta(kopioiRyhma(dByClass('md4')[0])) : (dm > 0 ? '+' + hinta(dm, true) : 'Ei lisähintaa')]);
+          out.push(['Malli', vanhaOvi + ' → ' + uusiOvi,
+            dm === null ? dHinta(kopioiRyhma(dByClass('md4')[0])) : (dm > 0 ? '+' + hinta(dm, true) : '')]);
         }
         if (da.rak !== db.rak) out.push(['Rakenne', da.rak + ' → ' + db.rak, dHinta(kopioiRyhma(dFindPc(/lämpö/i)))]);
-        if (da.lasi !== db.lasi) out.push(['Lasi', (da.lasi || 'ei lasia') + ' → ' + (db.lasi || 'ei lasia')]);
+        if (da.lasi !== db.lasi) out.push(['Lasi', (da.lasi || 'ei') + ' → ' + (db.lasi || 'ei'), dHinta(kopioiRyhma(dFindPc(/näkösuoja/i)))]);
         if (da.luk !== db.luk) out.push(['Lukitus', da.luk + ' → ' + db.luk, dHinta(kopioiRyhma(dFindPc(/lukitus/i)))]);
-        if (da.color !== db.color) out.push(['Väri', da.color + ' → ' + db.color]);
+        if (da.color !== db.color) out.push(['Väri', da.color + ' → ' + db.color, '']);
         var dl = db.adds.filter(function (x) { return da.adds.indexOf(x) < 0; });
         var dp = da.adds.filter(function (x) { return db.adds.indexOf(x) < 0; });
-        if (dl.length || dp.length) out.push(['Lisävarusteet', lisPoi(dl, dp),
-          dHinta(function (o, uusi) { o.chk = copy(uusi.chk); })]);
+        dl.forEach(function (x) { out.push(['Lisävaruste', 'ei → ' + x, '']); });
+        dp.forEach(function (x) { out.push(['Lisävaruste', x + ' → ei', '']); });
         return out;
       }
       var a = r.base, b = r.cfg;
-      if (a.type !== b.type) out.push(['Ikkuna', types[a.type] + ' → ' + types[b.type],
-        lineDelta(r, function (c) { c.type = b.type; })]);
-      if (a.jako !== b.jako && jakos[a.jako] && jakos[b.jako]) out.push(['Jako', jakos[a.jako].parts + ' → ' + jakos[b.jako].parts,
-        lineDelta(r, function (c) { c.jako = b.jako; })]);
-      var ga = glassParts(a, false), gb = glassParts(b, false);
-      var gl = gb.filter(function (x) { return ga.indexOf(x) < 0; });
-      var gp = ga.filter(function (x) { return gb.indexOf(x) < 0; });
-      if (gl.length || gp.length) out.push(['Lasit', lisPoi(gl, gp),
-        lineDelta(r, function (c) { c.sel = b.sel.slice(); if (b.rad) c.rad = b.rad.slice(); })]);
-      if (colorText(a) !== colorText(b)) out.push(['Väri', colorText(a) + ' → ' + colorText(b),
-        lineDelta(r, function (c) { c.col = b.col.slice(); c.inDiff = b.inDiff; c.fin = b.fin; })]);
-      var la = [], lp = [];
+      acc = copy(a);
+      accP = priceOf(a);
+      rivi('Ikkuna', types[a.type], types[b.type], function (c) { c.type = b.type; });
+      if (jakos[a.jako] && jakos[b.jako]) {
+        rivi('Jako', jakos[a.jako].parts, jakos[b.jako].parts, function (c) { c.jako = b.jako; });
+      }
+      if (a.tier !== b.tier) {
+        rivi('Lasitaso', tierNimi(a), tierNimi(b), function (c) { if (typeof setTier === 'function') setTier(c, b.tier); });
+      }
+      needs.forEach(function (nd, i) {
+        if (a.sel[i] === b.sel[i]) return;
+        rivi(needNimi(i), needArvo(i, a), needArvo(i, b), function (c) {
+          c.sel[i] = b.sel[i];
+          if (b.rad) c.rad[i] = b.rad[i];
+        });
+      });
+      rivi('Väri', colorText(a), colorText(b), function (c) {
+        c.col = b.col.slice(); c.inDiff = b.inDiff; c.fin = b.fin;
+      });
       adds.forEach(function (x, i) {
         if (!!a.chk[i] === !!b.chk[i]) return;
-        (b.chk[i] ? la : lp).push(String(x.title).toLowerCase());
+        var nimi = String(x.title);
+        riviArvo('Lisävaruste',
+          b.chk[i] ? 'ei → ' + nimi.toLowerCase() : nimi.toLowerCase() + ' → ei',
+          function (c) {
+            c.chk[i] = b.chk[i];
+            if (b.sub) c.sub[i] = b.sub[i];
+            if (b.salekType !== undefined) c.salekType = b.salekType;
+          });
       });
-      if (la.length || lp.length) out.push(['Lisävarusteet', lisPoi(la, lp),
-        lineDelta(r, function (c) {
-          c.chk = b.chk.slice(); c.sub = b.sub.slice(); c.salekType = b.salekType;
-        })]);
     } catch (e) { }
     return out;
   }
+
+  /* Sama muutoslista sekä aukkokortissa että lähetyksen erittelyssä: ostaja
+     näkee samat rivit siinä missä tarkistaa ja siinä missä valitsee. */
+  function muutosUl(pairs) {
+    var ul = D.createElement('ul');
+    ul.className = 'sm x-mlist';
+    /* Rivikohtainen hinta vain, kun rivit erittelevät oikean sarakkeen summan.
+       Yhdellä hinnallisella rivillä luku toistuisi turhaan. */
+    var hinnallisia = pairs.filter(function (x) { return !!x[2]; }).length;
+    pairs.forEach(function (x) {
+      var li = D.createElement('li');
+      var n = D.createElement('span');
+      n.className = 'x-mnimi';
+      n.textContent = x[0] + ':';
+      li.appendChild(n);
+      var t = D.createElement('span');
+      t.className = 'x-marvo';
+      t.textContent = ' ' + x[1];
+      li.appendChild(t);
+      if (x[2] && hinnallisia > 1) {
+        var h = D.createElement('span');
+        h.className = 'num';
+        h.textContent = ' ' + x[2];
+        li.appendChild(h);
+      }
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+
   function changeEl(r) {
     var pairs = changeList(r);
     if (!pairs.length) return null;
@@ -8954,22 +9045,7 @@ renderGlass29(); renderK210();
     h.className = 'sm b';
     h.textContent = 'Muutit talotehtaan valintaa:';
     box.appendChild(h);
-    var ul = D.createElement('ul');
-    ul.className = 'sm';
-    pairs.forEach(function (x) {
-      var li = D.createElement('li');
-      var t = D.createElement('span');
-      t.textContent = x[0] + ': ' + x[1];
-      li.appendChild(t);
-      if (x[2]) {
-        var h = D.createElement('span');
-        h.className = 'num';
-        h.textContent = x[2];
-        li.appendChild(h);
-      }
-      ul.appendChild(li);
-    });
-    box.appendChild(ul);
+    box.appendChild(muutosUl(pairs));
     return box;
   }
 
@@ -9187,7 +9263,13 @@ renderGlass29(); renderK210();
     if (!dl) return;
     dl.textContent = '';
     changedRows().forEach(function (r) {
-      var dt = D.createElement('dt'); dt.textContent = label(r);
+      var dt = D.createElement('dt');
+      var nm = D.createElement('span');
+      nm.className = 'b';
+      nm.textContent = label(r) + ' ';
+      dt.appendChild(nm);
+      var pairs = changeList(r);
+      if (pairs.length) dt.appendChild(muutosUl(pairs));
       var dd = D.createElement('dd'); dd.className = 'num'; dd.textContent = deltaTxt(r);
       dl.appendChild(dt); dl.appendChild(dd);
     });
