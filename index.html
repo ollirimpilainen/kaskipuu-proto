@@ -1336,12 +1336,16 @@ select.x-sel[data-pro="hela"] { width:100%;max-width:none }
 /* Oikea sarake: tila tai hinta ja sen alla toiminto, samaan reunaan tasattuna.
    Toiminto ei liiku, kun valintalista avataan, koska sarakkeet ovat erillään. */
 #v-ra-tarjous .room2 .it{grid-template-columns:72px minmax(0,1fr) 210px}
+/* Valintatilassa korttiin tulee neljäs lapsi, valintaruutu tai sen levyinen
+   tyhjä tila, joten sarakkeita on yksi enemmän. */
+#v-ra-tarjous .room2 .it.itb{grid-template-columns:24px 72px minmax(0,1fr) 210px}
 #v-ra-tarjous .x-raside{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
 #v-ra-tarjous .x-raside .acts{justify-content:flex-end;margin-top:0}
 #v-ra-tarjous .acts .act{min-height:44px}
 #v-ra-tarjous .x-rasel > summary{min-height:44px}
 @media (max-width:760px){
   #v-ra-tarjous .room2 .it{grid-template-columns:72px minmax(0,1fr)}
+  #v-ra-tarjous .room2 .it.itb{grid-template-columns:24px 72px minmax(0,1fr)}
   #v-ra-tarjous .x-raside{grid-column:1 / -1;align-items:flex-start;text-align:left;flex-direction:row;align-items:baseline;gap:16px;flex-wrap:wrap}
   #v-ra-tarjous .x-raside .acts{justify-content:flex-start}
 }
