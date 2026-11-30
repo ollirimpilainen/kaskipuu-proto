@@ -1350,6 +1350,16 @@ select.x-sel[data-pro="hela"] { width:100%;max-width:none }
   #v-ra-tarjous .x-raside .acts{justify-content:flex-start}
 }
 
+/* Muutoslista kortin omana rivinä: hintasarake on yhtä leveä kuin aukon summan
+   sarake, joten luvut päättyvät samaan oikeaan reunaan. */
+#v-ra-tarjous .room2 .it > .x-ramuutos{grid-column:2/-1}
+#v-ra-tarjous .room2 .it.itb > .x-ramuutos{grid-column:3/-1}
+#v-ra-tarjous .x-ramuutos li{grid-template-columns:auto minmax(0,1fr) 210px}
+@media (max-width:760px){
+  #v-ra-tarjous .room2 .it > .x-ramuutos,
+  #v-ra-tarjous .room2 .it.itb > .x-ramuutos{grid-column:1/-1}
+}
+
 /* Muutoslista: mitä ostaja muutti talotehtaan valintaan nähden. */
 #v-ra-tarjous .x-ramuutos{margin:8px 0 0}
 #v-ra-tarjous .x-ramuutos p{margin:0 0 2px}
@@ -1388,6 +1398,11 @@ button.ccard .b{font-weight:400;color:var(--mu,#6b6b6b)}
   .x-mlist li{grid-template-columns:auto minmax(0,1fr)}
   .x-mlist li .num{grid-column:2}
 }
+
+/* Lähetyksen ja vahvistuksen erittelyssä muutokset ovat aukon alla omina
+   riveinään, sisennettyinä ja vaimeampina, mutta samassa hintasarakkeessa. */
+.x-erl .x-mrow{font-weight:400;color:var(--mu,#6b6b6b)}
+.x-erl dt.x-mrow{padding-left:16px}
 /* Kierros 31: hi-fi koko polulle. Kierroksen 27 x-hifi-kerros laajennettu tuotesivulta
    kaikkiin näkymiin: Kasken fontit ja värit, typografinen hierarkia, tilat ja kosketusalueet.
    Tuotesivun omat säännöt (#v-tuote.x-hifi) ovat tarkempia ja voittavat, joten se pysyy ennallaan. */
@@ -8647,13 +8662,17 @@ renderGlass29(); renderK210();
      tarkasti, proto tuntee pyöreän arvion (esim. 180 €), ja se lasketaan mukaan.
      Arviosta kertoo selite, ei hinnan puuttuminen. */
   function phSum(list) { return (typeof phc === 'function' && list) ? phc(list) : 0; }
-  function diff(A, B) {
+  function diffRaw(A, B) {
     if (!A || !B || !A.known || !B.known) return { d: 0, ph: true, tuntematon: true };
     var pa = A.ph.slice(), extra = false;
     B.ph.forEach(function (x) { var k = pa.indexOf(x); if (k >= 0) pa.splice(k, 1); else extra = true; });
-    var arvio = pa.length > 0 || extra;
-    var d = (A.ex + phSum(A.ph)) - (B.ex + phSum(B.ph));
-    return { d: arvio ? Math.round(d / 1000) * 1000 : d, ph: arvio, tuntematon: false };
+    return { d: (A.ex + phSum(A.ph)) - (B.ex + phSum(B.ph)), ph: pa.length > 0 || extra, tuntematon: false };
+  }
+  /* Arvio pyöristetään kymmeniin euroihin vasta näyttöä varten. */
+  function diff(A, B) {
+    var x = diffRaw(A, B);
+    if (x.tuntematon) return x;
+    return { d: x.ph ? Math.round(x.d / 1000) * 1000 : x.d, ph: x.ph, tuntematon: false };
   }
   /* Arviohinta pyöreänä ilman senttejä, tarkka hinta sentilleen. */
   function hinta(d, arvio) {
@@ -8998,64 +9017,69 @@ renderGlass29(); renderK210();
      uusi arvo on "ei". */
   function changeList(r) {
     var out = [];
-    /* Rivihinnat lasketaan kumulatiivisesti: kukin rivi kertoo, paljonko juuri
-       se muutos maksoi edellisten päälle. Näin rivit summautuvat oikean
-       sarakkeen lukuun, vaikka hinnat riippuvat toisistaan (turvalasi maksaa
-       Thermolla eri verran kuin Peruksella). */
+    /* Rivien erotukset lasketaan kumulatiivisesti ja pyöristämättöminä: kukin
+       rivi kertoo, paljonko juuri se muutos maksoi edellisten päälle. Muotoilu
+       tehdään changeRowsissa, jotta rivit summautuvat näkyvään summaan. */
     var acc = null, accP = null;
     function riviArvo(nimi, arvo, muokkaa) {
       if (!nimi) return;
       for (var q = 0; q < out.length; q++) {
         if (out[q][0] === nimi && out[q][1] === arvo) return;
       }
-      var hTxt = '';
+      var dd = null;
       if (muokkaa && acc) {
         try {
           var nxt = copy(acc);
           muokkaa(nxt);
           var p2 = priceOf(nxt);
-          var x = diff(p2, accP);
-          if (!x.tuntematon && x.d) hTxt = (x.d > 0 ? '+' : '') + hinta(x.d, x.ph);
+          var x = diffRaw(p2, accP);
+          dd = x.tuntematon ? null : x.d;
           acc = nxt;
           accP = p2;
-        } catch (e3) { hTxt = ''; }
+        } catch (e3) { dd = null; }
       }
-      out.push([nimi, arvo, hTxt]);
+      out.push([nimi, arvo, dd]);
     }
     function rivi(nimi, vanha, uusi, muokkaa) {
       if (!nimi || vanha === uusi) return;
       riviArvo(nimi, (vanha || 'ei') + ' → ' + (uusi || 'ei'), muokkaa);
     }
+    /* Lisävarusteessa ei ole vanhaa arvoa, joten "Lisävaruste: Ristikko" riittää.
+       Alivalinta tulee nimen perään pilkulla, kuten konfiguraattorin rivitiedossa. */
+    function addNimi(i, c) {
+      var x = adds[i], osat = [];
+      if (x.sub && c.sub && c.sub[i] && x.sub.label) osat.push(String(x.sub.label).toLowerCase());
+      if (typeof salekJ !== 'undefined' && i === salekJ && c.salekType === 1
+        && typeof darkLabel !== 'undefined' && darkLabel) osat.push(String(darkLabel).toLowerCase());
+      return String(x.title) + (osat.length ? ', ' + osat.join(', ') : '');
+    }
+    function addAla(i, c) {
+      var nimi = addNimi(i, c), t = String(adds[i].title);
+      return nimi === t ? 'perus' : nimi.slice(t.length + 2);
+    }
+    function radArvo(i, c) {
+      var nd = needs[i], h = (nd && nd.id) ? D.getElementById(nd.id) : null;
+      var g = h ? h.closest('.need') : null;
+      var labs = g ? $$('.pc-sub label.rad', g) : [];
+      var k = (c.rad && c.rad[i]) ? c.rad[i] : 0;
+      return labs[k] ? txt(labs[k]) : '';
+    }
     try {
       if (r.isDoor) {
+        /* Oven osahinnat tulevat eri lähteestä kuin rivin summa, joten niitä ei
+           esitetä rivikohtaisina: changeRows jättää hinnat pois. */
         var da = doorInfo(r.dbase.state), db = doorInfo(r.dsnap.state);
-        var dHinta = function (kopioi) {
-          try {
-            var o = copy(r.dbase.state);
-            kopioi(o, r.dsnap.state);
-            var x = diff(doorCalc(o), doorCalc(r.dbase.state));
-            if (x.tuntematon || !x.d) return '';
-            return (x.d > 0 ? '+' : '') + hinta(x.d, x.ph);
-          } catch (e2) { return ''; }
-        };
-        var kopioiRyhma = function (g) {
-          return function (o, uusi) { if (g) o.sel[g.k] = uusi.sel[g.k]; };
-        };
         var vanhaOvi = r.malli || r.nimi || (da.typeName + ', ' + da.model);
         var uusiOvi = db.typeName + ', ' + db.model;
-        if (vanhaOvi !== uusiOvi) {
-          var dm = oviArvio(r);
-          out.push(['Malli', vanhaOvi + ' → ' + uusiOvi,
-            dm === null ? dHinta(kopioiRyhma(dByClass('md4')[0])) : (dm > 0 ? '+' + hinta(dm, true) : '')]);
-        }
-        if (da.rak !== db.rak) out.push(['Rakenne', da.rak + ' → ' + db.rak, dHinta(kopioiRyhma(dFindPc(/lämpö/i)))]);
-        if (da.lasi !== db.lasi) out.push(['Lasi', (da.lasi || 'ei') + ' → ' + (db.lasi || 'ei'), dHinta(kopioiRyhma(dFindPc(/näkösuoja/i)))]);
-        if (da.luk !== db.luk) out.push(['Lukitus', da.luk + ' → ' + db.luk, dHinta(kopioiRyhma(dFindPc(/lukitus/i)))]);
-        if (da.color !== db.color) out.push(['Väri', da.color + ' → ' + db.color, '']);
-        var dl = db.adds.filter(function (x) { return da.adds.indexOf(x) < 0; });
-        var dp = da.adds.filter(function (x) { return db.adds.indexOf(x) < 0; });
-        dl.forEach(function (x) { out.push(['Lisävaruste', 'ei → ' + x, '']); });
-        dp.forEach(function (x) { out.push(['Lisävaruste', x + ' → ei', '']); });
+        if (vanhaOvi !== uusiOvi) out.push(['Malli', vanhaOvi + ' → ' + uusiOvi, null]);
+        if (da.rak !== db.rak) out.push(['Rakenne', da.rak + ' → ' + db.rak, null]);
+        if (da.lasi !== db.lasi) out.push(['Lasi', (da.lasi || 'ei') + ' → ' + (db.lasi || 'ei'), null]);
+        if (da.luk !== db.luk) out.push(['Lukitus', da.luk + ' → ' + db.luk, null]);
+        if (da.color !== db.color) out.push(['Väri', da.color + ' → ' + db.color, null]);
+        db.adds.filter(function (x) { return da.adds.indexOf(x) < 0; })
+          .forEach(function (x) { out.push(['Lisävaruste', cap(String(x)), null]); });
+        da.adds.filter(function (x) { return db.adds.indexOf(x) < 0; })
+          .forEach(function (x) { out.push(['Lisävaruste pois', cap(String(x)), null]); });
         return out;
       }
       var a = r.base, b = r.cfg;
@@ -9069,39 +9093,69 @@ renderGlass29(); renderK210();
         rivi('Lasitaso', tierNimi(a), tierNimi(b), function (c) { if (typeof setTier === 'function') setTier(c, b.tier); });
       }
       needs.forEach(function (nd, i) {
-        if (a.sel[i] === b.sel[i]) return;
-        rivi(needNimi(i), needArvo(i, a), needArvo(i, b), function (c) {
-          c.sel[i] = b.sel[i];
-          if (b.rad) c.rad[i] = b.rad[i];
-        });
+        if (a.sel[i] !== b.sel[i]) {
+          rivi(needNimi(i), needArvo(i, a), needArvo(i, b), function (c) {
+            c.sel[i] = b.sel[i];
+            if (b.rad) c.rad[i] = b.rad[i];
+          });
+          return;
+        }
+        /* Sama valinta, eri puoli: esimerkiksi turvalasi ulkona tai sisällä. */
+        if (a.rad && b.rad && a.rad[i] !== b.rad[i]) {
+          rivi(needNimi(i), radArvo(i, a), radArvo(i, b), function (c) { c.rad[i] = b.rad[i]; });
+        }
       });
       rivi('Väri', colorText(a), colorText(b), function (c) {
         c.col = b.col.slice(); c.inDiff = b.inDiff; c.fin = b.fin;
       });
       adds.forEach(function (x, i) {
-        if (!!a.chk[i] === !!b.chk[i]) return;
-        var nimi = String(x.title);
-        riviArvo('Lisävaruste',
-          b.chk[i] ? 'ei → ' + nimi.toLowerCase() : nimi.toLowerCase() + ' → ei',
-          function (c) {
-            c.chk[i] = b.chk[i];
-            if (b.sub) c.sub[i] = b.sub[i];
-            if (b.salekType !== undefined) c.salekType = b.salekType;
-          });
+        var oli = !!a.chk[i], on = !!b.chk[i];
+        var muokkaa = function (c) {
+          c.chk[i] = b.chk[i];
+          if (b.sub) c.sub[i] = b.sub[i];
+          if (b.salekType !== undefined) c.salekType = b.salekType;
+        };
+        if (oli !== on) {
+          riviArvo(on ? 'Lisävaruste' : 'Lisävaruste pois', on ? addNimi(i, b) : addNimi(i, a), muokkaa);
+          return;
+        }
+        if (!on) return;
+        if (addNimi(i, a) !== addNimi(i, b)) rivi(String(x.title), addAla(i, a), addAla(i, b), muokkaa);
       });
     } catch (e) { }
     return out;
   }
 
+  /* Näkyvät rivihinnat samassa esitystavassa kuin aukon summa ja niin, että ne
+     summautuvat siihen. Jos jokin muutos ei tuota omaa hintaa tai rivit eivät
+     täsmää summaan, rivihinnat jätetään kokonaan pois: väärin summautuva
+     erittely on pahempi kuin pelkkä summa. */
+  function changeRows(r) {
+    var pairs = changeList(r);
+    if (!pairs.length) return pairs;
+    var tot = delta(r);
+    var arvio = !!tot.ph && !tot.tuntematon;
+    var pyor = function (x) { return arvio ? Math.round(x / 1000) * 1000 : x; };
+    var cum = 0, ok = !tot.tuntematon, rivit = [];
+    pairs.forEach(function (x) {
+      if (x[2] === null || x[2] === undefined) { ok = false; rivit.push([x[0], x[1], '']); return; }
+      var edell = pyor(cum);
+      cum += x[2];
+      var dd = pyor(cum) - edell;
+      rivit.push([x[0], x[1], dd ? (dd > 0 ? '+' : '') + hinta(dd, arvio) : '']);
+    });
+    if (ok && pyor(cum) !== tot.d) ok = false;
+    var hinnallisia = rivit.filter(function (x) { return !!x[2]; }).length;
+    if (!ok || hinnallisia < 2) rivit.forEach(function (x) { x[2] = ''; });
+    return rivit;
+  }
+
   /* Sama muutoslista sekä aukkokortissa että lähetyksen erittelyssä: ostaja
      näkee samat rivit siinä missä tarkistaa ja siinä missä valitsee. */
-  function muutosUl(pairs) {
+  function muutosUl(rivit) {
     var ul = D.createElement('ul');
     ul.className = 'sm x-mlist';
-    /* Rivikohtainen hinta vain, kun rivit erittelevät oikean sarakkeen summan.
-       Yhdellä hinnallisella rivillä luku toistuisi turhaan. */
-    var hinnallisia = pairs.filter(function (x) { return !!x[2]; }).length;
-    pairs.forEach(function (x) {
+    rivit.forEach(function (x) {
       var li = D.createElement('li');
       var n = D.createElement('span');
       n.className = 'x-mnimi';
@@ -9111,19 +9165,17 @@ renderGlass29(); renderK210();
       t.className = 'x-marvo';
       t.textContent = ' ' + x[1];
       li.appendChild(t);
-      if (x[2] && hinnallisia > 1) {
-        var h = D.createElement('span');
-        h.className = 'num';
-        h.textContent = ' ' + x[2];
-        li.appendChild(h);
-      }
+      var h = D.createElement('span');
+      h.className = 'num';
+      h.textContent = x[2] ? ' ' + x[2] : '';
+      li.appendChild(h);
       ul.appendChild(li);
     });
     return ul;
   }
 
   function changeEl(r) {
-    var pairs = changeList(r);
+    var pairs = changeRows(r);
     if (!pairs.length) return null;
     var box = D.createElement('div');
     box.className = 'x-ramuutos';
@@ -9224,8 +9276,10 @@ renderGlass29(); renderK210();
     /* Muutetulla rivillä rivitieto on vain koko, ja muutokset luetellaan erikseen. */
     if (inf && changed(r)) {
       inf.textContent = sizeOf(r);
+      /* Muutoslista on kortin oma lapsi, ei tekstisarakkeen sisällä, jotta sen
+         hintasarake osuu samaan oikeaan reunaan kuin aukon summa. */
       var ch = changeEl(r);
-      if (ch) inf.parentNode.insertBefore(ch, inf.nextSibling);
+      if (ch) el.appendChild(ch);
     }
     var acts = $('.acts', el);
     if (acts) acts.parentNode.insertBefore(selEl(r), acts);
@@ -9350,14 +9404,21 @@ renderGlass29(); renderK210();
     dl.textContent = '';
     changedRows().forEach(function (r) {
       var dt = D.createElement('dt');
-      var nm = D.createElement('span');
-      nm.className = 'b';
-      nm.textContent = label(r) + ' ';
-      dt.appendChild(nm);
-      var pairs = changeList(r);
-      if (pairs.length) dt.appendChild(muutosUl(pairs));
+      dt.className = 'b';
+      dt.textContent = label(r);
       var dd = D.createElement('dd'); dd.className = 'num'; dd.textContent = deltaTxt(r);
       dl.appendChild(dt); dl.appendChild(dd);
+      /* Muutokset omina riveinään samassa luettelossa, jotta hinnat ovat
+         samassa sarakkeessa kuin aukon summa. */
+      changeRows(r).forEach(function (x) {
+        var mt = D.createElement('dt');
+        mt.className = 'x-mrow';
+        mt.textContent = x[0] + ': ' + x[1];
+        var md = D.createElement('dd');
+        md.className = 'num x-mrow';
+        md.textContent = x[2] || '';
+        dl.appendChild(mt); dl.appendChild(md);
+      });
     });
   }
 
