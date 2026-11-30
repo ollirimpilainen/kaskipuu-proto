@@ -2351,10 +2351,14 @@ aside dl.sum dd.x-s39h, aside dl.sum dd.x-s39m, aside dl.sum dd.x-s39d { white-s
 aside dl.sum .x-off39 { display:none !important }
 /* Lasin pintakuva: valokuva, ohut reuna, ei pyöristystä */
 .x-swimg39 { display:block; object-fit:cover; border:1px solid var(--ln, #ddd8d7) }
-/* Kierros 40: hienovaraiset animaatiot. 7 näkymän vaihto: sisältö häivyttyy sisään 0,15 s, ylätunniste
+/* Kierros 40: hienovaraiset animaatiot. 7 näkymän vaihto: sisältö häivyttyy ja nousee 8 px, 0,35 s, ylätunniste
    pysyy paikallaan. 9 vahvistuksen valintamerkki piirtyy kerran. Vähennetty liike: vain häivytys. */
-@keyframes x40in { from { opacity:0 } to { opacity:1 } }
-body > .x-view:not([hidden]) main { animation:x40in .15s cubic-bezier(.23,1,.32,1) }
+@keyframes x40in { from { opacity:0;transform:translateY(8px) } to { opacity:1;transform:none } }
+@keyframes x40fade { from { opacity:0 } to { opacity:1 } }
+body > .x-view:not([hidden]) main { animation:x40fade .3s cubic-bezier(.33,1,.68,1) }
+@media (prefers-reduced-motion: no-preference) {
+  body > .x-view:not([hidden]) main { animation:x40in .35s cubic-bezier(.33,1,.68,1) }
+}
 
 .x-ok40 { display:block;width:48px;height:48px;margin:0 0 16px;color:var(--tb-ink,var(--ink,#262626)) }
 .x-ok40 svg { display:block;width:48px;height:48px;overflow:visible }
@@ -2364,9 +2368,9 @@ body > .x-view:not([hidden]) main { animation:x40in .15s cubic-bezier(.23,1,.32,
 @keyframes x40draw { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
 @keyframes x40ok { from { opacity:0;transform:scale(.95) } to { opacity:1;transform:none } }
 @media (prefers-reduced-motion: no-preference) {
-  body > .x-view:not([hidden]) .x-ok40 { animation:x40ok .2s cubic-bezier(.23,1,.32,1) both }
-  body > .x-view:not([hidden]) .x-ok40c { animation:x40draw .35s cubic-bezier(.23,1,.32,1) both }
-  body > .x-view:not([hidden]) .x-ok40p { animation:x40draw .25s cubic-bezier(.23,1,.32,1) .2s both }
+  body > .x-view:not([hidden]) .x-ok40 { animation:x40ok .35s cubic-bezier(.33,1,.68,1) both }
+  body > .x-view:not([hidden]) .x-ok40c { animation:x40draw .6s cubic-bezier(.65,0,.35,1) .1s both }
+  body > .x-view:not([hidden]) .x-ok40p { animation:x40draw .4s cubic-bezier(.65,0,.35,1) .55s both }
 }
 
 /* mobiili */
@@ -13395,7 +13399,8 @@ var _re38 = renderEdit; renderEdit = function () {
 (function () {
   var D40 = document;
   var RM40 = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-  var EO40 = 'cubic-bezier(0.23, 1, 0.32, 1)';
+  /* Loivempi hidastuva käyrä: jyrkällä käyrällä liike oli valmis 50 ms:ssa, eikä sitä huomannut. */
+  var EO40 = 'cubic-bezier(0.33, 1, 0.68, 1)';
   function vahan40() { return !!(RM40 && RM40.matches); }
   /* Sama elementti voi saada saman tapahtuman useasti samassa ruudussa: animoidaan kerran. */
   function kerran40(el) {
@@ -13417,8 +13422,8 @@ var _re38 = renderEdit; renderEdit = function () {
     if (vahan40()) { anim40(el, null, 160); return; }
     if (!el.animate || !kerran40(el)) return;
     try {
-      el.animate([{ opacity: 0.25, filter: 'blur(2px)' }, { opacity: 1, filter: 'blur(0)' }],
-        { duration: 220, easing: EO40 });
+      el.animate([{ opacity: 0.1, filter: 'blur(4px)' }, { opacity: 1, filter: 'blur(0)' }],
+        { duration: 450, easing: EO40 });
     } catch (e) { }
   }
 
@@ -13438,8 +13443,8 @@ var _re38 = renderEdit; renderEdit = function () {
       var prT = pr ? pr.textContent : '';
       var v = kortit40[i];
       if (v) {
-        if (mu && muT && muT !== v.mu) anim40(mu, [{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], 220);
-        if (km && !v.km) anim40(km, [{ opacity: 0, transform: 'scale(0.95)' }, { opacity: 1, transform: 'none' }], 180);
+        if (mu && muT && muT !== v.mu) anim40(mu, [{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], 380);
+        if (km && !v.km) anim40(km, [{ opacity: 0, transform: 'scale(0.85)' }, { opacity: 1, transform: 'none' }], 320);
         if (pr && prT !== v.pr) hinta40(pr);
       }
       kortit40[i] = { mu: muT, km: !!km, pr: prT };
@@ -13452,10 +13457,10 @@ var _re38 = renderEdit; renderEdit = function () {
     Array.prototype.forEach.call(D40.querySelectorAll('.selbar'), function (sb) {
       var nyt = nakyva40(sb), oli = tila40.get(sb);
       if (nyt && oli === false) {
-        anim40(sb, [{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], 180);
+        anim40(sb, [{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], 320);
         var vw = sb.closest('.x-view');
         if (vw) Array.prototype.forEach.call(vw.querySelectorAll('.it .ck'), function (ck) {
-          anim40(ck, [{ opacity: 0, transform: 'scale(0.95)' }, { opacity: 1, transform: 'none' }], 180);
+          anim40(ck, [{ opacity: 0, transform: 'scale(0.8)' }, { opacity: 1, transform: 'none' }], 320);
         });
       }
       tila40.set(sb, nyt);
@@ -13463,7 +13468,7 @@ var _re38 = renderEdit; renderEdit = function () {
     Array.prototype.forEach.call(D40.querySelectorAll('.banner'), function (bn) {
       if (!nakyva40(bn)) { tila40.set(bn, ''); return; }
       var t = bn.textContent, oli = tila40.get(bn);
-      if (oli !== undefined && t !== oli) anim40(bn, [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], 220);
+      if (oli !== undefined && t !== oli) anim40(bn, [{ opacity: 0, transform: 'translateY(-12px)' }, { opacity: 1, transform: 'none' }], 400);
       tila40.set(bn, t);
     });
   }
@@ -13498,7 +13503,7 @@ var _re38 = renderEdit; renderEdit = function () {
     if (!el || !el.__a40) return;
     var a = el.__a40; el.__a40 = null;
     try {
-      var b = el.animate([{ scale: '0.97' }, { scale: '1' }], { duration: 160, easing: EO40 });
+      var b = el.animate([{ scale: '0.96' }, { scale: '1' }], { duration: 220, easing: EO40 });
       a.cancel();
       b.onfinish = function () { b.cancel(); };
     } catch (e) { try { a.cancel(); } catch (e2) { } }
@@ -13508,7 +13513,7 @@ var _re38 = renderEdit; renderEdit = function () {
     var el = e.target.closest ? e.target.closest(PAINIKE40) : null;
     if (!el || !el.animate) return;
     irti40();
-    try { el.__a40 = el.animate([{ scale: '1' }, { scale: '0.97' }], { duration: 120, easing: EO40, fill: 'forwards' }); painettu40 = el; } catch (e2) { }
+    try { el.__a40 = el.animate([{ scale: '1' }, { scale: '0.96' }], { duration: 140, easing: EO40, fill: 'forwards' }); painettu40 = el; } catch (e2) { }
   }, true);
   ['pointerup', 'pointercancel', 'dragstart'].forEach(function (n) { D40.addEventListener(n, irti40, true); });
   D40.addEventListener('pointerout', function (e) { if (painettu40 && e.target === painettu40 && !painettu40.contains(e.relatedTarget)) irti40(); }, true);
@@ -13519,7 +13524,7 @@ var _re38 = renderEdit; renderEdit = function () {
     if (!d || d.tagName !== 'DETAILS' || !d.open) return;
     Array.prototype.forEach.call(d.children, function (c) {
       if (c.tagName === 'SUMMARY') return;
-      anim40(c, [{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], 180);
+      anim40(c, [{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], 320);
     });
   }, true);
   /* Näytä kaikki ominaisuudet piirtää listan uudestaan: lista häivyttyy sisään kytkimen jälkeen. */
@@ -13530,7 +13535,7 @@ var _re38 = renderEdit; renderEdit = function () {
       /* Kytkin itse pysyy paikallaan, vain lista sen alla häivyttyy. */
       if (L) Array.prototype.forEach.call(L.children, function (c) {
         if (c.querySelector('.x-yhtsw') || c.classList.contains('x-yhtsw')) return;
-        anim40(c, [{ opacity: 0.3 }, { opacity: 1 }], 180);
+        anim40(c, [{ opacity: 0 }, { opacity: 1 }], 320);
       });
     }, 0);
   });
