@@ -8372,9 +8372,11 @@ renderGlass29(); renderK210();
      värivalinta: ulkopuolen alumiini RR 33 musta, puuosat valkoiset. Tarjouksessa ei
      ole yhtään rajausta, joten yksikään valinta ei ole lukossa. */
   var MALLI = 'Auma 100/114';
-  /* Tarjouksella on tuoterivien lisäksi kuluerä, jolla ei ole rajapinnassa nimeä
-     eikä erittelyä. Luku on tarjouksen loppusumma 27 119,83 € miinus tuoterivit
-     26 172,11 €, jotta näkyvä sarake täsmää tarjouksen omaan loppusummaan.
+  /* Tarjouksella on tuoterivien lisäksi kuluerä, joka tulee Kasken tarjouksen
+     omista kuluriveistä. Rajapinta antaa vain niiden summan, ei yksittäisiä rivejä.
+     Luku on tarjouksen loppusumma 27 119,83 € miinus tuoterivit 26 172,11 €, jotta
+     näkyvä sarake täsmää tarjouksen omaan loppusummaan: erästä itsestään laskettuna
+     (755,16 € × 1,255) pyöristyisi 947,73 € ja sarake summautuisi senttiä yli.
      Asennustyö ja asennusmateriaali ovat tarjouksella erikseen eivätkä kuulu tähän. */
   var KULUT = 94772;
   /* Kuvapaikka tuotteelle, jota ei ole proton kuvissa. */
@@ -8560,7 +8562,7 @@ renderGlass29(); renderK210();
     + '<p class="sm mu x-rabasen">Sisältyvät talokauppaan, et maksa niitä erikseen.</p>'
     + '<div class="sr x-rawin"><span></span><span class="num x-rawinp"></span></div>'
     + '<div class="sr x-rador"><span></span><span class="num x-radorp"></span></div>'
-    + '<div class="sr x-rakulu"><span>Kulut <span class="sm mu">[Kasken erittely]</span></span>'
+    + '<div class="sr x-rakulu"><span>Kasken tarjouksen kulut</span>'
     + '<span class="num x-rakulup"></span></div>'
     + '<div class="sr x-rabase"><span class="b">Yhteensä</span><span class="num b x-rabasep"></span></div>'
     + '<details class="x-er x-rabd"><summary>Näytä talotehtaan valinnat aukoittain</summary><dl class="x-erl x-rabdl"></dl></details>'
