@@ -8351,23 +8351,48 @@ renderGlass29(); renderK210();
      lukittu (vain yksi vaihtoehto jäljellä) ja rajattu (osa vaihtoehdoista).
      Ryhmä tunnistetaan otsikkotekstistä, jotta sama rajaus pätee myös
      massamuokkauksessa ja ovissa, joissa ryhmien tunnukset ovat eri. */
+  /* Rajaukset ovat tarjouksen 27632 omat: instanceState.constraints stagingista,
+     luettu 30.11.2026. Jokaisella aukolla on oma listansa, koska talotehdas on
+     lukinnut eri asioita eri aukoissa. Perustelu on talotehtaan, ei Kasken, joten
+     se on tekstipaikka siihen asti kun talotehdas antaa sanat. */
+  var SYY = '[Talotehtaan perustelu]';
   var LIM = {
-    /* Valkoinen on ikkunakartassa RAL 9010 ja ovikartassa S 0502-Y, joten sama väri
-       sallitaan molemmilla tunnuksilla. */
-    /* Ulkopinnan väri lukitaan siihen, mikä se tarjouksessa on. Sisäpinta jää
-       vapaaksi, koska sen vaihtoehdoissa ei ole sallittua arvoa. */
-    vari: {
+    /* Ikkunat. Mitat, karmisyvyys ja asennus ovat lukossa kaikissa aukoissa, mutta
+       niitä ei valita ostajan polussa lainkaan, joten ne eivät ole täällä. */
+    tyyppiKiintea: {
+      otsikko: 'Avattava vai kiinteä', lukkoOtsikko: 'Ikkunan tyyppi',
+      lukko: true, salli: ['Kiinteä'], syy: SYY
+    },
+    tyyppiAvattava: {
+      otsikko: 'Avattava vai kiinteä', lukkoOtsikko: 'Ikkunan tyyppi',
+      lukko: true, salli: ['Avattava'], syy: SYY
+    },
+    /* Ulkopuolen väri on lukossa kaikissa ikkunoissa. Osassa aukkoja tarjous
+       lukitsee myös sisäpuolen, jolloin kummallakin puolella on oma arvonsa. */
+    /* Vain ulkopuoli on lukossa: sisäpuolen tyhjä lista jättää sen vapaaksi,
+       koska sama mustan tunnus on myös sisäpuolen kartassa. */
+    variUlkoMusta: { otsikko: 'Väri', lukko: true, salli: ['RR33'], salliSub: [['RR33'], []], syy: SYY },
+    variMusta: {
       otsikko: 'Väri', lukko: true, salli: ['RR33'],
-      syy: '[Talotehtaan perustelu]'
+      salliSub: [['RR33'], ['RAL 9010']], syy: SYY
     },
-    lasi: {
-      otsikko: 'Lasitaso', salli: ['Perus', 'Thermo'],
-      syy: 'Talon lämmitys on mitoitettu näille kahdelle lasitasolle, joten muut eivät ole valittavissa.'
+    variValkoinen: { otsikko: 'Väri', lukko: true, salli: ['RAL 9010'], syy: SYY },
+    lasitasoPerus: { otsikko: 'Lasitaso', lukko: true, salli: ['Perus'], syy: SYY },
+    turvaEi: { otsikko: 'Turvallisuus', lukko: true, salli: ['Perus'], syy: SYY },
+    aurinkoEi: { otsikko: 'Aurinko', lukko: true, salli: ['Perus'], syy: SYY },
+    nakosuojaOn: { otsikko: 'Näkösuoja', lukko: true, salli: ['Näkösuoja'], syy: SYY },
+    /* Ovet. Ovimallit ja lasityylit ovat tarjouksella Kasken luettelon avaimina,
+       joten niitä ei voi tunnistaa proton korttien nimistä: ne jäävät vapaiksi. */
+    oviParveke: {
+      otsikko: 'Ulko-ovi vai parvekeovi', lukkoOtsikko: 'Oven laji',
+      lukko: true, salli: ['Parvekeovi'], syy: SYY
     },
-    avattava: {
-      otsikko: 'Avattava vai kiinteä', lukkoOtsikko: 'Ikkunan tyyppi', lukko: true, salli: ['Kiinteä'],
-      syy: '[Talotehtaan perustelu]'
-    }
+    oviUlko: {
+      otsikko: 'Ulko-ovi vai parvekeovi', lukkoOtsikko: 'Oven laji',
+      lukko: true, salli: ['Ulko-ovi'], syy: SYY
+    },
+    oviEiLeviketta: { otsikko: 'Levike', lukko: true, salli: ['Ei levikettä'], syy: SYY },
+    oviRakenne: { otsikko: 'Lämpö ja ääni', lukko: true, salli: ['Lämpimämpi'], syy: SYY }
   };
   /* Esimerkki on Kasken stagingin tarjous 27632, talomalli Auma 100/114 (Kannustalo).
      Huoneet, aukot ja millimitat ovat tarjouksesta sellaisinaan, samoin talotehtaan
@@ -8390,28 +8415,28 @@ renderGlass29(); renderK210();
   /* Ovien valinnat tarjoukselta ostajan kielellä. Proton ovikonfiguraattori ei tunne
      näitä tuotteita, joten rivin tiedot tulevat suoraan tarjoukselta. */
   var OVI_KHH = {
-    door: true, w: 990, h: 2090, hinta: 480230, nimi: 'Parvekeovi, alumiini', laji: 'parvekeovi', malli: 'Parvekeovi POAL 10x21',
+    door: true, rajat: ['oviParveke', 'oviEiLeviketta', 'oviRakenne'], w: 990, h: 2090, hinta: 480230, nimi: 'Parvekeovi, alumiini', laji: 'parvekeovi', malli: 'Parvekeovi POAL 10x21',
     kuva: 'img/ovi-alumiini.jpg', info: '990 × 2090 mm, valkoinen, kuvioitu näkösuojalasi',
     ulkovari: 'S 0502-Y', lasi: 'nako', turva: true, karmi: 130,
     valinnat: [['Rakenne', 'Lämpimämpi'], ['Lasi', 'Kuvioitu näkösuoja'],
     ['Lukitus', 'Käyttölukko ja turvalukko'], ['Väri', 'Valkoinen']]
   };
   var OVI_OHH = {
-    door: true, w: 1390, h: 2090, hinta: 746740, nimi: 'Parvekeovi, alumiini', laji: 'parvekeovi', malli: 'Parvekeovi POAL 14x21',
+    door: true, rajat: ['oviParveke', 'oviRakenne'], w: 1390, h: 2090, hinta: 746740, nimi: 'Parvekeovi, alumiini', laji: 'parvekeovi', malli: 'Parvekeovi POAL 14x21',
     kuva: 'img/ovi-alumiini.jpg', info: '1390 × 2090 mm, tummanruskea, kirkas lasi',
     ulkovari: 'RR32', lasi: 'kirkas', turva: true, karmi: 170,
     valinnat: [['Rakenne', 'Lämpimämpi'], ['Lasi', 'Kirkas, karkaistu'],
     ['Lukitus', 'Käyttölukko ja turvalukko'], ['Väri', 'Tummanruskea, sisältä valkoinen']]
   };
   var OVI_ETE = {
-    door: true, w: 990, h: 2090, hinta: 417196, nimi: 'Ulko-ovi, Kaski Design', malli: 'Ofelia',
+    door: true, rajat: ['oviUlko', 'oviEiLeviketta'], w: 990, h: 2090, hinta: 417196, nimi: 'Ulko-ovi, Kaski Design', malli: 'Ofelia',
     kuva: 'img/ovi-design.jpg', info: '990 × 2090 mm, tummanruskea, kirkas lasi',
     ulkovari: 'RR32', lasi: 'kirkas', turva: true, karmi: 170,
     valinnat: [['Rakenne', 'Lämpimämpi'], ['Lasi', 'Kirkas'],
     ['Lukitus', 'Käyttölukko ja turvalukko'], ['Väri', 'Tummanruskea, sisältä valkoinen']]
   };
   var OVI_VAR = {
-    door: true, w: 990, h: 2090, hinta: 336286, nimi: 'Varasto-ovi', laji: 'varasto-ovi', malli: 'Varasto-ovi VO3',
+    door: true, rajat: ['oviUlko', 'oviEiLeviketta'], w: 990, h: 2090, hinta: 336286, nimi: 'Varasto-ovi', laji: 'varasto-ovi', malli: 'Varasto-ovi VO3',
     kuva: 'img/ovi-varasto.jpg', info: '990 × 2090 mm, tummanruskea',
     ulkovari: 'RR32', turva: false, lampo: false,
     valinnat: [['Lasi', 'Ei lasia'], ['Lukitus', 'Yksi lukko'],
@@ -8419,21 +8444,43 @@ renderGlass29(); renderK210();
   };
   /* kiintea: tarjouksen MEKA-aukot eivät aukea. ulko: aukon ulkopinnan väri,
      kun se poikkeaa talon mustasta. */
+  /* rajat on aukon oma lista tarjouksen rajauksista. Lukot, joita ostajan polku ei
+     kysy (koko, karmisyvyys, asennus, pariovi), eivät ole listalla. */
+  var R_KIINTEA = ['tyyppiKiintea', 'variMusta', 'turvaEi', 'lasitasoPerus'];
   var OFFER = [
-    { room: 'Mh1', preset: 'Makuuhuone', items: [{ w: 990, h: 2090, hinta: 99516, kiintea: true }] },
-    { room: 'Mh2', preset: 'Makuuhuone', items: [{ w: 990, h: 2090, hinta: 99516, kiintea: true }] },
+    {
+      room: 'Mh1', preset: 'Makuuhuone',
+      /* Mh1 on ainoa ikkuna, jossa Thermo on vapaa, ja sisäpuolen väri on vapaa. */
+      items: [{ w: 990, h: 2090, hinta: 99516, kiintea: true, rajat: ['tyyppiKiintea', 'variUlkoMusta', 'turvaEi'] }]
+    },
+    {
+      room: 'Mh2', preset: 'Makuuhuone',
+      items: [{ w: 990, h: 2090, hinta: 99516, kiintea: true, rajat: R_KIINTEA }]
+    },
     { room: 'Khh', preset: 'Muu', items: [OVI_KHH] },
     {
       room: 'Sauna ja Ph', preset: 'Kylpyhuone',
-      items: [{ w: 690, h: 690, hinta: 53022, ulko: 'RAL 9010' },
-      { w: 690, h: 690, hinta: 56398, ulko: 'RAL 9010', nimi: 'Tuuletusikkuna, 1 osa' }]
+      /* Saunan ikkunassa 1 värit ja Thermo ovat vapaat, mutta lasitus on lukossa.
+         Tuuletusikkunassa on toisin päin: turvalasi ja lasitus vapaat. */
+      items: [{
+        w: 690, h: 690, hinta: 53022, ulko: 'RAL 9010',
+        rajat: ['tyyppiAvattava', 'turvaEi', 'aurinkoEi', 'nakosuojaOn']
+      },
+      {
+        w: 690, h: 690, hinta: 56398, ulko: 'RAL 9010', nimi: 'Tuuletusikkuna, 1 osa',
+        rajat: ['tyyppiAvattava', 'variValkoinen', 'aurinkoEi', 'lasitasoPerus']
+      }]
     },
     {
       room: 'Ohh', preset: 'Olohuone',
-      items: [{ w: 690, h: 2090, hinta: 82484, kiintea: true }, { w: 890, h: 2090, hinta: 93839, kiintea: true },
-      OVI_OHH, { w: 690, h: 2090, hinta: 82484, kiintea: true }]
+      items: [{ w: 690, h: 2090, hinta: 82484, kiintea: true, rajat: R_KIINTEA },
+      { w: 890, h: 2090, hinta: 93839, kiintea: true, rajat: R_KIINTEA },
+      OVI_OHH, { w: 690, h: 2090, hinta: 82484, kiintea: true, rajat: R_KIINTEA }]
     },
-    { room: 'Keittiö', preset: 'Keittiö', items: [{ w: 1390, h: 690, hinta: 63320, kiintea: true }] },
+    {
+      room: 'Keittiö', preset: 'Keittiö',
+      items: [{ w: 1390, h: 690, hinta: 63320, kiintea: true, rajat: R_KIINTEA }]
+    },
     { room: 'Eteinen', preset: 'Eteinen', items: [OVI_ETE] },
     { room: 'Varasto', preset: 'Muu', items: [OVI_VAR] }
   ];
@@ -8834,11 +8881,46 @@ renderGlass29(); renderK210();
     secName = function (sec) { return (massOn && sec && sec.raRoom) ? sec.raRoom : _secName(sec); };
   }
 
+  function needIdx(id) {
+    var k = -1;
+    needs.forEach(function (nd, i) { if (k < 0 && nd && nd.id === id) k = i; });
+    return k;
+  }
+  var iNako = needIdx('n-nako'), iAur = needIdx('n-aurinko');
+  /* Lukittu valinta pysyy talotehtaan arvossa myös massamuokkauksessa: muutos
+     kirjoitetaan vain niihin aukkoihin, joissa talotehdas sallii sen. */
+  var PALAUTA = {
+    tyyppiKiintea: function (c, b) { c.type = b.type; c.jako = b.jako; },
+    tyyppiAvattava: function (c, b) { c.type = b.type; c.jako = b.jako; },
+    variUlkoMusta: function (c, b) { c.col[0] = b.col[0]; c.inDiff = b.inDiff; },
+    variMusta: function (c, b) { c.col = b.col.slice(); c.inDiff = b.inDiff; c.fin = b.fin; },
+    variValkoinen: function (c, b) { c.col = b.col.slice(); c.inDiff = b.inDiff; c.fin = b.fin; },
+    lasitasoPerus: function (c, b) {
+      if (typeof setTier === 'function') setTier(c, b.tier);
+      if (iH >= 0) c.sel[iH] = b.sel[iH];
+    },
+    turvaEi: function (c, b) {
+      if (iT < 0) return;
+      c.sel[iT] = b.sel[iT];
+      if (c.rad && b.rad) c.rad[iT] = b.rad[iT];
+    },
+    aurinkoEi: function (c, b) { if (iAur >= 0) c.sel[iAur] = b.sel[iAur]; },
+    nakosuojaOn: function (c, b) { if (iNako >= 0) c.sel[iNako] = b.sel[iNako]; }
+  };
+  function lukitutArvot(c, r) {
+    (r.rajat || []).forEach(function (k) {
+      var L = LIM[k];
+      if (L && L.lukko && PALAUTA[k]) PALAUTA[k](c, r.base);
+    });
+    return c;
+  }
   function massWriteBack() {
     hanke.forEach(function (s) {
       s.rows.forEach(function (row) {
         var r = find(row.id);
-        if (r && !r.isDoor) r.cfg = winLook(row.cfg) === winLook(r.base) ? null : copy(row.cfg);
+        if (!r || r.isDoor) return;
+        var c = lukitutArvot(copy(row.cfg), r);
+        r.cfg = winLook(c) === winLook(r.base) ? null : c;
       });
     });
   }
@@ -9531,9 +9613,18 @@ renderGlass29(); renderK210();
      Rajattu joukko näyttää vain sallitut, ja kertoo että joukko on rajattu, ettei
      ostaja jää etsimään puuttuvia vaihtoehtoja. */
   var GSEL = '[role="radiogroup"], .cl, .seg, .g4m, .cgrid, .hgrid, .g2';
+  /* Kortin nimi ilman merkkejä kuten "Suositeltu": merkki on erillisessä
+     elementissä, joten nimi luetaan vain otsikon omista tekstisolmuista. */
   function optName(el) {
     var t = el.querySelector('.pc-t') || el.querySelector('.b');
-    if (t) return txt(t);
+    if (t) {
+      var oma = '';
+      for (var i = 0; i < t.childNodes.length; i++) {
+        if (t.childNodes[i].nodeType === 3) oma += t.childNodes[i].nodeValue;
+      }
+      oma = oma.replace(/\s+/g, ' ').trim();
+      return oma || txt(t);
+    }
     return String(el.getAttribute('aria-label') || txt(el)).trim();
   }
   function groupsByTitle(v, title) {
@@ -9617,8 +9708,10 @@ renderGlass29(); renderK210();
           e.opts.push(o);
         });
         var jaa = [], yksi = true, koskee = 0;
-        subs.forEach(function (sub) {
-          var ok = sub.opts.filter(function (o) { return L.salli.indexOf(optName(o)) >= 0; });
+        subs.forEach(function (sub, si) {
+          /* Kahden puolen värivalinnassa kummallakin on oma sallittu arvonsa. */
+          var sallitut = (L.salliSub && L.salliSub[si]) ? L.salliSub[si] : L.salli;
+          var ok = sub.opts.filter(function (o) { return sallitut.indexOf(optName(o)) >= 0; });
           if (!ok.length) return;
           koskee++;
           if (ok.length !== 1) yksi = false;
@@ -9671,6 +9764,24 @@ renderGlass29(); renderK210();
           g.classList.add('x-ranarrow');
           limNote(g, 'x-ranarrow-s', FACT + ' on rajannut vaihtoehdot. ' + L.syy, true);
         }
+      });
+    });
+  }
+
+  /* Kun valinta on lukossa vain osassa valituista aukoista, muutos ei koske niitä
+     kaikkia. Ostajan pitää nähdä se ennen muutosta, ei vasta riveiltä. */
+  function massOsittain(v, rows) {
+    if (!rows.length) return;
+    Object.keys(LIM).forEach(function (key) {
+      var L = LIM[key];
+      if (!L || !L.lukko) return;
+      var lukossa = rows.filter(function (r) { return (r.rajat || []).indexOf(key) >= 0; }).length;
+      if (!lukossa || lukossa === rows.length) return;
+      var vapaita = rows.length - lukossa;
+      groupsByTitle(v, L.otsikko).forEach(function (g) {
+        if (g.classList.contains('x-ralocked')) return;
+        limNote(g, 'x-raosa-s', 'Muuttuu ' + vapaita + ' ikkunassa ' + rows.length
+          + ':stä. Muissa tämä tulee talon suunnitelmasta.', true);
       });
     });
   }
@@ -9939,6 +10050,7 @@ renderGlass29(); renderK210();
           setText($('.x-racxi', bx), 'Muutos koskee kaikkia valitsemiasi aukkoja. Näet hinnan muutoksen oikealla.'
             + (nimet.length ? ' ' + cap(nimet.join(' ja ')) + ' tulee talon suunnitelmasta, eikä sitä muuteta täällä.' : ''));
           limOn(vm, { rajat: ml });
+          massOsittain(vm, massSnap ? massSnap.ids.map(find).filter(Boolean) : []);
         } else {
           setText(vm.querySelector('h1'), null);
           setText($('.x-racxt', bx), null); setText($('.x-racxi', bx), null); limOff(vm);
@@ -10060,29 +10172,6 @@ renderGlass29(); renderK210();
       okClear();
     }
   }, true);
-
-  /* Tarjouksessa 27632 ei ole rajauksia, joten esimerkki on ilman niitä. Rajausten
-     esitystavan saa näkyviin osoitteella ?rajat=1 tai kutsumalla tätä. */
-  window.__raRajat = function (keys) {
-    build();
-    RW.forEach(function (r) { r.rajat = keys || []; });
-    raRender();
-    return RW.length;
-  };
-  if (/[?&]rajat=1/.test(location.search)) {
-    var _b = build;
-    /* Esimerkkirajaus ei saa väittää aukosta jotain, mikä on ristiriidassa
-       tarjouksen kanssa: värilukko vain niihin, jotka ovat oikeasti mustia. */
-    build = function () {
-      _b();
-      var musta = colIdx(0, 'RR33');
-      RW.forEach(function (r) {
-        if (r.rajat && r.rajat.length) return;
-        if (r.isDoor) { r.rajat = []; return; }
-        r.rajat = (musta !== null && r.base.col[0] === musta) ? ['vari', 'lasi'] : ['lasi'];
-      });
-    };
-  }
 
   var _render = render;
   render = function () { _render(); paint(); };
