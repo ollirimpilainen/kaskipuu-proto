@@ -1672,6 +1672,26 @@ body.x-tbon .x-mbar .btn { background:var(--tb-ink,#262626);border-color:var(--t
 .x-tb.x-hifi header.top p { color:var(--tb-ink) }
 .x-tb.x-hifi .x-logo { color:var(--tb-ink) }
 .x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
 /* Kierros 36: kassan rahti, toimitusaika ja kommentti, mittauskäynti yhteydenottopyyntönä, 96 mm:n karmi */
 .x-call36 { margin:0;align-self:start }
 .x-k96[hidden], .x-k96n[hidden], [aria-labelledby="s-kuka"] > .pc[hidden] { display:none }
@@ -8497,11 +8517,22 @@ renderGlass29(); renderK210();
   function sizeOf(r) { return r.isDoor ? String(r.dbase.info).split(',')[0] : sizeText(r.base); }
 
   /* ---------- hinta on aina erotus talotehtaan valintaan ---------- */
+  /* Hintaa ei näytetää koskaan hakasulkeissa. Osille, joita hintamalli ei tunne
+     tarkasti, proto tuntee pyöreän arvion (esim. 180 €), ja se lasketaan mukaan.
+     Arviosta kertoo selite, ei hinnan puuttuminen. */
+  function phSum(list) { return (typeof phc === 'function' && list) ? phc(list) : 0; }
   function diff(A, B) {
-    if (!A || !B || !A.known || !B.known) return { d: 0, ph: true };
+    if (!A || !B || !A.known || !B.known) return { d: 0, ph: true, tuntematon: true };
     var pa = A.ph.slice(), extra = false;
     B.ph.forEach(function (x) { var k = pa.indexOf(x); if (k >= 0) pa.splice(k, 1); else extra = true; });
-    return { d: A.ex - B.ex, ph: pa.length > 0 || extra };
+    var arvio = pa.length > 0 || extra;
+    var d = (A.ex + phSum(A.ph)) - (B.ex + phSum(B.ph));
+    return { d: arvio ? Math.round(d / 1000) * 1000 : d, ph: arvio, tuntematon: false };
+  }
+  /* Arviohinta pyöreänä ilman senttejä, tarkka hinta sentilleen. */
+  function hinta(d, arvio) {
+    if (!arvio) return eur(d);
+    return String(Math.round(d / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €';
   }
   function basePrice(r) { return r.isDoor ? r.dbase.price : priceOf(r.base); }
   function nowPrice(r) {
@@ -8514,14 +8545,19 @@ renderGlass29(); renderK210();
   }
   function deltaTxt(r) {
     var x = delta(r);
-    if (x.ph) return CFG.phText;
-    if (x.d > 0) return '+' + eur(x.d);
+    if (x.tuntematon) return CFG.phText;
+    if (x.d > 0) return '+' + hinta(x.d, x.ph);
     return changed(r) ? 'Ei hyvitystä' : 'Sisältyy';
   }
   function extrasTotal() {
-    var s = 0, ph = false;
-    RW.forEach(function (r) { var x = delta(r); if (x.ph) ph = true; else if (x.d > 0) s += x.d; });
-    return { s: s, ph: ph };
+    var s = 0, ph = false, tuntematon = false;
+    RW.forEach(function (r) {
+      var x = delta(r);
+      if (x.tuntematon) { tuntematon = true; return; }
+      if (x.ph) ph = true;
+      if (x.d > 0) s += x.d;
+    });
+    return { s: s, ph: ph, tuntematon: tuntematon };
   }
   function sig() { return JSON.stringify(RW.map(function (r) { return changed(r) ? deltaTxt(r) : 0; })); }
 
@@ -9058,13 +9094,13 @@ renderGlass29(); renderK210();
     if (kok) kok.hidden = !TALON_HINTA;
     if (kokp && TALON_HINTA) kokp.textContent = eur(TALON_HINTA);
 
-    var T = extrasTotal(), pay = !T.ph && T.s > 0;
+    var T = extrasTotal(), pay = !T.tuntematon && T.s > 0;
     var note = V.querySelector('.x-raextnote');
     if (note) note.textContent = T.ph
-      ? 'Sis. alv. Osan lisistä hinta vahvistetaan ennen tilausta.'
+      ? 'Arvio. Kaski vahvistaa lisien hinnan ennen tilausta.'
       : 'Sis. alv. Maksat vain valitsemasi lisät.';
     var ex = V.querySelector('.x-raext');
-    if (ex) ex.textContent = T.ph ? CFG.phText : eur(T.s);
+    if (ex) ex.textContent = T.tuntematon ? CFG.phText : hinta(T.s, T.ph);
     var er = V.querySelector('.x-raer');
     if (er) { fillList(er.querySelector('dl')); er.hidden = !changedRows().length; }
 
@@ -9079,10 +9115,10 @@ renderGlass29(); renderK210();
       nx.textContent = '';
       if (!snd || !snd.hidden) {
         var steps = pay
-          ? ['Tarkistat lähetettävät valinnat.', 'Maksat lisät verkkopankissa.', FACT + ' saa valintasi heti maksun jälkeen.']
-          : (T.ph
-            ? ['Tarkistat lähetettävät valinnat.', 'Kaski vahvistaa lisien hinnan.', FACT + ' saa valintasi heti.']
-            : ['Tarkistat lähetettävät valinnat.', FACT + ' saa valintasi heti.']);
+          ? (T.ph
+            ? ['Tarkistat lähetettävät valinnat.', 'Maksat lisät verkkopankissa.', 'Kaski vahvistaa lisien hinnan ennen tilausta.']
+            : ['Tarkistat lähetettävät valinnat.', 'Maksat lisät verkkopankissa.', FACT + ' saa valintasi heti maksun jälkeen.'])
+          : ['Tarkistat lähetettävät valinnat.', FACT + ' saa valintasi heti.'];
         steps.forEach(function (t) { var li = D.createElement('li'); li.textContent = t; nx.appendChild(li); });
       }
     }
@@ -9094,7 +9130,7 @@ renderGlass29(); renderK210();
       ? 'Lähetät talotehtaalle nämä muutokset. Muut aukot lähtevät talotehtaan valinnoilla.'
       : 'Et muuttanut talotehtaan valintoja, joten lähetät ne sellaisinaan.';
     if (lt) lt.hidden = !pay;
-    if (la) la.textContent = T.ph ? CFG.phText : eur(T.s);
+    if (la) la.textContent = T.tuntematon ? CFG.phText : (T.ph ? 'noin ' + hinta(T.s, true) : eur(T.s));
     if (lg) lg.textContent = pay ? 'Maksa ja lähetä' : (fresh ? 'Lähetä muutokset' : 'Lähetä valinnat');
     /* Kuittaus koskee niitä valintoja, jotka olivat näkyvissä kuitattaessa. */
     if (okBox && okBox.checked && okSig !== sig()) okClear(); else okSync();
@@ -9102,10 +9138,10 @@ renderGlass29(); renderK210();
     /* Kiitos */
     var vs = VC.querySelector('.x-ravsum'), vl = VC.querySelector('.x-ravlist'), vn = VC.querySelector('.x-ravnext');
     if (vs) vs.textContent = pay
-      ? 'Lähetit talosi valinnat ja maksoit lisät ' + eur(T.s) + '.'
-      : (T.ph
-        ? 'Lähetit talosi valinnat. Kaski vahvistaa valitsemiesi lisien hinnan ennen tilausta.'
-        : 'Lähetit talosi valinnat. Ne sisältyvät talokauppaan, eikä lisää maksettavaa tullut.');
+      ? (T.ph
+        ? 'Lähetit talosi valinnat ja maksoit lisät, arviolta ' + hinta(T.s, true) + '. Kaski vahvistaa hinnan ennen tilausta.'
+        : 'Lähetit talosi valinnat ja maksoit lisät ' + eur(T.s) + '.')
+      : 'Lähetit talosi valinnat. Ne sisältyvät talokauppaan, eikä lisää maksettavaa tullut.';
     fillList(vl);
     if (vn) {
       vn.textContent = '';
@@ -10064,7 +10100,6 @@ renderEditAside();
   };
   if (location.hash === '#ap-hanke') { history.replaceState(null, '', '#' + K4); }
 })();
-
 /* Kierros 35: summittainen koko millimetreinä. Malli pitää edelleen senttimetrit (hinnat ja rajat), ostaja näkee ja syöttää millimetrit. */
 function mm35(v) { var n = num(v); return n === null ? String(v || '') : String(Math.round(n * 10)); }
 sizeText = function (c) { return c.exact ? c.w + ' × ' + c.h + ' mm' : 'noin ' + mm35(c.w) + ' × ' + mm35(c.h) + ' mm'; };
