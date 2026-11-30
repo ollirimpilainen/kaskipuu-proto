@@ -8372,6 +8372,11 @@ renderGlass29(); renderK210();
      värivalinta: ulkopuolen alumiini RR 33 musta, puuosat valkoiset. Tarjouksessa ei
      ole yhtään rajausta, joten yksikään valinta ei ole lukossa. */
   var MALLI = 'Auma 100/114';
+  /* Tarjouksella on tuoterivien lisäksi kuluerä, jolla ei ole rajapinnassa nimeä
+     eikä erittelyä. Luku on tarjouksen loppusumma 27 119,83 € miinus tuoterivit
+     26 172,11 €, jotta näkyvä sarake täsmää tarjouksen omaan loppusummaan.
+     Asennustyö ja asennusmateriaali ovat tarjouksella erikseen eivätkä kuulu tähän. */
+  var KULUT = 94772;
   /* Kuvapaikka tuotteelle, jota ei ole proton kuvissa. */
   var PHIMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'
@@ -8386,7 +8391,10 @@ renderGlass29(); renderK210();
     { room: 'Mh1', preset: 'Makuuhuone', items: [{ w: 990, h: 2090, hinta: 99516 }] },
     { room: 'Mh2', preset: 'Makuuhuone', items: [{ w: 990, h: 2090, hinta: 105696 }] },
     { room: 'Khh', preset: 'Muu', items: [{ door: true, w: 990, h: 2090, hinta: 480230, nimi: 'Parvekeovi, alumiini', laji: 'parvekeovi' }] },
-    { room: 'Sauna ja Ph', preset: 'Kylpyhuone', items: [{ w: 690, h: 690, hinta: 53022 }, { w: 690, h: 690, hinta: 56398 }] },
+    {
+      room: 'Sauna ja Ph', preset: 'Kylpyhuone',
+      items: [{ w: 690, h: 690, hinta: 53022 }, { w: 690, h: 690, hinta: 56398, nimi: 'Tuuletusikkuna, 1 osa' }]
+    },
     {
       room: 'Ohh', preset: 'Olohuone', items: [{ w: 690, h: 2090, hinta: 82484 }, { w: 890, h: 2090, hinta: 93839 },
       { door: true, w: 1390, h: 2090, hinta: 746740, nimi: 'Parvekeovi, alumiini', laji: 'parvekeovi' }, { w: 690, h: 2090, hinta: 82484 }]
@@ -8477,7 +8485,10 @@ renderGlass29(); renderK210();
           });
         } else {
           n++;
-          RW.push({ id: 'ra' + (++rseq), room: g.room, no: n, base: baseCfg(x, ri), cfg: null, rajat: rajat, oprice: x.hinta || 0 });
+          RW.push({
+            id: 'ra' + (++rseq), room: g.room, no: n, nimi: x.nimi || null,
+            base: baseCfg(x, ri), cfg: null, rajat: rajat, oprice: x.hinta || 0
+          });
         }
       });
     });
@@ -8549,6 +8560,8 @@ renderGlass29(); renderK210();
     + '<p class="sm mu x-rabasen">Sisältyvät talokauppaan, et maksa niitä erikseen.</p>'
     + '<div class="sr x-rawin"><span></span><span class="num x-rawinp"></span></div>'
     + '<div class="sr x-rador"><span></span><span class="num x-radorp"></span></div>'
+    + '<div class="sr x-rakulu"><span>Kulut <span class="sm mu">[Kasken erittely]</span></span>'
+    + '<span class="num x-rakulup"></span></div>'
     + '<div class="sr x-rabase"><span class="b">Yhteensä</span><span class="num b x-rabasep"></span></div>'
     + '<details class="x-er x-rabd"><summary>Näytä talotehtaan valinnat aukoittain</summary><dl class="x-erl x-rabdl"></dl></details>'
     + '<div class="tot"><span class="sm b">Valitsemasi lisät</span><span class="v num x-raext"></span>'
@@ -8684,7 +8697,9 @@ renderGlass29(); renderK210();
     } else {
       var c = r.cfg || r.base;
       if (im && jakos[c.jako]) { im.setAttribute('src', jakos[c.jako].src); im.setAttribute('alt', rowAlt(c)); }
-      if (nm) nm.textContent = rowName(c);
+      /* Tarjouksen tuotetta ei aina voi rakentaa proton valinnoista. Silloin rivi
+         kertoo tarjouksen nimen, kunnes ostaja tekee oman valintansa. */
+      if (nm) nm.textContent = (r.nimi && !changed(r)) ? r.nimi : rowName(c);
       if (inf) inf.textContent = rowInfo(c);
     }
     if (nm && changed(r)) { var t = D.createElement('span'); t.className = 'tag'; t.textContent = 'Oma valinta'; nm.appendChild(t); }
@@ -8849,9 +8864,12 @@ renderGlass29(); renderK210();
        sarake kertoo mitä ostaja maksaa, ei mitä tuote maksaa. */
     var oW = sumOffer(false), oD = sumOffer(true);
     var wp = V.querySelector('.x-rawinp'), dp = V.querySelector('.x-radorp'), bp2 = V.querySelector('.x-rabasep');
+    var kp = V.querySelector('.x-rakulup'), ku = V.querySelector('.x-rakulu');
     if (wp) wp.textContent = eur(oW);
     if (dp) dp.textContent = eur(oD);
-    if (bp2) bp2.textContent = eur(oW + oD);
+    if (kp) kp.textContent = eur(KULUT);
+    if (ku) ku.hidden = !KULUT;
+    if (bp2) bp2.textContent = eur(oW + oD + KULUT);
     fillOffer(V.querySelector('.x-rabdl'));
 
     var T = extrasTotal(), pay = !T.ph && T.s > 0;
