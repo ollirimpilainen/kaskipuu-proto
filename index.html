@@ -1509,6 +1509,8 @@ ul.x-mlist > li{grid-column:1/-1;display:grid;grid-template-columns:subgrid;marg
 #v-ra-tarjous .x-ramuutos ul.x-mlist{display:grid;grid-template-columns:max-content minmax(0,1fr) auto;column-gap:12px;row-gap:2px;padding-left:0}
 #v-ra-tarjous .x-ramuutos ul.x-mlist > li{grid-column:1 / -1;grid-template-columns:subgrid;column-gap:12px;row-gap:0;margin:0}
 #v-ra-tarjous .x-ramuutos ul.x-mlist > li .num{grid-column:auto;text-align:right}
+/* Summat eivät rivity kesken luvun (massamuokkauksen muutoslaatikko). */
+.x-view aside .num, .x-view .lines .num { white-space:nowrap }
 /* Kierros 31: hi-fi koko polulle. Kierroksen 27 x-hifi-kerros laajennettu tuotesivulta
    kaikkiin näkymiin: Kasken fontit ja värit, typografinen hierarkia, tilat ja kosketusalueet.
    Tuotesivun omat säännöt (#v-tuote.x-hifi) ovat tarkempia ja voittavat, joten se pysyy ennallaan. */
@@ -1810,6 +1812,16 @@ body.x-tbon { background:var(--tb-sivu,#fff) }
 body.x-tbon .x-mbar { background:var(--tb-sivu,#fff);border-top-color:var(--tb-ink,#262626) }
 body.x-tbon .x-mbar .btn { background:var(--tb-ink,#262626);border-color:var(--tb-ink,#262626);color:#fff }
 
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
 /* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
    tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
    on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
@@ -8158,7 +8170,7 @@ var OPT27 = [
   { n: 'Värit', d: 'Valitse ulkoväri julkisivun mukaan ja sisäväri huoneen mukaan. Ulkopuolen alumiini ja sisäpuolen puuosat valitaan erikseen, joten ne voivat olla eri väriset. Ulkopuolelle on kuusi perusväriä ja koko RAL-kartta, puuosat maalataan tai kuultokäsitellään.', i: 'img/7739bb2ba425f01937a61abb5ad0883f.jpg', a: 'Kasken perusvärejä', p: ['Valkoinen sisältä ja ulkoa', 'Sisältyy'], pos: '50% 0%' },
   { n: 'Lasit', d: 'Näkösuojalasi päästää valon läpi mutta ei näkymää, esimerkiksi kylpyhuoneeseen. Auringonsuojalasi vähentää lämpöä aurinkoisella puolella. Turvalasi ei rikkoutuessaan putoa teräviksi sirpaleiksi.', i: IMG27.lasit, a: 'Ikkuna, jossa on kuvioitu näkösuojalasi', p: 'turva' },
   { n: 'Kaski Musta', d: 'Kun haluat ikkunan, joka on musta joka kohdasta. Pintojen lisäksi lasien väliset välilistat, silikonit ja kahva ovat mustia, joten mikään vaalea osa ei erotu tummasta karmista.', i: 'img/1c9fb352dd623ccdc93cf79685a5e264.jpg', a: 'Kaski Musta -ikkuna leikattuna', p: ['Musta toteutus', '[Kasken hinta]'] },
-  { n: 'Sälekaihtimet lasien välissä', d: 'Kaihdin on suojassa lasien välissä: se ei kerää pölyä eikä ole tiellä, kun peset ikkunaa. Valittavana perinteinen, integroitu tai kelaava, myös pimentävänä.', i: 'img/ac0e8e52b763aaff400207cec1bf74f1.jpg', a: 'Sälekaihdin lasien välissä', p: ['Sälekaihdin', '+180 €'] },
+  { n: 'Sälekaihtimet lasien välissä', d: 'Kaihdin on suojassa lasien välissä: se ei kerää pölyä eikä ole tiellä, kun peset ikkunaa. Valittavana perinteinen, integroitu tai kelaava, myös pimentävänä.', i: 'img/ac0e8e52b763aaff400207cec1bf74f1.jpg', a: 'Sälekaihdin lasien välissä', p: ['Sälekaihdin', 'alkaen +20,02 €'] },
   { n: 'Hyttyspuitteet', d: 'Kun tuuletat kesällä ikkuna auki, hyttyspuite pitää hyönteiset ulkona. Se kiinnitetään ikkunan ulkopuolelle, ja sen saa kaikkiin avattaviin MSEA-ikkunoihin.', i: 'img/673cc87b7f27f1e1206d00b2e5421efd.jpg', a: 'Koira hyttyspuitteen takana', p: ['Hyttyspuite', '[Kasken hinta]'], pos: '100% 50%' },
   { n: 'Venttiilit', d: 'Korvausilmaventtiili tuo raitista ulkoilmaa sisään, kun talossa on koneellinen poistoilmanvaihto. Kaski One-Way -tuloilmaventtiili lämmittää tulevan ilman.', i: 'img/991c392030f0a14e21d39588447e37fb.jpg', a: 'Tuloilmaventtiili ikkunan karmissa', p: ['Korvausilmaventtiili Biobe VS-40', '+116,80 €'] }
 ];
@@ -10289,7 +10301,8 @@ renderGlass29(); renderK210();
       });
       box.appendChild(dl);
     });
-    if (changed(r) && (!r.isDoor || oviMuut)) {
+    /* Sama huomautus toistui jokaisessa aukossa: lähetysnäkymä kertoo sen kerran listan lopussa. */
+    if (false && changed(r) && (!r.isDoor || oviMuut)) {
       var huom = D.createElement('p');
       huom.className = 'sm mu';
       huom.textContent = r.isDoor ? 'Kaski vahvistaa muutetun oven rakenteen ennen tilausta.' : 'Kaski vahvistaa muutetun lasirakenteen ennen tilausta.';
@@ -10331,6 +10344,13 @@ renderGlass29(); renderK210();
     b2.appendChild(tr); b2.appendChild(tx);
     return b2;
   }
+  function yhtHuom(box, muutetut) {
+    if (!tiedotPaalla || !muutetut.length) return;
+    var hp = D.createElement('p');
+    hp.className = 'sm mu x-yhthuom';
+    hp.textContent = 'Kaski vahvistaa muutettujen ikkunoiden lasirakenteen ja ovien rakenteen ennen tilausta.';
+    box.appendChild(hp);
+  }
   function fillYht(box) {
     if (!box) return;
     box.textContent = '';
@@ -10345,6 +10365,7 @@ renderGlass29(); renderK210();
       box.appendChild(h3);
     }
     muut.forEach(function (r) { box.appendChild(yhtAukko(r)); });
+    yhtHuom(box, muutetut);
   }
 
   function fillList(dl) {
