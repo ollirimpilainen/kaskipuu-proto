@@ -1361,6 +1361,16 @@ select.x-sel[data-pro="hela"] { width:100%;max-width:none }
 /* Värikortti: nimi on pääasia, koodi lisätieto. */
 .x-cnimi{font-weight:650}
 button.ccard .b{font-weight:400;color:var(--mu,#6b6b6b)}
+
+/* Tarkista ja lähetä: yhteenveto ja toiminto oikealle (sääntö 19), ja summa
+   omalle rivilleen, ettei "Maksat nyt" ja luku ole kiinni toisissaan. */
+#v-ra-laheta .ysum{background:var(--tb-sivu,#fff)}
+#v-ra-laheta .x-raltot{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+#v-ra-laheta .x-ralok{margin-top:20px}
+#v-ra-laheta .lay{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+@media (max-width:980px){
+  #v-ra-laheta .lay{grid-template-columns:minmax(0,1fr)}
+}
 /* Kierros 31: hi-fi koko polulle. Kierroksen 27 x-hifi-kerros laajennettu tuotesivulta
    kaikkiin näkymiin: Kasken fontit ja värit, typografinen hierarkia, tilat ja kosketusalueet.
    Tuotesivun omat säännöt (#v-tuote.x-hifi) ovat tarkempia ja voittavat, joten se pysyy ennallaan. */
@@ -8652,12 +8662,14 @@ renderGlass29(); renderK210();
     + '</div></aside></div></main>');
 
   var VL = shell('ra-laheta', 'ra-laheta',
-    '<main class="c" style="padding-top:40px;padding-bottom:96px">'
-    + '<section class="plan" aria-labelledby="ral-h" style="max-width:720px">'
+    '<main class="c" style="padding-top:40px;padding-bottom:96px"><div class="lay">'
+    + '<section class="plan" aria-labelledby="ral-h">'
     + '<div class="hh"><h1 id="ral-h">Tarkista ja lähetä</h1></div>'
     + '<p class="sm"><a class="lk" href="#ra-tarjous">Takaisin talosi valintoihin</a></p>'
     + '<p class="x-ralsum"></p>'
     + '<dl class="x-erl x-rallist"></dl>'
+    + '</section>'
+    + '<aside class="ysum" aria-labelledby="ral-yh"><h2 id="ral-yh" class="ysum-h">Yhteenveto</h2><div class="ysum-b">'
     + '<div class="tot x-raltot"><span class="sm b">Maksat nyt</span><span class="v num x-ralamt"></span>'
     + '<span class="sm">Sis. alv. Talotehtaan valinnat sisältyvät talokauppaan.</span></div>'
     + '<label class="x-ralok"><input type="checkbox">'
@@ -8665,7 +8677,7 @@ renderGlass29(); renderK210();
     + '<p style="margin-top:24px"><a class="btn x-pri x-ralgo" href="#ra-vahvistus" role="button"'
     + ' aria-describedby="ra-lwhy">Lähetä valinnat</a></p>'
     + '<p class="sm mu x-ralwhy" id="ra-lwhy">Merkitse ensin, että olet käynyt valinnat läpi.</p>'
-    + '</section></main>');
+    + '</div></aside></div></main>');
 
   var VC = shell('ra-vahvistus', 'ra-vahvistus',
     '<main class="c" style="padding-top:40px;padding-bottom:96px">'
