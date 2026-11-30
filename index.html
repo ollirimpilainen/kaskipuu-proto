@@ -1856,6 +1856,71 @@ body.x-tbon .x-mbar .btn { background:var(--tb-ink,#262626);border-color:var(--t
   .x-opt38 { margin-left:0 }
   .x-bc38 { grid-template-columns:1fr }
 }
+/* Kierros 39: osien mitat ja saranat jaon alla, esikatselun piirros, oven kätisyys, levike ja pariovi, näkösuojan pintanäyte. */
+.x-j39 { margin-top:24px;display:flex;flex-direction:column;gap:20px;max-width:640px }
+.x-j39[hidden], .x-j39 [hidden] { display:none !important }
+.x-j39w, .x-j39k { display:flex;flex-direction:column;gap:8px;align-items:flex-start }
+.x-j39h, .x-j39kh { margin:0 }
+.x-j39 .seg { width:100%;max-width:520px }
+.x-j39n, .x-j39kt { margin:0;max-width:60ch }
+.x-j39f { display:flex;flex-direction:column;gap:16px;width:100% }
+.x-j39g { border:0;margin:0;padding:0;min-width:0 }
+.x-j39g legend { padding:0;margin:0 0 8px }
+.x-j39r { display:flex;flex-wrap:wrap;gap:12px }
+.x-j39i { display:flex;flex-direction:column;gap:4px }
+.x-j39u { display:inline-flex;align-items:center;gap:6px }
+.x-j39u .x-in { width:104px;max-width:104px;text-align:right;font-variant-numeric:tabular-nums }
+.x-j39u .x-in[aria-invalid="true"] { border-color:#b4232a }
+.x-j39st { margin:8px 0 0 }
+.x-j39d { width:100% }
+.x-j39kb { display:flex;flex-direction:column;gap:12px;margin-top:8px }
+.x-j39fig { margin:0 }
+.x-j39fig img { display:block;max-height:110px;width:auto;height:auto }
+.x-j39ko { margin:0;max-width:60ch }
+.x-j39rows { display:flex;flex-direction:column;gap:16px }
+.x-j39rows .hrow { display:flex;flex-direction:column;gap:6px }
+.x-j39rows .hrow > p { margin:0 }
+.x-j39rows .hgrid, .x-dk39g { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:640px }
+.x-dk39g { grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px }
+/* Kortin teksti vasemmalla, kuvake pienenä oikealla */
+.x-j39rows .hc, .x-dk39g .hc { display:grid !important;grid-template-columns:minmax(0,1fr) auto;align-items:center;justify-items:start;text-align:left;gap:4px 8px;padding:10px 10px 10px 12px }
+.x-j39rows .hc > svg, .x-dk39g .hc > svg { grid-column:2;grid-row:1 / span 2 }
+.x-j39rows .hc > span, .x-dk39g .hc > span { grid-column:1 }
+.x-dkc .xs { line-height:1.3 }
+.x-prosec .x-sar { display:none !important }
+.x-pv39w { position:absolute;display:block;pointer-events:none;line-height:0 }
+.x-pv39w svg { display:block;width:100%;height:100% }
+/* Näkösuojan kuvio: pintanäyte vaihtoehdon vasemmalla */
+.x-nk label.rad.x-rad39 { grid-template-columns:24px 56px minmax(0,1fr) auto;align-items:center;column-gap:12px }
+.x-nk label.rad.x-rad39 > .num { justify-self:end }
+.x-sw39w { flex:none;line-height:0 }
+.x-sw39w svg { display:block;border-radius:6px }
+/* Levike tai pariovi: kolme korttia rinnakkain, alavalinnat valitun kortin alla */
+.x-lev .pair.x-pair3 { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.x-lev .pair .pc[hidden] { display:none }
+.x-lv39b, .x-pa39b { display:flex;flex-direction:column;gap:16px;margin-top:8px }
+.x-lv39q { display:flex;flex-direction:column;gap:6px }
+.x-lv39q > p { margin:0 }
+.x-lv39q .x-chips { display:flex;flex-wrap:wrap;gap:8px }
+.x-lg39 { display:inline-flex;align-items:center;gap:8px }
+.x-lg39 svg { flex:none }
+.x-lm39g { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px }
+.x-lm39 { display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:8px;border:1.5px solid var(--ln2, #c9ccce);border-radius:6px;background:var(--bg, #fff);font:inherit;font-size:13px;color:inherit;cursor:pointer;text-align:left;min-height:44px }
+.x-lm39[aria-pressed="true"] { border:2.5px solid var(--act, #111010);padding:7px;background:var(--tint, #f3f3f3) }
+.x-lm39i { display:flex;align-items:center;justify-content:center;width:100%;height:72px;background:var(--sf, #f2f2f2);font-size:11px;color:var(--mu, #5f6368) }
+.x-lm39x { margin-top:8px }
+.x-pa39w { max-width:220px }
+.x-pa39w[hidden], .x-pa39h[hidden] { display:none }
+.x-pa39n { margin:8px 0 0 }
+@media (max-width: 767px) {
+  .x-lev .pair.x-pair3 { grid-template-columns:minmax(0,1fr) }
+  .x-lm39g { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .x-j39rows .hgrid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .x-dk39g { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+aside dl.sum dd.x-s39h, aside dl.sum dd.x-s39m, aside dl.sum dd.x-s39d { white-space:normal !important;min-width:0;overflow-wrap:anywhere }
+.x-lev .pair.x-pair3 > .pc-sub { grid-column:1 / -1 }
+aside dl.sum .x-off39 { display:none !important }
 
 /* mobiili */
 .x-mbar { display:none }
@@ -11562,6 +11627,610 @@ var _re38 = renderEdit; renderEdit = function () {
   _re38.apply(this, arguments);
   if (mSs38 && E) $$('input', mSs38).forEach(function (i) { i.checked = i.value === (E.ss38 || 'sarana'); });
 };
+/* Kierros 39: kätisyys aukoittain, välikarmien paikat, levike ja pariovi, oven kätisyys, näkösuojan pintanäyte (30.11.2026).
+   Lähde Kasken stagingin konfiguraattori: steps/WindowTypeHandedness.tsx (kätisyys aukoittain, sisältä katsoen),
+   Välikarmit-luokka (tasajako tai paikat millimetreinä, 250-2500 mm), Malli.Structures.Handness (oletussaranat),
+   steps/DoorDimensions.tsx ja DoorLevike.tsx (kätisyys ulkoa katsoen, Pariovi/Levike, Leviketyyppi, Sijoitus,
+   levikkeen malli ja lasin tyyli, värit seuraavat ovea) sekä inputs/handednessIllustrations.tsx,
+   doorCompanionIllustrations.tsx ja glassStyleIllustrations.tsx (kuvakkeet). Uusi logiikka on koukkuina
+   aiempien kierrosten funktioihin, ei niiden tekstien korvauksina. */
+(function () {
+  if (typeof draft === 'undefined') return;
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function setTxt(el, t) { if (el && el.textContent !== t) el.textContent = t; }
+  function fmtMm(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  function listFi(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' ja ' + a[a.length - 1]; }
+
+  /* ---------- Kuvakkeet stagingin piirroksista ---------- */
+  var INK = '#111010', PAPER = '#fdfdfd', OPEN = '#efefef', GLASS = '#e9edee', HINGE = '#6b7079';
+  function sashSvg(dir, w) {
+    var side = dir === 'V' || dir === 'O', tr = { V: '', O: 'translate(96 0) scale(-1 1)', Y: '', A: 'translate(0 112) scale(1 -1)' }[dir];
+    var sash = side
+      ? '<polygon points="18,18 61,8 61,104 18,94" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/><polygon points="24,22 55,15 55,97 24,90" fill="' + GLASS + '" stroke="' + INK + '" stroke-width="1.5" stroke-linejoin="round"/><rect x="14" y="26" width="8" height="12" rx="2" fill="' + HINGE + '"/><rect x="14" y="74" width="8" height="12" rx="2" fill="' + HINGE + '"/><rect x="57.5" y="49" width="4" height="14" rx="2" fill="' + INK + '"/>'
+      : '<polygon points="18,18 78,18 88,61 8,61" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/><polygon points="24,24 72,24 79,55 17,55" fill="' + GLASS + '" stroke="' + INK + '" stroke-width="1.5" stroke-linejoin="round"/><rect x="28" y="14" width="12" height="8" rx="2" fill="' + HINGE + '"/><rect x="56" y="14" width="12" height="8" rx="2" fill="' + HINGE + '"/><rect x="41" y="57.5" width="14" height="4" rx="2" fill="' + INK + '"/>';
+    return '<svg viewBox="0 0 96 112" width="' + (w || 40) + '" height="' + Math.round((w || 40) * 112 / 96) + '" aria-hidden="true"><rect x="6" y="6" width="84" height="100" rx="3" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="3"/><rect x="18" y="18" width="60" height="76" fill="' + OPEN + '" stroke="' + INK + '" stroke-width="2"/><g transform="' + tr + '">' + sash + '</g></svg>';
+  }
+  function doorLeafSvg(dir, w) {
+    var tr = dir === 'O' ? 'translate(96 0) scale(-1 1)' : '';
+    return '<svg viewBox="0 0 96 112" width="' + (w || 40) + '" height="' + Math.round((w || 40) * 112 / 96) + '" aria-hidden="true"><rect x="6" y="6" width="84" height="100" rx="3" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="3"/><rect x="18" y="14" width="60" height="84" fill="' + OPEN + '" stroke="' + INK + '" stroke-width="2"/><g transform="' + tr + '"><polygon points="18,14 61,5 61,107 18,98" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/><polygon points="24,19 55,12 55,42 24,49" fill="' + GLASS + '" stroke="' + INK + '" stroke-width="1.5" stroke-linejoin="round"/><rect x="14" y="24" width="8" height="12" rx="2" fill="' + HINGE + '"/><rect x="14" y="78" width="8" height="12" rx="2" fill="' + HINGE + '"/><rect x="56.5" y="56" width="4" height="14" rx="2" fill="' + INK + '"/></g></svg>';
+  }
+  function leaf(x, w, hs) {
+    var px = x + Math.round((w - 22) / 2), hx = hs === 'r' ? x + w - 9 : x + 5;
+    return '<rect x="' + x + '" y="16" width="' + w + '" height="80" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="2.5"/><rect x="' + px + '" y="24" width="22" height="26" fill="' + GLASS + '" stroke="' + INK + '" stroke-width="1.5"/><rect x="' + hx + '" y="52" width="4" height="13" rx="2" fill="' + INK + '"/>';
+  }
+  var PARI_SVG = '<svg viewBox="0 0 128 112" width="100%" height="100%" aria-hidden="true"><rect x="6" y="6" width="116" height="100" rx="3" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="3"/>' + leaf(16, 47, 'r') + leaf(65, 47, 'l') + '</svg>';
+  /* Lasin pintanäytteet (stagingin GlassStyleIllustration): Crepi karkea epäsäännöllinen pistepinta, Satiini tasainen huurre */
+  var CREPI = [[38.1, 28.4, 2.6], [24.1, 50.0, 2.1], [23.2, 48.4, 1.5], [44.3, 23.9, 1.6], [43.8, 66.3, 1.6], [32.5, 55.1, 3.1], [52.3, 42.2, 3.2], [22.6, 68.1, 1.9],
+    [28.1, 26.6, 2.0], [65.7, 30.1, 2.4], [55.8, 40.9, 2.4], [23.5, 23.3, 1.8], [58.1, 43.9, 2.0], [52.8, 45.4, 1.9], [64.5, 59.1, 1.8], [52.2, 49.4, 3.0],
+    [60.8, 36.1, 3.2], [26.6, 43.4, 2.8], [28.5, 47.4, 1.5], [57.4, 62.8, 2.4], [69.0, 37.6, 2.7], [53.3, 52.5, 2.2], [67.0, 72.9, 2.3], [57.2, 23.4, 2.7],
+    [56.2, 75.6, 2.9], [35.9, 41.6, 2.6], [21.3, 45.9, 1.7], [26.6, 23.3, 2.8], [27.2, 33.9, 2.1], [68.8, 24.5, 2.2], [50.8, 69.5, 2.9], [68.4, 35.6, 2.1],
+    [40.1, 69.5, 3.1], [28.5, 29.9, 1.8], [33.1, 47.2, 2.5], [34.7, 20.2, 2.2], [40.7, 51.7, 3.1], [58.7, 48.9, 2.5], [57.9, 23.0, 3.0], [63.7, 69.0, 2.8],
+    [42.0, 42.3, 1.6], [55.5, 23.5, 1.5], [31.7, 29.1, 2.0], [22.9, 20.0, 1.7], [25.7, 40.4, 1.4], [69.0, 54.4, 1.7]];
+  function glassKind(n) { n = String(n || '').toLowerCase(); return /crepi/.test(n) ? 'crepi' : /satiini|etsattu/.test(n) ? 'satiini' : /kirkas/.test(n) ? 'kirkas' : /cotswold/.test(n) ? 'cotswold' : ''; }
+  function swatchBody(kind) {
+    var o = '';
+    if (kind === 'crepi') CREPI.forEach(function (d) { o += '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="' + d[2] + '" fill="' + INK + '" opacity="0.3"/>'; });
+    else if (kind === 'satiini') { o += '<rect x="14" y="14" width="68" height="68" rx="6" fill="#fff" opacity="0.45"/>'; for (var x = 20; x <= 76; x += 6) for (var y = 20; y <= 76; y += 6) o += '<circle cx="' + x + '" cy="' + y + '" r="1.1" fill="' + INK + '" opacity="0.28"/>'; }
+    else if (kind === 'kirkas') o += '<line x1="30" y1="70" x2="66" y2="26" stroke="#fff" stroke-width="7" opacity="0.9"/><line x1="44" y1="74" x2="74" y2="38" stroke="#fff" stroke-width="4" opacity="0.9"/>';
+    else if (kind === 'cotswold') for (var k = 22; k <= 76; k += 9) o += '<path d="M' + k + ',16 q4,10 0,20 q-4,10 0,20 q4,10 0,24" fill="none" stroke="' + INK + '" stroke-width="2" opacity="0.4"/>';
+    return o;
+  }
+  function swatchSvg(kind, size, alt) {
+    var a = alt ? ' role="img" aria-label="' + esc(alt) + '"' : ' aria-hidden="true"';
+    return '<svg class="x-sw39" viewBox="14 14 68 68" width="' + size + '" height="' + size + '"' + a + '>' + (alt ? '<title>' + esc(alt) + '</title>' : '')
+      + '<rect x="14" y="14" width="68" height="68" rx="6" fill="' + GLASS + '"/>' + swatchBody(kind) + '<rect x="15.25" y="15.25" width="65.5" height="65.5" rx="5" fill="none" stroke="' + INK + '" stroke-width="2.5"/></svg>';
+  }
+
+  /* ---------- Ikkuna: jakojen rakenne, oletussaranat ja välikarmit ---------- */
+  /* Osien numerot kuten jaon kuvassa. Puu: lehti = osan numero, haara = { d: 'h' sarakkeet vasemmalta | 'v' rivit ylhäältä, k: välikarmiryhmä }.
+     Oletussaranat Kasken mallin Structures.Handness-arvoista: V vasen, O oikea, Y ylä, A ala. Kolmas arvo: kapeamman osan
+     indeksi (Kasken vakio 400 mm välikarmin keskelle) tai -1, kun kortti on itse tasajako. */
+  function sp(d, k) { return { d: d, k: k, c: Array.prototype.slice.call(arguments, 2) }; }
+  var L39 = {
+    'Yksi osa': [1, 'V'],
+    'Kaksi osaa rinnakkain, kapeampi oikealla': [sp('h', 'Op', 1, 2), 'VO', 1],
+    'Kaksi osaa päällekkäin': [sp('v', 'V', 2, 1), 'VV'],
+    'Kaksi osaa rinnakkain, yhtä leveät': [sp('h', 'P', 1, 2), 'VO', -1],
+    'Kolme osaa rinnakkain': [sp('h', 'E', 1, 2, 3), 'VOO'],
+    'Kaksi osaa rinnakkain, kapeampi vasemmalla': [sp('h', 'Vp', 1, 2), 'VO', 0],
+    'Kaksi alhaalla, yksi leveä ylhäällä': [sp('v', 'V', 3, sp('h', 'P', 1, 2)), 'VOA'],
+    'Vasemmalla kaksi päällekkäin, oikealla korkea': [sp('h', 'P', sp('v', 'V', 3, 1), 2), 'VOV'],
+    'Kolme päällekkäin': [sp('v', 'S', 3, 2, 1), 'VVV'],
+    'Alhaalla leveä, ylhäällä kaksi': [sp('v', 'V', sp('h', 'P', 2, 3), 1), 'VVO'],
+    'Vasemmalla korkea, oikealla kaksi päällekkäin': [sp('h', 'P', 1, sp('v', 'V', 3, 2)), 'VOO'],
+    'Kolme alhaalla, yksi leveä ylhäällä': [sp('v', 'V', 4, sp('h', 'E', 1, 2, 3)), 'VOOA'],
+    'Neljä osaa, kaksi kertaa kaksi': [sp('v', 'V', sp('h', 'P', 3, 4), sp('h', 'P', 1, 2)), 'VOVO'],
+    'Korkea, kaksi päällekkäin, korkea': [sp('h', 'E', 1, sp('v', 'V', 3, 2), 4), 'VOOO'],
+    'Neljä päällekkäin': [sp('v', 'R', 4, 3, 2, 1), 'VVVV'],
+    'Kaksi päällekkäin, korkea, korkea': [sp('h', 'E', sp('v', 'V', 2, 1), 3, 4), 'VVOO'],
+    'Alhaalla leveä, ylhäällä kolme': [sp('v', 'V', sp('h', 'E', 2, 3, 4), 1), 'VVOO'],
+    'Korkea, korkea, kaksi päällekkäin': [sp('h', 'E', 1, 2, sp('v', 'V', 4, 3)), 'VVOO'],
+    'Kaksi leveää päällekkäin, ylhäällä kaksi': [sp('v', 'S', sp('h', 'P', 3, 4), 2, 1), 'VVVO']
+  };
+  var HW = { V: 'vasemmalla', O: 'oikealla', Y: 'yläreunassa', A: 'alareunassa' };
+  var HN = { V: 'Vasen', O: 'Oikea', Y: 'Ylä', A: 'Ala' };
+  var MINP = 250;
+  function specOf(c) { var j = jakos[c && c.jako]; return (j && L39[j.name]) || [1, 'V']; }
+  function isOpen(c) { return c.type === refType; }
+  function leaves(t) { return typeof t === 'number' ? [t] : t.c.reduce(function (a, x) { return a.concat(leaves(x)); }, []); }
+  function groupsOf(tree) {
+    var out = [], by = {};
+    (function walk(t) {
+      if (typeof t === 'number') return;
+      var g = by[t.k];
+      if (!g) { g = by[t.k] = { k: t.k, d: t.d, n: t.c.length, panes: t.c.map(function () { return []; }) }; out.push(g); }
+      t.c.forEach(function (x, i) { g.panes[i] = g.panes[i].concat(leaves(x)); });
+      t.c.forEach(walk);
+    })(tree);
+    out.forEach(function (g) { g.panes = g.panes.map(function (p) { return p.slice().sort(function (a, b) { return a - b; }); }); });
+    return out;
+  }
+  function ensure(c) {
+    if (!c) return null;
+    var s = specOf(c);
+    if (!c.j39 || c.j39.j !== c.jako || !c.j39.h || c.j39.h.length !== s[1].length) c.j39 = { j: c.jako, m: 0, s: {}, h: s[1] };
+    return c.j39;
+  }
+  function winMm(c) { var k = c.exact ? 1 : 10; return { w: Math.round((num(c.w) || 0) * k), h: Math.round((num(c.h) || 0) * k) }; }
+  function eqSplit(total, n) { var b = Math.floor(total / n), out = []; for (var i = 0; i < n; i++) out.push(b); out[n - 1] = total - b * (n - 1); return out; }
+  function baseSizes(c, g, total) {
+    var s = specOf(c);
+    if (g.n === 2 && (s[2] === 0 || s[2] === 1) && total >= 2 * MINP) {
+      var nar = Math.min(400, Math.floor(total / 2)), o = [total - nar, total - nar]; o[s[2]] = nar; return o;
+    }
+    return eqSplit(total, g.n);
+  }
+  function sizesOf(c, g) {
+    var st = ensure(c), mm = winMm(c), total = g.d === 'h' ? mm.w : mm.h, a = st.m && st.s[g.k];
+    if (a && a.length === g.n) return a.slice();
+    return baseSizes(c, g, total);
+  }
+  function groupCheck(c, g) {
+    var mm = winMm(c), total = g.d === 'h' ? mm.w : mm.h, a = sizesOf(c, g), sum = 0, bad = -1;
+    a.forEach(function (v, i) { sum += v || 0; if (bad < 0 && !(v >= MINP)) bad = i; });
+    return { total: total, sum: sum, a: a, bad: bad, ok: sum === total && bad < 0 };
+  }
+  function splitOk(c) {
+    if (!c) return true; var st = ensure(c); if (!st.m) return true;
+    return groupsOf(specOf(c)[0]).every(function (g) { return groupCheck(c, g).ok; });
+  }
+  function paneLabel(p) { return p.length === 1 ? 'Osa ' + p[0] : 'Osat ' + listFi(p.map(String)); }
+  function hingeIsDefault(c) { var st = ensure(c); return st.h === specOf(c)[1]; }
+  function hingeLong(c) {
+    var st = ensure(c), h = st.h;
+    if (h.length === 1) return 'Saranat ' + HW[h] + ', kun katsot ikkunaa sisältä.';
+    return 'Saranat sisältä katsoen: ' + h.split('').map(function (x, i) { return 'osa ' + (i + 1) + ' ' + HW[x]; }).join(', ') + '.';
+  }
+  function hingeShort(c) {
+    var h = ensure(c).h;
+    return h.length === 1 ? HW[h] : h.split('').map(function (x, i) { return (i + 1) + ' ' + HW[x]; }).join(' / ');
+  }
+  function hingeCell(c) {
+    var h = ensure(c).h;
+    return h.length === 1 ? HN[h] : h.split('').map(function (x, i) { return (i + 1) + ' ' + HN[x].toLowerCase(); }).join(', ');
+  }
+  function sizesText(c) {
+    var gs = groupsOf(specOf(c)[0]);
+    var parts = gs.map(function (g) { return (g.d === 'h' ? 'leveydet ' : 'korkeudet ') + sizesOf(c, g).map(fmtMm).join(' + ') + ' mm'; });
+    return listFi(parts);
+  }
+  function omatLabel(gs) {
+    var h = gs.some(function (g) { return g.d === 'h'; }), v = gs.some(function (g) { return g.d === 'v'; });
+    return h && v ? 'Omat leveydet ja korkeudet' : (v ? 'Omat korkeudet' : 'Omat leveydet');
+  }
+
+  /* ---------- Esikatselupiirros: osien koot, saranat ja näkösuojan pinta ---------- */
+  var pvSeq = 0;
+  function layout(t, x, y, w, h, c, out) {
+    if (typeof t === 'number') { out.push({ n: t, x: x, y: y, w: w, h: h }); return; }
+    var g = null; groupsOf(t).forEach(function (q) { if (q.k === t.k) g = q; });
+    var a = sizesOf(c, g || { k: t.k, d: t.d, n: t.c.length }), tot = a.reduce(function (s, v) { return s + Math.max(0, v || 0); }, 0) || 1;
+    var pos = 0;
+    t.c.forEach(function (ch, i) {
+      var f = Math.max(0, a[i] || 0) / tot;
+      if (t.d === 'h') layout(ch, x + pos * w, y, w * f, h, c, out); else layout(ch, x, y + pos * h, w, h * f, c, out);
+      pos += f;
+    });
+  }
+  function nkKind(c) {
+    if (typeof iN === 'undefined' || iN < 0 || !c.sel || !(c.sel[iN] > 0)) return '';
+    return c.nk ? 'satiini' : 'crepi';
+  }
+  function previewSvg(c, bw, bh) {
+    var id = 'x39p' + (++pvSeq), f = Math.max(3, Math.round(Math.min(bw, bh) * 0.04)), gap = Math.max(2, Math.round(f * 0.8));
+    var rects = []; layout(specOf(c)[0], f, f, bw - 2 * f, bh - 2 * f, c, rects);
+    var st = ensure(c), open = isOpen(c), nk = nkKind(c);
+    var o = '<svg class="x-pv39" xmlns="' + SVGNS + '" viewBox="0 0 ' + bw + ' ' + bh + '" width="' + bw + '" height="' + bh + '" aria-hidden="true" focusable="false"><defs>'
+      + '<linearGradient id="' + id + 'g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d7e7ef"/><stop offset="1" stop-color="#f6fafc"/></linearGradient>';
+    if (nk === 'crepi') o += '<pattern id="' + id + 'n" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="#fff" opacity="0.35"/>' + CREPI.map(function (d) { return '<circle cx="' + ((d[0] - 18) * 0.5).toFixed(1) + '" cy="' + ((d[1] - 18) * 0.5).toFixed(1) + '" r="' + (d[2] * 0.42).toFixed(2) + '" fill="#5d6a70" opacity="0.26"/>'; }).join('') + '</pattern>';
+    if (nk === 'satiini') o += '<pattern id="' + id + 'n" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#fff" opacity="0.6"/><circle cx="2" cy="2" r="0.6" fill="#5d6a70" opacity="0.25"/></pattern>';
+    o += '</defs><rect x="0.75" y="0.75" width="' + (bw - 1.5) + '" height="' + (bh - 1.5) + '" fill="#fff" stroke="#8b9399" stroke-width="1.5"/>';
+    rects.forEach(function (r) {
+      var x = r.x + gap / 2, y = r.y + gap / 2, w = Math.max(4, r.w - gap), h = Math.max(4, r.h - gap);
+      o += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="url(#' + id + 'g)" stroke="#8b9399" stroke-width="1"/>';
+      if (nk) o += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="url(#' + id + 'n)"/>';
+      if (rects.length > 1) o += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (y + h / 2 + 4).toFixed(1) + '" text-anchor="middle" font-size="' + Math.max(10, Math.min(13, Math.round(Math.min(w, h) / 4))) + '" fill="#2b3135" font-family="inherit">' + r.n + '</text>';
+      if (!open) return;
+      var d = st.h.charAt(r.n - 1) || 'V', hl = Math.max(5, Math.round(Math.min(w, h) * 0.12)), ht = 3;
+      if (d === 'V' || d === 'O') {
+        var hx = d === 'V' ? x - 1 : x + w - ht + 1, kx = d === 'V' ? x + w - 6 : x + 3;
+        o += '<rect x="' + hx.toFixed(1) + '" y="' + (y + h * 0.14).toFixed(1) + '" width="' + ht + '" height="' + hl + '" rx="1" fill="#4a5258"/><rect x="' + hx.toFixed(1) + '" y="' + (y + h * 0.86 - hl).toFixed(1) + '" width="' + ht + '" height="' + hl + '" rx="1" fill="#4a5258"/>';
+        o += '<rect x="' + kx.toFixed(1) + '" y="' + (y + h / 2 - hl / 2).toFixed(1) + '" width="3" height="' + hl + '" rx="1.5" fill="#111010"/>';
+      } else {
+        var hy = d === 'Y' ? y - 1 : y + h - ht + 1, ky = d === 'Y' ? y + h - 6 : y + 3;
+        o += '<rect x="' + (x + w * 0.14).toFixed(1) + '" y="' + hy.toFixed(1) + '" width="' + hl + '" height="' + ht + '" rx="1" fill="#4a5258"/><rect x="' + (x + w * 0.86 - hl).toFixed(1) + '" y="' + hy.toFixed(1) + '" width="' + hl + '" height="' + ht + '" rx="1" fill="#4a5258"/>';
+        o += '<rect x="' + (x + w / 2 - hl / 2).toFixed(1) + '" y="' + ky.toFixed(1) + '" width="' + hl + '" height="3" rx="1.5" fill="#111010"/>';
+      }
+    });
+    return o + '</svg>';
+  }
+  function paintPreview() {
+    if (!draft) return;
+    [WR, WO, WL].forEach(function (v) {
+      if (!v || v.hidden) return;
+      $$('aside .pvw img', v).forEach(function (img) {
+        var bw = img.offsetWidth, bh = img.offsetHeight; if (!bw || !bh) return;
+        var pv = img.parentNode; if (getComputedStyle(pv).position === 'static') pv.style.position = 'relative';
+        var holder = pv.querySelector('.x-pv39w');
+        if (!holder) { holder = D.createElement('span'); holder.className = 'x-pv39w'; holder.setAttribute('aria-hidden', 'true'); pv.insertBefore(holder, img); }
+        holder.style.left = img.offsetLeft + 'px'; holder.style.top = img.offsetTop + 'px'; holder.style.width = bw + 'px'; holder.style.height = bh + 'px';
+        var key = [draft.jako, draft.type, JSON.stringify(ensure(draft)), draft.w, draft.h, draft.exact ? 1 : 0, nkKind(draft), bw, bh].join('|');
+        if (holder.getAttribute('data-k') !== key) { holder.innerHTML = previewSvg(draft, bw, bh); holder.setAttribute('data-k', key); }
+        var alt = img.getAttribute('alt') || '', add = isOpen(draft) ? '. ' + hingeLong(draft) : '';
+        var base = alt.replace(/\. Saranat .*$/, '');
+        if (alt !== base + add) img.setAttribute('alt', base + add);
+      });
+    });
+  }
+  window.addEventListener('resize', function () { setTimeout(paintPreview, 60); });
+
+  /* ---------- Rakenne: osien leveydet ja saranat valitun jaon alla ---------- */
+  var jSec = WR ? WR.querySelector('section[aria-labelledby="s-jak"]') : null, jBox = null;
+  if (jSec && jSec.querySelector('.s12')) {
+    jBox = D.createElement('div'); jBox.className = 'x-j39';
+    jBox.innerHTML = '<div class="x-j39w"><p class="b x-j39h" id="x-j39h">Osien leveydet</p>'
+      + '<div class="seg x-j39seg" role="radiogroup" aria-labelledby="x-j39h"><button type="button" class="chip" data-j39m="0" role="radio"></button><button type="button" class="chip" data-j39m="1" role="radio"></button></div>'
+      + '<p class="sm mu x-j39n"></p><div class="x-j39f" hidden></div></div>'
+      + '<div class="x-j39k"><p class="b x-j39kh" id="x-j39kh">Saranat</p><p class="sm x-j39kt"></p>'
+      + '<details class="vp x-j39d"><summary>Vaihda saranoiden puolta</summary><div class="x-j39kb">'
+      + '<figure class="x-j39fig"><img src="img/a876eae7d0a6275b73017bb4fe809b63.jpg" alt="Kasken kuva: vasenkätinen ja oikeakätinen ikkuna sisältä katsottuna" width="122" height="110"></figure>'
+      + '<p class="sm mu x-j39ko">Kätisyys katsotaan sisältä, koska ikkuna aukeaa sisäänpäin. Oikeakätisessä ikkunassa saranat ovat oikealla, ja ikkuna avataan oikealla kädellä. Ylä- tai alasaranoitu osa kääntyy auki ylä- tai alareunastaan.</p>'
+      + '<div class="x-j39rows"></div></div></details></div>';
+    jSec.querySelector('.s12').appendChild(jBox);
+    jBox.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || !jBox.contains(b) || !draft) return;
+      var st = ensure(draft);
+      if (b.hasAttribute('data-j39m')) {
+        var m = +b.getAttribute('data-j39m');
+        if (m && !st.m) groupsOf(specOf(draft)[0]).forEach(function (g) { st.s[g.k] = sizesOf(draft, g); });
+        st.m = m; e.stopPropagation(); render(); return;
+      }
+      if (b.hasAttribute('data-j39p')) {
+        var p = +b.getAttribute('data-j39p'), v = b.getAttribute('data-j39v');
+        st.h = st.h.slice(0, p - 1) + v + st.h.slice(p); e.stopPropagation(); render();
+      }
+    });
+    jBox.addEventListener('input', function (e) {
+      var i = e.target; if (!i.hasAttribute || !i.hasAttribute('data-j39k') || !draft) return;
+      e.stopPropagation();
+      var st = ensure(draft), k = i.getAttribute('data-j39k'), ix = +i.getAttribute('data-j39i');
+      if (!st.s[k]) { groupsOf(specOf(draft)[0]).forEach(function (g) { if (g.k === k) st.s[k] = sizesOf(draft, g); }); }
+      var n = parseInt(String(i.value).replace(/\D/g, ''), 10);
+      st.s[k][ix] = isNaN(n) ? 0 : n;
+      render();
+    });
+    jBox.addEventListener('change', function (e) { if (e.target.hasAttribute && e.target.hasAttribute('data-j39k')) e.stopPropagation(); });
+  }
+  function renderJ39() {
+    if (!jBox || !draft) return;
+    var c = draft, s = specOf(c), st = ensure(c), gs = groupsOf(s[0]), multi = s[1].length > 1, open = isOpen(c);
+    var w = jBox.querySelector('.x-j39w'), fixedEq = s[2] === -1, nar = s[2] === 0 || s[2] === 1;
+    w.hidden = !multi || fixedEq;
+    jBox.hidden = (!multi || fixedEq) && !open;
+    var lbl = gs.length && gs.every(function (g) { return g.d === 'v'; }) ? 'Osien korkeudet' : (gs.some(function (g) { return g.d === 'v'; }) ? 'Osien leveydet ja korkeudet' : 'Osien leveydet');
+    setTxt(jBox.querySelector('.x-j39h'), lbl);
+    var bs = $$('[data-j39m]', jBox);
+    setTxt(bs[0], nar ? 'Vakioleveys' : 'Jako tasan'); setTxt(bs[1], omatLabel(gs));
+    bs.forEach(function (b, i) { var on = (st.m ? 1 : 0) === i; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
+    var note = st.m ? 'Mittaa karmin ulkoreunasta välikarmin keskelle ja välikarmista seuraavaan keskeltä keskelle. Osat yhteensä ovat ikkunan leveys tai korkeus.'
+      : (nar ? 'Kapeampi osa on 400 mm leveä välikarmin keskelle mitattuna. Se on Kasken vakio.' : 'Osat ovat yhtä suuret. Valitse omat, jos välikarmin paikan pitää osua tiettyyn kohtaan.');
+    setTxt(jBox.querySelector('.x-j39n'), note);
+    var f = jBox.querySelector('.x-j39f'), sig = c.jako + ':' + gs.map(function (g) { return g.k + g.n; }).join(',');
+    f.hidden = !st.m;
+    if (f.getAttribute('data-sig') !== sig) {
+      f.setAttribute('data-sig', sig);
+      f.innerHTML = gs.map(function (g) {
+        return '<fieldset class="x-j39g" data-k="' + g.k + '"><legend class="sm b"></legend><div class="x-j39r">'
+          + g.panes.map(function (p, i) { return '<label class="x-j39i"><span class="x-lab">' + esc(paneLabel(p)) + '</span><span class="x-j39u"><input class="x-in num" inputmode="numeric" autocomplete="off" data-j39k="' + g.k + '" data-j39i="' + i + '" aria-label="' + esc(paneLabel(p) + (g.d === 'h' ? ', leveys' : ', korkeus') + ' millimetreinä') + '"><span aria-hidden="true">mm</span></span></label>'; }).join('')
+          + '</div><p class="sm x-j39st" role="status"></p></fieldset>';
+      }).join('');
+    }
+    gs.forEach(function (g) {
+      var fs = f.querySelector('fieldset[data-k="' + g.k + '"]'); if (!fs) return;
+      var r = groupCheck(c, g), dim = g.d === 'h' ? 'leveys' : 'korkeus', apx = c.exact ? '' : 'noin ';
+      setTxt(fs.querySelector('legend'), (g.d === 'h' ? 'Leveydet vasemmalta oikealle' : 'Korkeudet ylhäältä alas') + ', ikkunan ' + dim + ' ' + apx + fmtMm(r.total) + ' mm');
+      $$('input', fs).forEach(function (inp, i) { if (D.activeElement !== inp) { var v = r.a[i] ? String(r.a[i]) : ''; if (inp.value !== v) inp.value = v; } inp.setAttribute('aria-invalid', (!r.ok && (i === r.bad || r.sum !== r.total)) ? 'true' : 'false'); });
+      var stEl = fs.querySelector('.x-j39st'), msg;
+      if (r.bad >= 0) msg = paneLabel(g.panes[r.bad]) + ' on liian ' + (g.d === 'h' ? 'kapea' : 'matala') + '. Jokaisen osan pitää olla vähintään ' + MINP + ' mm.';
+      else if (r.sum !== r.total) msg = 'Osat ovat yhteensä ' + fmtMm(r.sum) + ' mm, mutta ikkuna on ' + apx + fmtMm(r.total) + ' mm ' + (g.d === 'h' ? 'leveä' : 'korkea') + '. ' + (r.sum < r.total ? 'Lisää ' : 'Vähennä ') + fmtMm(Math.abs(r.total - r.sum)) + ' mm jostakin osasta.';
+      else msg = 'Yhteensä ' + fmtMm(r.sum) + ' mm, sama kuin ikkunan ' + dim + '.';
+      setTxt(stEl, msg); stEl.classList.toggle('x-err', !r.ok); stEl.setAttribute('role', r.ok ? 'status' : 'alert');
+    });
+    var k = jBox.querySelector('.x-j39k'); k.hidden = !open;
+    if (open) {
+      setTxt(jBox.querySelector('.x-j39kt'), hingeLong(c) + (hingeIsDefault(c) ? ' Tämä on Kasken oletus tälle jaolle.' : ''));
+      var rows = jBox.querySelector('.x-j39rows'), rsig = c.jako + ':' + st.h.length;
+      if (rows.getAttribute('data-sig') !== rsig) {
+        rows.setAttribute('data-sig', rsig);
+        var many = st.h.length > 1;
+        rows.innerHTML = st.h.split('').map(function (_, i) {
+          var nm = many ? 'Osa ' + (i + 1) : 'Saranoiden puoli';
+          return '<div class="hrow x-j39hr" role="radiogroup" aria-label="' + nm + '">' + (many ? '<p class="sm b">' + nm + '</p>' : '') + '<div class="hgrid">'
+            + ['V', 'O', 'Y', 'A'].map(function (v) { return '<button type="button" class="hc" data-j39p="' + (i + 1) + '" data-j39v="' + v + '" aria-pressed="false" aria-label="' + (many ? nm + ': ' : '') + 'saranat ' + HW[v] + '">' + sashSvg(v, 40) + '<span>' + HN[v] + '</span></button>'; }).join('')
+            + '</div></div>';
+        }).join('');
+      }
+      $$('button[data-j39p]', rows).forEach(function (b) { var p = +b.getAttribute('data-j39p'); b.setAttribute('aria-pressed', st.h.charAt(p - 1) === b.getAttribute('data-j39v') ? 'true' : 'false'); });
+    }
+  }
+  /* Seuraava ei etene, jos omat mitat eivät täsmää */
+  window.addEventListener('click', function (e) {
+    if (!WR || current !== 'rakenne' || !draft || splitOk(draft)) return;
+    var a = e.target && e.target.closest ? e.target.closest('.navb a.btn') : null; if (!a || !WR.contains(a)) return;
+    e.preventDefault(); e.stopImmediatePropagation(); renderJ39();
+    var bad = jBox && jBox.querySelector('input[aria-invalid="true"]');
+    if (jBox) jBox.scrollIntoView({ block: 'center' });
+    if (bad) bad.focus({ preventScroll: true });
+  }, true);
+  /* Yhteenveto: saranat ja omat osien mitat */
+  function sumRow(dl, label, cls) {
+    var dt = dl.querySelector('dt.' + cls), dd = dl.querySelector('dd.' + cls);
+    if (!dt || !dd) { if (dt) remove(dt); if (dd) remove(dd); dt = D.createElement('dt'); dt.className = cls; dt.textContent = label; dd = D.createElement('dd'); dd.className = cls; }
+    if (dl.lastElementChild !== dd || dd.previousElementSibling !== dt) { dl.appendChild(dt); dl.appendChild(dd); }
+    return { dt: dt, dd: dd };
+  }
+  function renderSum39() {
+    if (!draft) return;
+    [WR, WO, WL].forEach(function (v) {
+      var dl = v ? v.querySelector('aside.side dl.sum') : null; if (!dl) return;
+      var on = isOpen(draft), r1 = sumRow(dl, 'Saranat', 'x-s39h'), dt = r1.dt, dd = r1.dd;
+      dt.classList.toggle('x-off39', !on); dd.classList.toggle('x-off39', !on);
+      var hh = ensure(draft).h;
+      if (on) setTxt(dd, hh.length === 1 ? cap(HW[hh]) + ' sisältä katsoen' : hingeCell(draft));
+      var om = !!ensure(draft).m && specOf(draft)[1].length > 1, r2 = sumRow(dl, 'Osien mitat', 'x-s39m'), dt2 = r2.dt, dd2 = r2.dd;
+      dt2.classList.toggle('x-off39', !om); dd2.classList.toggle('x-off39', !om);
+      if (om) setTxt(dd2, cap(sizesText(draft)));
+    });
+  }
+  /* Rivin tiedot: Kasken oletuksesta poikkeavat saranat ja omat mitat, kuten karmisyvyys */
+  var _riR39 = rowInfo;
+  rowInfo = function (c) {
+    var s = _riR39(c);
+    if (!c || c.door || c.jako == null) return s;
+    s = s.replace(/, saranat (vasemmalla|oikealla)(?=,|$)/, '');
+    var x = [];
+    if (ensure(c).m && specOf(c)[1].length > 1) x.push('osien ' + sizesText(c));
+    if (isOpen(c) && !hingeIsDefault(c)) x.push('saranat ' + hingeShort(c));
+    return x.length ? s + ', ' + x.join(', ') : s;
+  };
+  /* Ammattilaisen taulukko: kätisyys aukoittain */
+  if (typeof renderApTable === 'function') {
+    var _ratR39 = renderApTable;
+    renderApTable = function () {
+      _ratR39();
+      if (!APV) return;
+      $$('.x-aptbl tbody tr[data-row]', APV).forEach(function (tr) {
+        var loc = findRow(tr.getAttribute('data-row')); if (!loc || loc.row.door || !tr.children[6]) return;
+        setTxt(tr.children[6], isOpen(loc.row.cfg) ? hingeCell(loc.row.cfg) : 'Ei aukea');
+      });
+    };
+  }
+  /* Saranat valitaan nyt jaon kohdalla kaikille, joten ammattilaisen tiedot eivät enää vaadi erillistä saranapuolta */
+  if (typeof proComplete === 'function') {
+    proComplete = function () {
+      var w = allRows().filter(function (r) { return !r.door && r.qty > 0; });
+      return w.length > 0 && w.every(function (r) { var p = r.cfg.pro; return r.cfg.exact && p && p.karmi && splitOk(r.cfg); });
+    };
+  }
+  function renderHints39() {
+    if (typeof kokHint !== 'undefined' && kokHint && kokHint.n) {
+      var t0 = kokHint.t0.replace(/Tarkat mitat(, avautumissuunta ja karmisyvyys| ja avautumissuunta) kysytään vasta, kun tilaat\./, 'Tarkat mitat kysytään vasta, kun tilaat.');
+      var t = PROW ? t0.replace('Tarkat mitat kysytään vasta, kun tilaat.', 'Anna mitat millimetreinä. Karmisyvyys valitaan alla.') : t0;
+      if (kokHint.n.nodeValue !== t) kokHint.n.nodeValue = t;
+    }
+  }
+  if (typeof applyMode === 'function' && typeof AE !== 'undefined') {
+    var _amR39 = applyMode;
+    applyMode = function () {
+      _amR39();
+      if (AE && AE.d && /Saranapuolen kysymme, kun tarkistamme tilauksen\. ?/.test(AE.d.textContent)) AE.d.textContent = AE.d.textContent.replace(/Saranapuolen kysymme, kun tarkistamme tilauksen\. ?/, '');
+    };
+  }
+
+  /* ---------- Näkösuojan kuvio: pintanäytteet vaihtoehtoihin ---------- */
+  function renderNk39() {
+    $$('.x-nk label.rad').forEach(function (l) {
+      if (l.querySelector('.x-sw39')) return;
+      var b = l.querySelector('span.b'), nm = b ? txt(b) : '', kind = /etsattu/i.test(nm) ? 'satiini' : (/crepi/i.test(nm) ? 'crepi' : '');
+      if (!kind) return;
+      var alt = 'Pintanäyte: ' + nm + ', ' + (kind === 'crepi' ? 'huurrettu karkea kuvio' : 'tasaisen himmeä sileä pinta');
+      var inp = l.querySelector('input'), wrap = D.createElement('span'); wrap.className = 'x-sw39w'; wrap.innerHTML = swatchSvg(kind, 56, alt);
+      l.insertBefore(wrap, inp ? inp.nextSibling : l.firstChild);
+      l.classList.add('x-rad39');
+    });
+  }
+
+  /* ---------- Ovi: kätisyys ulkoa katsoen kuluttajalle ---------- */
+  var dkG = typeof dByClass === 'function' ? dByClass('xk')[0] : null, dkSec = dkG ? dkG.items[0].closest('section') : null;
+  if (dkSec && WD) {
+    dkSec.classList.remove('x-pro'); dkSec.classList.add('x-dk39');
+    var dkLab = dkSec.firstElementChild, dkH = dkSec.querySelector('h2');
+    if (dkLab) dkLab.className = 'lab';
+    if (dkH) { dkH.id = 's-dk39'; dkSec.setAttribute('aria-labelledby', 's-dk39'); }
+    var dkP = dkSec.querySelector('p.sm'); if (dkP) dkP.textContent = 'Katso ovea ulkoa päin: kummalla puolella saranat ovat? Oikea on valittu, koska se on Kasken oletus.';
+    var dkWrap = dkG.items[0].parentNode; dkWrap.className = 'hgrid x-dk39g'; dkWrap.setAttribute('role', 'radiogroup'); dkWrap.setAttribute('aria-labelledby', 's-dk39');
+    dkG.items.forEach(function (b) {
+      var d = /oikea/i.test(txt(b)) ? 'O' : 'V', nm = d === 'O' ? 'Oikea' : 'Vasen';
+      b.className = 'xk hc x-dkc';
+      b.innerHTML = doorLeafSvg(d, 44) + '<span class="b">' + nm + '</span><span class="xs">Saranat ' + (d === 'O' ? 'oikealla' : 'vasemmalla') + ' ulkoa katsottuna</span>';
+    });
+    var after = levSec || WD.querySelector('section[aria-labelledby="s-kok-ovi"]');
+    if (after) after.parentNode.insertBefore(dkSec, after.nextSibling);
+  }
+  function doorHand(o) { return o && dkG ? (/oikea/i.test(gTitle(dkG, o.sel[dkG.k])) ? 'O' : 'V') : 'O'; }
+
+  /* ---------- Ovi: levikkeen alivalinnat ja pariovi ---------- */
+  var LEVM = {
+    CL: ['CLA1/CLK1', 'CLA2/CLK2', 'CLA3/CLK3', 'CLA4/CLK4', 'CLA5/CLK5', 'CLA6/CLK6', 'DLA1/DLK1', 'DLA2/DLK2', 'DLA3/DLK3', 'DLA4/DLK4', 'DLA5/DLK5', 'DLA6/DLK6', 'DLK7', 'DLA7',
+      'DLA8/DLK8', 'DLA9/DLK9', 'DLA11/DLK11', 'DLA12/DLK12', 'VLA1/VLK1', 'VLA2/VLK2', 'Sevetti', 'LA/LK1', 'LA/LK2', 'LA/LK3', 'LA/LK4', 'LA/LK5', 'LA/LK6', 'LA/LK7', 'LA/LK8', 'LA/LK9', 'LA/LK10',
+      'A11/K11', 'A12/K12', 'A13/K13', 'A14/K14', 'A15/K15', 'A16/K16', 'A17/K17', 'A18/K18', 'ML5A', 'MO5A', 'ML4A', 'MO4A', 'UL7A', 'UO7A', 'ML4AKL', 'UL7AKL'],
+    SA: ['CLA1/CLK1', 'CLA3/CLK3', 'DLA2/DLK2'],
+    PD: ['LA/LK1', 'LA/LK2', 'LA/LK3', 'LA/LK4', 'LA/LK5', 'LA/LK6', 'LA/LK7', 'LA/LK8', 'LA/LK9', 'LA/LK10']
+  };
+  LEVM.DE = LEVM.CL;
+  var LEVD = { CL: 'CLA1/CLK1', DE: 'CLA1/CLK1', SA: 'DLA2/DLK2', PD: 'LA/LK1' };
+  var LASI7 = ['Crepi', 'Satiini', 'Kirkas', 'Cotswold', 'URA8R', 'Laako', 'Raitalasi'];
+  var LEVL = { CL: LASI7.slice(0, 5), DE: LASI7, SA: LASI7, PD: LASI7 }, LEVLD = { CL: 'Crepi', DE: 'Kirkas', SA: 'Crepi', PD: 'Kirkas' };
+  /* Parioven lisähinta: stagingin /Price, oletusmitat, ero yksiovisen hintaan (30.11.2026), pyöristetty arvio */
+  var PARI = { CL: 1980, DE: 1390, SA: 2650, PD: 3520 };
+  function colKey(o) { var c = typeof doorModel === 'function' ? doorModel(o).col : ''; return /Puudesign/i.test(c) ? 'PD' : (/Saaristo/.test(c) ? 'SA' : (/^Design/.test(c) ? 'DE' : 'CL')); }
+  function isPalo(o) { var g = dFindPc(/lämpö/i); return !!(g && /palo/i.test(gTitle(g, o.sel[g.k]))); }
+  function lvState(o) {
+    var k = colKey(o), l = o.lv39;
+    if (!l || l.col !== k) l = o.lv39 = { col: k, m: LEVD[k], t: 0, s: 0, g: LEVLD[k] };
+    if (LEVM[k].indexOf(l.m) < 0) l.m = LEVD[k];
+    if (LEVL[k].indexOf(l.g) < 0) l.g = LEVLD[k];
+    if (l.m === 'DLK7') l.t = 1; if (l.m === 'DLA7') l.t = 0;
+    return l;
+  }
+  function lvText(o) {
+    var l = lvState(o), side = l.s ? 'lukon puolella' : 'saranoiden puolella';
+    return (l.t ? 'kiinteä levike ' + side : 'avattava levike') + ', malli ' + l.m + ', lasi ' + l.g;
+  }
+  function levSideWord(o) {
+    var l = lvState(o), h = doorHand(o), right = l.s ? h === 'V' : h === 'O';
+    return right ? 'oikealle' : 'vasemmalle';
+  }
+  var paCard = null, lvSub = null, paSub = null, paloNote = null;
+  if (levSec) {
+    var pair = levSec.querySelector('.pair');
+    var lp39 = levSec.querySelector('.lab > p.sm'); if (lp39) lp39.textContent = 'Tarvitaan, kun seinän aukko on ovea leveämpi. Valitse yksi.';
+    var h39 = levSec.querySelector('h2'); if (h39) h39.textContent = 'Levike tai pariovi';
+    if (levCards[1]) {
+      var lpp = levCards[1].querySelector('.pc-p'); if (lpp) lpp.textContent = '+0 €';
+      var lpd = levCards[1].querySelector('.pc-d'); if (lpd) lpd.textContent = 'Lasi- tai umpiosa oven sivuun, avattava tai kiinteä. Ovi ja levike sovitetaan aukkoon yhdessä.';
+    }
+    var lwp = levSec.querySelector('.x-whatp p.sm');
+    if (lwp) lwp.textContent = 'Levike on lasi- tai umpiosa oven sivussa. Sitä tarvitaan, kun seinän aukko on ovea leveämpi: ovi ja levike sovitetaan aukkoon yhdessä, ja mitaksi annetaan koko aukon leveys. Pariovessa on kaksi avautuvaa ovilehteä.';
+    paCard = D.createElement('div'); paCard.className = 'pc pic x-pa39c'; paCard.setAttribute('role', 'radio'); paCard.setAttribute('tabindex', '-1'); paCard.setAttribute('aria-checked', 'false');
+    paCard.innerHTML = '<span class="pc-pic pc-svg" role="img" aria-label="Kaksi avautuvaa ovilehteä">' + PARI_SVG + '</span><span class="pc-t">Pariovi</span><span class="pc-d">Kaksi avautuvaa ovilehteä. Sopii aukkoon, joka on vähintään 1180 mm leveä.</span><span class="pc-p"></span>';
+    pair.appendChild(paCard); pair.classList.add('x-pair3');
+    lvSub = D.createElement('div'); lvSub.className = 'pc-sub x-lv39'; lvSub.hidden = true;
+    lvSub.innerHTML = '<span class="x-lv39t"></span><details class="vp"><summary>Muuta levikettä</summary><div class="x-lv39b">'
+      + '<div class="x-lv39q"><p class="sm b" id="x-lv39ty">Tyyppi</p><div class="x-chips" role="radiogroup" aria-labelledby="x-lv39ty"><button type="button" class="chip" data-lv="t" data-v="0">Avattava</button><button type="button" class="chip" data-lv="t" data-v="1">Kiinteä</button></div><p class="xs mu x-lv39tn"></p></div>'
+      + '<div class="x-lv39q x-lv39sq"><p class="sm b" id="x-lv39si">Sijoitus</p><div class="x-chips" role="radiogroup" aria-labelledby="x-lv39si"><button type="button" class="chip" data-lv="s" data-v="0">Saranoiden puolelle</button><button type="button" class="chip" data-lv="s" data-v="1">Lukon puolelle</button></div><p class="xs mu x-lv39sn"></p></div>'
+      + '<div class="x-lv39q"><p class="sm b" id="x-lv39gl">Lasi</p><div class="x-chips x-lv39g" role="radiogroup" aria-labelledby="x-lv39gl"></div></div>'
+      + '<div class="x-lv39q"><p class="sm b" id="x-lv39mo">Malli</p><div class="x-lv39m" role="radiogroup" aria-labelledby="x-lv39mo"></div></div>'
+      + '</div></details>';
+    paSub = D.createElement('div'); paSub.className = 'pc-sub x-pa39'; paSub.hidden = true;
+    paSub.innerHTML = '<span class="x-pa39t"></span><details class="vp"><summary>Vaihda ovilehtien leveyttä</summary><div class="x-pa39b" role="radiogroup" aria-label="Ovilehtien leveys">'
+      + '<label class="rad"><input type="radio" name="x-pa39" value="eq"><span><span class="b">Yhtä leveät</span><br><span class="why">Aukko jaetaan kahteen yhtä leveään ovilehteen.</span></span></label>'
+      + '<label class="rad"><input type="radio" name="x-pa39" value="own"><span><span class="b">Käyntiovi leveämpi</span><br><span class="why">Annat käyntioven leveyden, toinen ovilehti on loput aukosta.</span></span></label>'
+      + '<label class="x-f1 x-pa39w"><span class="x-lab">Käyntioven leveys, mm</span><input class="x-in num" inputmode="numeric" autocomplete="off" data-pa39="w"></label><p class="xs mu x-pa39h">590-1190 mm.</p>'
+      + '</div></details><p class="sm x-pa39n" hidden></p></div>';
+    paloNote = D.createElement('p'); paloNote.className = 'sm x-note x-palo39'; paloNote.hidden = true; paloNote.setAttribute('role', 'status');
+    paloNote.textContent = 'Paloluokiteltuun oveen ei saa levikettä eikä pariovea.';
+    pair.appendChild(lvSub); pair.appendChild(paSub); pair.parentNode.insertBefore(paloNote, pair.nextSibling);
+    if (typeof pickLev === 'function') { var _plR39 = pickLev; pickLev = function (k) { if (door) door.pari = false; _plR39(k); }; }
+    var pickPari = function () { if (!door) return; door.lev = 0; door.pari = true; renderDoor(); };
+    paCard.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); pickPari(); });
+    paCard.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickPari(); }
+      else if (/Arrow(Left|Up)/.test(e.key) && levCards[1]) { e.preventDefault(); door.pari = false; pickLev(1); levCards[1].focus(); }
+      else if (/Arrow(Right|Down)/.test(e.key) && levCards[0]) { e.preventDefault(); door.pari = false; pickLev(0); levCards[0].focus(); }
+    });
+    lvSub.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-lv]'); if (!b || !door) return; e.preventDefault(); e.stopPropagation();
+      var l = lvState(door), k = b.getAttribute('data-lv'), v = b.getAttribute('data-v');
+      if (k === 't') l.t = +v; else if (k === 's') l.s = +v; else if (k === 'g') l.g = v; else if (k === 'm') l.m = v;
+      renderDoor();
+    });
+    paSub.addEventListener('change', function (e) {
+      if (!door) return; e.stopPropagation();
+      var p = door.pa39 || (door.pa39 = { eq: true, w: '' });
+      if (e.target.name === 'x-pa39') p.eq = e.target.value === 'eq';
+      renderDoor();
+    });
+    paSub.addEventListener('input', function (e) {
+      if (!door || e.target.getAttribute('data-pa39') !== 'w') return; e.stopPropagation();
+      var p = door.pa39 || (door.pa39 = { eq: true, w: '' }); p.w = e.target.value.replace(/\D/g, ''); renderPa39();
+    });
+  }
+  function doorWidth(o) { var s = doorInfo(o).size || '', m = /(\d{3,4}) × (\d{3,4}) mm/.exec(s); return m ? +m[1] : null; }
+  function renderPa39() {
+    if (!paSub || !door) return;
+    var p = door.pa39 || { eq: true, w: '' }, wv = parseInt(p.w, 10), tw = doorWidth(door);
+    setTxt(paSub.querySelector('.x-pa39t'), (p.eq ? 'Ovilehdet ovat yhtä leveät.' : 'Käyntiovi on ' + (wv ? fmtMm(wv) + ' mm' : 'leveämpi') + ', toinen ovilehti on loput aukosta.') + ' Kätisyys koskee käyntiovea.');
+    $$('input[name="x-pa39"]', paSub).forEach(function (i) { i.checked = (i.value === 'eq') === !!p.eq; });
+    var wl = paSub.querySelector('.x-pa39w'), wi = wl.querySelector('input'); wl.hidden = !!p.eq; paSub.querySelector('.x-pa39h').hidden = !!p.eq;
+    if (D.activeElement !== wi && wi.value !== (p.w || '')) wi.value = p.w || '';
+    var n = paSub.querySelector('.x-pa39n'), msg = '';
+    if (tw && tw < 1180) msg = 'Pariovi on vähintään 1180 mm leveä, ja valittu koko on ' + fmtMm(tw) + ' mm. Valitse leveämpi koko tai omat mitat.';
+    else if (!p.eq && wv && (wv < 590 || wv > 1190)) msg = 'Käyntioven leveys on 590-1190 mm.';
+    setTxt(n, msg); n.hidden = !msg; n.classList.toggle('x-err', !!msg);
+  }
+  function renderLev39() {
+    if (!levSec || !door) return;
+    var palo = isPalo(door);
+    if (palo && (door.lev === 1 || door.pari)) { door.lev = 0; door.pari = false; door.paloGone = true; }
+    if (!palo) delete door.paloGone;
+    if (levCards[1]) levCards[1].hidden = palo; if (paCard) paCard.hidden = palo;
+    if (paloNote) { paloNote.hidden = !palo; setTxt(paloNote, door.paloGone ? 'Paloluokiteltuun oveen ei saa levikettä eikä pariovea, joten poistimme valinnan.' : 'Paloluokiteltuun oveen ei saa levikettä eikä pariovea.'); }
+    var pari = !!door.pari;
+    if (pari) { levCards.forEach(function (c) { c.setAttribute('aria-checked', 'false'); c.setAttribute('tabindex', '-1'); }); }
+    paCard.setAttribute('aria-checked', pari ? 'true' : 'false'); paCard.setAttribute('tabindex', pari ? '0' : '-1');
+    if (pari && levErr) levErr.hidden = true;
+    setTxt(paCard.querySelector('.pc-p'), '+' + eur(PARI[colKey(door)] * 100).replace(/,00 €$/, ' €'));
+    lvSub.hidden = door.lev !== 1 || pari; paSub.hidden = !pari;
+    if (door.lev === 1 && !pari) {
+      var l = lvState(door), k = l.col;
+      setTxt(lvSub.querySelector('.x-lv39t'), cap(lvText(door)) + '. Levike tulee oven värisenä, ja ovi ja levike sovitetaan aukkoon yhdessä.');
+      $$('button[data-lv="t"]', lvSub).forEach(function (b) { var on = +b.getAttribute('data-v') === l.t; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.disabled = (l.m === 'DLK7' && b.getAttribute('data-v') === '0') || (l.m === 'DLA7' && b.getAttribute('data-v') === '1'); });
+      setTxt(lvSub.querySelector('.x-lv39tn'), l.t ? 'Kiinteä levike ei aukea.' : 'Avattava levike aukeaa, kun tarvitset leveämmän kulkuaukon.');
+      lvSub.querySelector('.x-lv39sq').hidden = !l.t;
+      $$('button[data-lv="s"]', lvSub).forEach(function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-v') === l.s ? 'true' : 'false'); });
+      setTxt(lvSub.querySelector('.x-lv39sn'), 'Levike tulee oven ' + levSideWord(door) + ' puolelle ulkoa katsottuna, kun ovesi saranat ovat ' + (doorHand(door) === 'O' ? 'oikealla' : 'vasemmalla') + '.');
+      var gw = lvSub.querySelector('.x-lv39g');
+      if (gw.getAttribute('data-sig') !== k) {
+        gw.setAttribute('data-sig', k);
+        gw.innerHTML = LEVL[k].map(function (g) { var kd = glassKind(g); return '<button type="button" class="chip x-lg39" data-lv="g" data-v="' + g + '">' + (kd ? swatchSvg(kd, 28) : '') + '<span>' + g + '</span></button>'; }).join('');
+      }
+      $$('button', gw).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === l.g ? 'true' : 'false'); });
+      var mw = lvSub.querySelector('.x-lv39m');
+      if (mw.getAttribute('data-sig') !== k) {
+        mw.setAttribute('data-sig', k);
+        var card = function (m) { return '<button type="button" class="x-lm39" data-lv="m" data-v="' + m + '" aria-pressed="false"><span class="x-lm39i">[Kasken kuva]</span><span class="b">' + m + '</span></button>'; };
+        var ms = LEVM[k];
+        mw.innerHTML = '<div class="x-lm39g">' + ms.slice(0, 4).map(card).join('') + '</div>'
+          + (ms.length > 4 ? '<details class="mx x-lm39x"><summary class="more"><span class="cl2">Näytä kaikki ' + ms.length + ' mallia</span><span class="op">Näytä vähemmän</span></summary><div class="mxb"><div class="x-lm39g">' + ms.slice(4).map(card).join('') + '</div></div></details>' : '');
+      }
+      $$('button.x-lm39', mw).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === l.m ? 'true' : 'false'); });
+      var mx = mw.querySelector('details.mx'); if (mx && LEVM[k].indexOf(l.m) >= 4 && !mx.open) mx.open = true;
+    }
+    if (pari) renderPa39();
+    DKEYS.forEach(function (key) {
+      var dl = VIEW[key].querySelector('aside dl.sum'); if (!dl) return;
+      var lt = $$('dt', dl).filter(function (x) { return txt(x) === 'Levike'; })[0];
+      if (lt && lt.nextElementSibling) {
+        if (pari) setTxt(lt.nextElementSibling, 'Pariovi');
+        else if (door.lev === 1) setTxt(lt.nextElementSibling, cap(lvState(door).t ? 'kiinteä levike' : 'avattava levike') + ', malli ' + lvState(door).m);
+      }
+      var kt = sumRow(dl, 'Kätisyys', 'x-s39d');
+      setTxt(kt.dd, 'Saranat ' + (doorHand(door) === 'O' ? 'oikealla' : 'vasemmalla') + ' ulkoa katsottuna');
+    });
+  }
+  /* Hinta: levike ei muuta hintaa stagingissa (ovi kapenee levikkeen verran), pariovi on arvio mallistoittain */
+  var _dcR39 = doorCalc;
+  doorCalc = function (o) {
+    if (!o) return _dcR39(o);
+    var q = o;
+    if (o.lev === 1) { q = copy(o); q.lev = 0; }
+    var P = _dcR39(q);
+    if (o.pari && P && P.known) { P = copy(P); P.ph = (P.ph || []).concat([phFmt(PARI[colKey(o)])]); }
+    return P;
+  };
+  var _dsR39 = doorSnap;
+  doorSnap = function (o) {
+    var s = _dsR39(o);
+    if (o && o.lev === 1 && !o.pari) s.info = s.info.indexOf(', levike oven vieressä') >= 0 ? s.info.replace(', levike oven vieressä', ', ' + lvText(o)) : s.info + ', ' + lvText(o);
+    if (o && o.pari) s.info += ', pariovi';
+    if (o && dkG && !(typeof PRO !== 'undefined' && PRO) && o.sel[dkG.k] !== dkG.def) s.info += ', saranat ' + (doorHand(o) === 'O' ? 'oikealla' : 'vasemmalla');
+    return s;
+  };
+  function renderDHint39() {
+    if (typeof dHint === 'undefined' || !dHint || !dHint.n) return;
+    var t = dHint.t0.replace(' Saranapuoli kysytään vasta, kun tilaat.', '').replace('Saranapuoli kysytään vasta, kun tilaat.', '');
+    if (PROW) t = t + ' Tarkat mitat annat alempana kohdassa Tunnus ja mitat.';
+    if (dHint.n.nodeValue !== t) dHint.n.nodeValue = t;
+  }
+  var _rdR39 = renderDoor;
+  renderDoor = function () {
+    if (door) { if (typeof isFuture === 'function' && isFuture(door)) door.pari = false; }
+    _rdR39();
+    if (!door) return;
+    renderLev39(); renderDHint39();
+  };
+
+  var _rnR39 = render;
+  render = function () {
+    _rnR39();
+    if (!draft) return;
+    ensure(draft);
+    renderJ39(); renderSum39(); renderHints39(); renderNk39(); paintPreview();
+  };
+  render();
+})();
 })();
 
 route();
