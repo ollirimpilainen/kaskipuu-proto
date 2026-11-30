@@ -1292,11 +1292,7 @@ select.x-sel[data-pro="hela"] { width:100%;max-width:none }
 #v-ra-tarjous .acts{flex-wrap:wrap}
 #v-ra-tarjous .acts .act{align-items:flex-start}
 
-/* Sivupalkissa ei ole omaa vierityspalkkia: sisäkkäinen vieritys katkaisi Lähetä valinnat
-   -painikkeen kesken ja piilotti sen. Palkki pysyy kiinnitettynä vain, kun se mahtuu ruutuun
-   kokonaan; muuten se rullaa sivun mukana ja painike tulee näkyviin tavallisella vierityksellä.
-   Mittaus r30.js:n lopussa (x-ralong). */
-#v-ra-tarjous aside.ysum.x-ralong{position:static}
+/* Sivupalkin kiinnitys: ks. r31.css ja r31.js (x-long). Ei omaa vierityspalkkia. */
 #v-ra-tarjous .x-rabaseh{margin-bottom:2px}
 
 /* Vahvistus ennen lähettämistä: sama valintaruudun mitoitus kuin lisävarusteissa. */
@@ -1640,9 +1636,10 @@ body.x-tbon .x-mbar .btn { background:var(--tb-ink,#262626);border-color:var(--t
 .x-hifi .sec:first-child, .x-hifi .qsec:first-child { border-top:0;padding-top:0 }
 .x-hifi .need { padding:28px 0 }
 .x-hifi .row { gap:56px }
-/* Sivupalkki pysyy mukana, mutta sen alareunaan pääsee silloinkin kun se on
-   ruutua korkeampi. */
-.x-hifi .side, .x-hifi .lay > .ysum { max-height:calc(100vh - 48px);overflow-y:auto;scrollbar-width:thin }
+/* Sivupalkissa ei ole omaa vierityspalkkia: sisäkkäinen vieritys katkaisee pääpainikkeen
+   ja piilottaa sen. Palkki pysyy kiinnitettynä vain, kun se mahtuu ruutuun kokonaan;
+   pidempi palkki rullaa sivun mukana (x-long asetetaan r31.js:ssä mittaamalla). */
+.x-hifi .side.x-long, .x-hifi .lay > .ysum.x-long { position:static }
 .x-hifi .side { gap:16px }
 
 /* Painikkeet Kasken mitoilla: 4 px nurkka, paino 500, tilat peittävänä sävynä */
@@ -8510,7 +8507,7 @@ renderGlass29(); renderK210();
           if (x.nimi) d.name = x.nimi;
           nd2++;
           RW.push({
-            id: 'ra' + (++rseq), room: g.room, isDoor: true, no: nd2, laji: x.laji || 'ulko-ovi',
+            id: 'ra' + (++rseq), room: g.room, isDoor: true, no: nd2, laji: x.laji || 'ulko-ovi', nimi: x.nimi || null,
             kuva: x.kuva || null, kuvaton: !!x.nimi && !x.kuva,
             dbase: d, dsnap: null, rajat: rajat, oprice: x.hinta || 0
           });
@@ -9554,32 +9551,6 @@ renderGlass29(); renderK210();
     if (RAKEYS.indexOf(k) >= 0) raRender();
   };
 })();
-
-/* Sivupalkin kiinnitys vain silloin, kun palkki mahtuu ruutuun kokonaan.
-   Pidempi palkki (lyhyt näyttö tai avattu aukkolista) rullaa sivun mukana, jotta
-   Lähetä valinnat -painike ei jää koskaan sisäkkäisen vierityksen taakse. */
-(function () {
-  var v = typeof VIEW !== 'undefined' && VIEW ? VIEW['ra-tarjous'] : null;
-  if (!v) return;
-  function fit() {
-    var a = v.querySelector('aside.ysum');
-    if (!a) return;
-    var top = parseFloat(getComputedStyle(a).top) || 0;
-    a.classList.toggle('x-ralong', a.offsetHeight + top * 2 > window.innerHeight);
-  }
-  window.addEventListener('resize', fit);
-  v.addEventListener('toggle', fit, true);
-  if (typeof ResizeObserver === 'function') {
-    var ro = new ResizeObserver(fit), seen = null;
-    var hook = function () {
-      var a = v.querySelector('aside.ysum');
-      if (a && a !== seen) { if (seen) ro.unobserve(seen); ro.observe(a); seen = a; }
-      fit();
-    };
-    if (typeof MutationObserver === 'function') new MutationObserver(hook).observe(v, { childList: true, subtree: true });
-    hook();
-  } else fit();
-})();
 /* Kierros 32: talotehtaan brändikerros räätälöintialustan ostajanäkymään (27.11.2026).
    ra-näkymät saavat talotehtaan ilmeen: logo, värit, typografia, inspiraatiokuvat ja yhteyshenkilö.
    Kaikki luetaan yhdestä objektista TB, joten toisen talotehtaan ilme on yhden objektin vaihto.
@@ -9942,6 +9913,32 @@ renderEditAside = function () {
   else editAside.removeAttribute('aria-disabled');
 };
 renderEditAside();
+
+/* Sivupalkki pysyy kiinnitettynä vain, kun se mahtuu ruutuun kokonaan. Pidempi palkki
+   (lyhyt näyttö, avattu erittely tai aukkolista) rullaa sivun mukana, jotta pääpainike
+   ei jää koskaan sisäkkäisen vierityksen taakse. Vain kiinnitetyt palkit mitataan, joten
+   mobiilin oma asettelu ei muutu. */
+(function () {
+  var SEL = '.x-hifi .side, .x-hifi .lay > .ysum';
+  var ro = typeof ResizeObserver === 'function' ? new ResizeObserver(function () { fit(); }) : null;
+  var seen = [];
+  function fit() {
+    $$(SEL).forEach(function (a) {
+      if (ro && seen.indexOf(a) < 0) { seen.push(a); ro.observe(a); }
+      if (!a.offsetParent) return;
+      a.classList.remove('x-long');
+      var c = getComputedStyle(a);
+      if (c.position !== 'sticky') return;
+      var top = parseFloat(c.top) || 0;
+      if (a.offsetHeight + top * 2 > window.innerHeight) a.classList.add('x-long');
+    });
+  }
+  window.addEventListener('resize', fit);
+  D.addEventListener('toggle', fit, true);
+  var _showFit = show;
+  show = function (k) { _showFit.apply(this, arguments); fit(); };
+  fit();
+})();
 /* Kierros 33: taulukkonäkymä pois 27.11.2026 (Ollin linjaus: ei tarvita nyt eikä jatkossa).
    Ostoskori on aina huoneittain, myös ammattilaisella. Näkymän vaihtokytkin poistetaan
    molemmista koreista, ja osoite #ap-hanke ohjataan huonenäkymään. */
