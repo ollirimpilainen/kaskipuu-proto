@@ -1487,7 +1487,7 @@ button.ccard .b{font-weight:400;color:var(--mu,#6b6b6b)}
 /* Muutoslistan arvot alkavat samasta kohdasta: lista on yksi ruudukko, jonka rivit
    jakavat sarakkeet (subgrid), joten pisin nimi määrää kaikkien arvojen tasauksen. */
 ul.x-mlist{display:grid;grid-template-columns:max-content minmax(0,1fr) auto;column-gap:12px;row-gap:2px;list-style:none;padding-left:0}
-ul.x-mlist > li{grid-column:1/-1;display:grid;grid-template-columns:subgrid;margin:0;gap:0}
+ul.x-mlist > li{grid-column:1/-1;display:grid;grid-template-columns:subgrid;margin:0;column-gap:12px;row-gap:0}
 #v-ra-tarjous .x-ramuutos ul.x-mlist{padding-left:0}
 @media (max-width:760px){
   ul.x-mlist{grid-template-columns:max-content minmax(0,1fr)}
@@ -1499,10 +1499,16 @@ ul.x-mlist > li{grid-column:1/-1;display:grid;grid-template-columns:subgrid;marg
 #v-ra-tarjous .x-ramuutos .x-rasama{display:inline-flex;align-items:center;min-height:44px;margin-top:2px}
 /* Muutoslista jatkuu heti tekstisarakkeen alla: oikea sarake (hinta ja toiminnot)
    ulottuu molemmille riveille, joten sen korkeus ei työnnä listaa alas. */
-#v-ra-tarjous .room2 .it > .x-raside{grid-column:-2 / -1;grid-row:1 / span 2;align-self:start}
-#v-ra-tarjous .room2 .it > .x-ramuutos{grid-column:2 / 3;margin-top:0}
-#v-ra-tarjous .room2 .it.itb > .x-ramuutos{grid-column:3 / 4}
-#v-ra-tarjous .room2 .it > .x-ramuutos li{grid-template-columns:max-content minmax(0,1fr) auto}
+@media (min-width:761px){
+  #v-ra-tarjous .room2 .it > .x-raside{grid-column:-2 / -1;grid-row:1 / span 2;align-self:start}
+  #v-ra-tarjous .room2 .it > .x-ramuutos{grid-column:2 / 3;margin-top:0}
+  #v-ra-tarjous .room2 .it.itb > .x-ramuutos{grid-column:3 / 4}
+}
+/* Muutoslistan tasaus myös aukkokortissa: kortin oma li-ruudukko ohitti yhteisen
+   säännön, joten sarakkeet annetaan tässä samalla tarkkuudella. Hinta pysyy rivillä. */
+#v-ra-tarjous .x-ramuutos ul.x-mlist{display:grid;grid-template-columns:max-content minmax(0,1fr) auto;column-gap:12px;row-gap:2px;padding-left:0}
+#v-ra-tarjous .x-ramuutos ul.x-mlist > li{grid-column:1 / -1;grid-template-columns:subgrid;column-gap:12px;row-gap:0;margin:0}
+#v-ra-tarjous .x-ramuutos ul.x-mlist > li .num{grid-column:auto;text-align:right}
 /* Kierros 31: hi-fi koko polulle. Kierroksen 27 x-hifi-kerros laajennettu tuotesivulta
    kaikkiin näkymiin: Kasken fontit ja värit, typografinen hierarkia, tilat ja kosketusalueet.
    Tuotesivun omat säännöt (#v-tuote.x-hifi) ovat tarkempia ja voittavat, joten se pysyy ennallaan. */
@@ -1804,6 +1810,36 @@ body.x-tbon { background:var(--tb-sivu,#fff) }
 body.x-tbon .x-mbar { background:var(--tb-sivu,#fff);border-top-color:var(--tb-ink,#262626) }
 body.x-tbon .x-mbar .btn { background:var(--tb-ink,#262626);border-color:var(--tb-ink,#262626);color:#fff }
 
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
 /* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
    tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
    on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
