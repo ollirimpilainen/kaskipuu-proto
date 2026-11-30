@@ -1431,10 +1431,12 @@ button.ccard .b{font-weight:400;color:var(--mu,#6b6b6b)}
    Hinta on omassa sarakkeessaan oikeassa reunassa, samassa linjassa aukosta
    toiseen. Muuttamaton aukko on yhdellä rivillä ja avautuu tarvittaessa. */
 .x-yht{margin:16px 0 0}
-.x-yhthuone{margin:0 0 20px}
-.x-yhthuone > h3{margin:0 0 8px}
+.x-yhtsw{display:inline-block;margin:0 0 12px;background:none;border:0;padding:0;font:inherit;cursor:pointer}
 .x-yhtaukko{margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--ln2,#e3e3e3)}
-.x-yhthuone > .x-yhtaukko:last-child{border-bottom:0;padding-bottom:0}
+.x-yht > .x-yhtaukko:last-child{border-bottom:0;padding-bottom:0}
+.x-yhtmuuth{margin:16px 0 8px}
+.x-yhtkaikki{margin:8px 0 0}
+.x-yhtrh{margin:8px 0 2px}
 .x-yhtotsikko{margin:0 0 4px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline}
 .x-yhtotsikko .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .x-yhtl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:4px 0 0;font-size:14px}
@@ -1748,6 +1750,16 @@ body.x-tbon { background:var(--tb-sivu,#fff) }
 body.x-tbon .x-mbar { background:var(--tb-sivu,#fff);border-top-color:var(--tb-ink,#262626) }
 body.x-tbon .x-mbar .btn { background:var(--tb-ink,#262626);border-color:var(--tb-ink,#262626);color:#fff }
 
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
 /* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
    tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
    on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
@@ -8634,21 +8646,21 @@ renderGlass29(); renderK210();
     kuva: 'img/ovi-alumiini.jpg', info: '1390 × 2090 mm, tummanruskea, kirkas lasi',
     ulkovari: 'RR32', lasi: 'kirkas', turva: true, karmi: 170,
     valinnat: [['Rakenne', 'Lämpimämpi'], ['Lasi', 'Kirkas, karkaistu'],
-    ['Lukitus', 'Käyttölukko ja turvalukko'], ['Väri', 'Ulkoa tummanruskea, sisältä valkoinen']]
+    ['Lukitus', 'Käyttölukko ja turvalukko'], ['Väri', 'Tummanruskea, sisältä valkoinen']]
   };
   var OVI_ETE = {
     door: true, rajat: ['oviUlko', 'oviEiLeviketta'], w: 990, h: 2090, hinta: 417196, nimi: 'Ulko-ovi, Kaski Design', malli: 'Ofelia',
     kuva: 'img/ovi-design.jpg', info: '990 × 2090 mm, tummanruskea, kirkas lasi',
     ulkovari: 'RR32', lasi: 'kirkas', turva: true, karmi: 170,
     valinnat: [['Rakenne', 'Lämpimämpi'], ['Lasi', 'Kirkas'],
-    ['Lukitus', 'Käyttölukko ja turvalukko'], ['Väri', 'Ulkoa tummanruskea, sisältä valkoinen']]
+    ['Lukitus', 'Käyttölukko ja turvalukko'], ['Väri', 'Tummanruskea, sisältä valkoinen']]
   };
   var OVI_VAR = {
     door: true, rajat: ['oviUlko', 'oviEiLeviketta'], w: 990, h: 2090, hinta: 336286, nimi: 'Varasto-ovi', laji: 'varasto-ovi', malli: 'Varasto-ovi VO3',
     kuva: 'img/ovi-varasto.jpg', info: '990 × 2090 mm, tummanruskea',
     ulkovari: 'RR32', turva: false, lampo: false,
     valinnat: [['Lasi', 'Ei lasia'], ['Lukitus', 'Yksi lukko'],
-    ['Väri', 'Ulkoa tummanruskea, sisältä valkoinen']]
+    ['Väri', 'Tummanruskea, sisältä valkoinen']]
   };
   /* kiintea: tarjouksen MEKA-aukot eivät aukea. ulko: aukon ulkopinnan väri,
      kun se poikkeaa talon mustasta. */
@@ -9721,18 +9733,91 @@ renderGlass29(); renderK210();
     } catch (e) { }
     return out;
   }
-  function yhtOtsikko(r) {
-    var osat = [];
-    osat.push((r.isDoor ? 'Ovi ' : 'Ikkuna ') + r.no);
-    if (r.isDoor) {
-      var sn = snapOf(r);
-      osat.push(sn.name);
-    } else {
-      var c = r.cfg || r.base;
-      osat.push((r.nimi && !changed(r)) ? r.nimi : rowName(c));
-    }
-    osat.push(sizeOf(r));
-    return osat.join(' · ');
+  /* Tarjouksen 27632 aukkokohtaiset tiedot stagingin Valintojen yhteenvedosta
+     (raatalointi-27632-valinnat.md, luettu 30.11.2026). Arvot ovat Kasken omia,
+     jotta yhteenveto vastaa tarjousta sanasta sanaan. Koko tulee aukolta. */
+  var TASO_MEKA = 'Uw 0,99, Rw 44 dB';
+  var VALK = 'NCS S 0502-Y Valkoinen';
+  function mekaTiedot(ulko) {
+    return [
+      ['Rakenne', [['Malli', 'A'], ['Tyyppi', 'Kiinteä ikkuna, MEKA'], ['Karmisyvyys', '170 mm'],
+        ['Karmireiät', 'Ei']]],
+      ['Värit', [['Ulkoväri, karmialumiini', ulko], ['Sisäväri, puuosat', VALK]]],
+      ['Lasit', [['Sisälasi', 'Selektiivi 4 mm'], ['Välilasi', 'Float F4'],
+        ['Ulkolasi', 'Huurtumaton 4 mm'], ['Välilista', 'TGI20 harmaa'],
+        ['Signaalilasi', 'Ei'], ['Suoritustaso', TASO_MEKA]]],
+      ['Varusteet ja lukitus', [['Lukitus', 'Ei avattava, ei lukitusta']]],
+      ['Asennus', [['Asennus', 'Ei asennusta']]]
+    ];
+  }
+  function mseaTiedot(tyyppi, lukitus) {
+    return [
+      ['Rakenne', [['Malli', 'MSEA, rakenne Loisto'], ['Tyyppi', tyyppi], ['Karmisyvyys', '170 mm'],
+        ['Saranat', 'Vasemmalla, valkoiset'],
+        ['Aukipitolaitteet', 'Ylhäällä ja alhaalla, Autolock']]],
+      ['Värit', [['Ulkoväri', 'RAL 9010 Puhtaan valkoinen'], ['Sisäväri, puuosat', VALK]]],
+      ['Lasit', [['Sisälasi', 'Selektiivi 4 mm'], ['Välilasi', 'Float F4'],
+        ['Ulkolasi', 'Huurtumaton 4 mm'], ['Välilista', 'TGI18 harmaa'],
+        ['Suoritustaso', 'Uw 0,99, Rw 46 dB']]],
+      ['Varusteet ja lukitus', [['Lukitus ja varustelu', lukitus]]],
+      ['Asennus', [['Asennus', 'Ei asennusta']]]
+    ];
+  }
+  function oviTiedot(o) {
+    return [
+      ['Rakenne', [['Malli', o.malli], ['Karmisyvyys', o.karmi], ['Kynnys', o.kynnys],
+        ['Helapaketti', o.hela], ['Painike', o.painike], ['Kätisyys', 'Oikea, avautuu sisään']]],
+      ['Värit', [['Ulkoväri', o.ulko], ['Sisäväri', VALK], ['Tiivisteet', 'Harmaat']]],
+      ['Lasit', [['Lasi', o.lasi], ['Lasitus', o.lasitus], ['Suoritustaso', o.taso]]],
+      ['Varusteet ja lukitus', [['Lukitus', o.luk], ['Lisävarusteet', o.lisa]]],
+      ['Asennus', [['Asennus', 'Ei asennusta']]]
+    ];
+  }
+  var TIEDOT = {
+    'Mh1|1|ikkuna': mekaTiedot('RR 33 Musta'),
+    'Mh2|1|ikkuna': mekaTiedot('RR 33 Musta'),
+    'Ohh|1|ikkuna': mekaTiedot('RR 33 Musta'),
+    'Ohh|2|ikkuna': mekaTiedot('RR 33 Musta'),
+    'Ohh|3|ikkuna': mekaTiedot('RR 33 Musta'),
+    'Keittiö|1|ikkuna': mekaTiedot('RR 33 Musta'),
+    'Sauna ja Ph|1|ikkuna': mseaTiedot('Avattava ikkuna',
+      'Sisäpuitteen lukko, peitekilpi Mira, läpällinen valkoinen'),
+    'Sauna ja Ph|2|ikkuna': mseaTiedot('Tuuletusikkuna', 'Pitkäsulkija, MIRA-painike valkoinen'),
+    'Khh|1|ovi': oviTiedot({
+      malli: 'Parvekeovi POAL 10x21, Thermo-ovi', karmi: '130 mm', kynnys: 'Koivu',
+      hela: '14 Easy', painike: 'Hoppe New York', ulko: 'RAL 9010 Puhtaan valkoinen',
+      lasi: 'Kuvioitu näkösuoja, Crepi', lasitus: 'Float F6 / Crepi 4 mm / Float F6',
+      taso: 'Ud 0,80, Rw 30 dB', luk: 'Käyttölukko ja turvalukko Abloy 4181', lisa: 'Ei'
+    }),
+    'Ohh|1|ovi': oviTiedot({
+      malli: 'Parvekeovi POAL 14x21, Thermo-ovi', karmi: '170 mm', kynnys: 'Koivu',
+      hela: '14 Easy', painike: 'Hoppe New York', ulko: 'RR 32 Tummanruskea',
+      lasi: 'Kirkas, karkaistu', lasitus: 'Karkaistu 4 mm / Float F4 / karkaistu 4 mm',
+      taso: 'Ud 0,80, Rw 30 dB', luk: 'Käyttölukko ja turvalukko Abloy 4181',
+      lisa: 'Levike oven vieressä, malli 8'
+    }),
+    'Eteinen|1|ovi': oviTiedot({
+      malli: 'Ulko-ovi Ofelia, Thermo-ovi', karmi: '170 mm', kynnys: 'Koivu',
+      hela: '14 Easy', painike: 'Hoppe New York', ulko: 'RR 32 Tummanruskea',
+      lasi: 'Kirkas', lasitus: 'Float F6 / Float F4 / Float F6',
+      taso: 'Ud 0,80, Rw 27 dB', luk: 'Käyttölukko ja turvalukko Abloy 4181',
+      lisa: 'Murtosuojarauta 300 mm'
+    }),
+    'Varasto|1|ovi': oviTiedot({
+      malli: 'Varasto-ovi VO3, FI 1.0', karmi: '92 mm', kynnys: 'Kynnys',
+      hela: 'Helapaketti 1', painike: '1058 kromattu', ulko: 'RR 32 Tummanruskea',
+      lasi: 'Ei lasia', lasitus: 'Ei lasia', taso: 'Ud 0,82',
+      luk: 'Yksi lukko KP4190, ei turvalukkoa', lisa: 'Uritus sisäpuolella'
+    })
+  };
+  function tarjousTiedot(r) {
+    return TIEDOT[r.room + '|' + r.no + '|' + (r.isDoor ? 'ovi' : 'ikkuna')] || null;
+  }
+
+  function yhtTuote(r) {
+    if (r.isDoor) return snapOf(r).name;
+    var c = r.cfg || r.base;
+    return (r.nimi && !changed(r)) ? r.nimi : rowName(c);
   }
   function yhtArvo(dd, vanha, uusi) {
     if (vanha === uusi) { dd.textContent = uusi; return; }
@@ -9741,18 +9826,54 @@ renderGlass29(); renderK210();
     b3.textContent = uusi;
     dd.appendChild(b3);
   }
-  function yhtLista(r) {
-    var dl = D.createElement('dl');
-    dl.className = 'x-yhtl';
-    yhtRivit(r).forEach(function (x) {
-      var dt = D.createElement('dt');
-      dt.textContent = x[0];
-      var dd = D.createElement('dd');
-      yhtArvo(dd, x[1], x[2]);
-      dl.appendChild(dt);
-      dl.appendChild(dd);
+  /* Koko ominaisuuslista on kytkimen takana: muutoskoonnos on luettavampi,
+     mutta joku haluaa nähdä kaiken, mitä aukkoon tulee. */
+  var tiedotPaalla = false;
+  function tiedotLista(r) {
+    var tiedot = tarjousTiedot(r);
+    if (!tiedot) return null;
+    /* Proton omat valinnat näkyvät omina riveinään, koska Kasken lasirakennetta
+       ei voi laskea niistä: muutettu arvo on vanha → uusi. */
+    var omat = yhtRivit(r);
+    var box = D.createElement('div');
+    box.className = 'x-yhtkaikki';
+    tiedot.forEach(function (ryhma) {
+      var h4 = D.createElement('p');
+      h4.className = 'sm b x-yhtrh';
+      h4.textContent = ryhma[0];
+      box.appendChild(h4);
+      var dl = D.createElement('dl');
+      dl.className = 'x-yhtl';
+      ryhma[1].forEach(function (x) {
+        var dt = D.createElement('dt');
+        dt.textContent = x[0];
+        var dd = D.createElement('dd');
+        yhtArvo(dd, x[1], x[1]);
+        dl.appendChild(dt);
+        dl.appendChild(dd);
+      });
+      /* Ostajan omat valinnat ryhmänsä perään, jottei sama asia toistu. */
+      omat.forEach(function (x) {
+        if (x[0] === 'Lasitaso' || x[0] === 'Lasit') { if (ryhma[0] !== 'Lasit') return; }
+        else if (x[0] === 'Lisävarusteet') { if (ryhma[0] !== 'Varusteet ja lukitus') return; }
+        else return;
+        if (x[1] === x[2] && (x[2] === 'Ei' || x[2] === 'Vakiolasit')) return;
+        var dt2 = D.createElement('dt');
+        dt2.textContent = x[0] === 'Lasit' ? 'Lasivalinnat' : x[0];
+        var dd2 = D.createElement('dd');
+        yhtArvo(dd2, x[1], x[2]);
+        dl.appendChild(dt2);
+        dl.appendChild(dd2);
+      });
+      box.appendChild(dl);
     });
-    return dl;
+    if (changed(r) && !r.isDoor) {
+      var huom = D.createElement('p');
+      huom.className = 'sm mu';
+      huom.textContent = 'Kaski vahvistaa muutetun lasirakenteen ennen tilausta.';
+      box.appendChild(huom);
+    }
+    return box;
   }
   function yhtAukko(r) {
     var muuttunut = changed(r);
@@ -9762,63 +9883,42 @@ renderGlass29(); renderK210();
     otsikko.className = 'x-yhtotsikko';
     var nimi = D.createElement('span');
     nimi.className = 'b';
-    nimi.textContent = yhtOtsikko(r);
+    nimi.textContent = label(r) + ' · ' + yhtTuote(r) + ' · ' + sizeOf(r);
     otsikko.appendChild(nimi);
     var hinta2 = D.createElement('span');
     hinta2.className = 'num';
     hinta2.textContent = muuttunut ? deltaTxt(r) : '';
     otsikko.appendChild(hinta2);
     box.appendChild(otsikko);
-    if (muuttunut) {
-      box.appendChild(yhtLista(r));
-    } else {
-      /* Muuttamaton aukko tiiviisti: tuote ja väri riittävät, loput avaamalla. */
-      var det = D.createElement('details');
-      det.className = 'x-er x-rasel x-yhtdet';
-      var sm = D.createElement('summary');
-      var sa = D.createElement('span');
-      sa.className = 'x-sumo';
-      sa.textContent = 'Näytä yhteenveto';
-      var sp = D.createElement('span');
-      sp.className = 'x-sumk';
-      sp.textContent = 'Piilota yhteenveto';
-      sm.appendChild(sa);
-      sm.appendChild(sp);
-      det.appendChild(sm);
-      det.appendChild(yhtLista(r));
-      var tiivis = D.createElement('p');
-      tiivis.className = 'sm mu x-yhttiivis';
-      /* Tiiviillä rivillä väri, koska tuote on jo otsikossa. */
-      var vari = '';
-      yhtRivit(r).forEach(function (x) { if (!vari && x[0] === 'Väri') vari = x[2]; });
-      tiivis.textContent = vari;
-      box.appendChild(tiivis);
-      box.appendChild(det);
+    if (muuttunut) box.appendChild(muutosUl(changeRows(r)));
+    if (tiedotPaalla) {
+      var t2 = tiedotLista(r);
+      if (t2) box.appendChild(t2);
     }
     return box;
+  }
+  function yhtKytkin() {
+    var b2 = D.createElement('button');
+    b2.type = 'button';
+    b2.className = 'lk x-yhtsw';
+    b2.setAttribute('aria-pressed', tiedotPaalla ? 'true' : 'false');
+    b2.textContent = tiedotPaalla ? 'Piilota ominaisuudet' : 'Näytä kaikki ominaisuudet';
+    return b2;
   }
   function fillYht(box) {
     if (!box) return;
     box.textContent = '';
-    var huoneet = [];
-    RW.forEach(function (r) {
-      var e = null;
-      huoneet.forEach(function (x) { if (x.nimi === r.room) e = x; });
-      if (!e) { e = { nimi: r.room, rows: [] }; huoneet.push(e); }
-      e.rows.push(r);
-    });
-    huoneet.forEach(function (h2) {
-      var sec = D.createElement('section');
-      sec.className = 'x-yhthuone';
-      var hh = D.createElement('h3');
-      hh.className = 't3';
-      hh.textContent = h2.nimi;
-      sec.appendChild(hh);
-      /* Muutetut ensin: ostaja tarkistaa ne, muut vain varmistuksena. */
-      h2.rows.filter(changed).forEach(function (r) { sec.appendChild(yhtAukko(r)); });
-      h2.rows.filter(function (r) { return !changed(r); }).forEach(function (r) { sec.appendChild(yhtAukko(r)); });
-      box.appendChild(sec);
-    });
+    box.appendChild(yhtKytkin());
+    var muutetut = RW.filter(changed), muut = RW.filter(function (r) { return !changed(r); });
+    muutetut.forEach(function (r) { box.appendChild(yhtAukko(r)); });
+    if (!muut.length) return;
+    if (muutetut.length) {
+      var h3 = D.createElement('p');
+      h3.className = 'sm b x-yhtmuuth';
+      h3.textContent = 'Muut aukot lähtevät talotehtaan valinnoilla';
+      box.appendChild(h3);
+    }
+    muut.forEach(function (r) { box.appendChild(yhtAukko(r)); });
   }
 
   function fillList(dl) {
@@ -9975,8 +10075,10 @@ renderGlass29(); renderK210();
     /* Yksi rivi siitä, kuinka moneen aukkoon on koskettu. Talotehtaan nimeä
        ei taivuteta missään, koska ylläpitäjä syöttää sen perusmuodossa. */
     var muutettuja = changedRows().length;
-    if (ls) ls.textContent = 'Tarkista valinnat ennen lähettämistä.'
-      + (muutettuja === 1 ? ' Muutit yhden aukon.' : (muutettuja ? ' Muutit ' + muutettuja + ' aukkoa.' : ''));
+    if (ls) ls.textContent = muutettuja
+      ? 'Tarkista valinnat ennen lähettämistä.'
+        + (muutettuja === 1 ? ' Muutit yhden aukon.' : ' Muutit ' + muutettuja + ' aukkoa.')
+      : 'Et muuttanut talotehtaan valintoja. Lähetät ne sellaisinaan.';
     if (lt) lt.hidden = !pay;
     if (la) la.textContent = T.tuntematon ? CFG.phText : (T.ph ? 'noin ' + hinta(T.s, true) : eur(T.s));
     if (lg) lg.textContent = pay ? 'Maksa ja lähetä' : 'Lähetä valinnat';
@@ -10767,6 +10869,14 @@ renderGlass29(); renderK210();
 
   var _render = render;
   render = function () { _render(); paint(); };
+
+  D.addEventListener('click', function (e) {
+    var sw = e.target.closest ? e.target.closest('.x-yhtsw') : null;
+    if (!sw) return;
+    e.preventDefault();
+    tiedotPaalla = !tiedotPaalla;
+    raRender();
+  }, true);
 
   /* Massamuokkauksen oma päivitys ei kulje renderin kautta, joten lukot ja
      huomautukset piirretaan uudestaan myös siellä tehdyn valinnan jälkeen. */
