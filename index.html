@@ -1403,6 +1403,11 @@ button.ccard .b{font-weight:400;color:var(--mu,#6b6b6b)}
    riveinään, sisennettyinä ja vaimeampina, mutta samassa hintasarakkeessa. */
 .x-erl .x-mrow{font-weight:400;color:var(--mu,#6b6b6b)}
 .x-erl dt.x-mrow{padding-left:16px}
+
+/* Ostajan massamuokkauksessa sivupalkki kertoo vain muutoksen hinnan: Kasken
+   tuotesummat ja kuluttajan suunnitelmaluvut eivät kuulu ostajan tilaan. */
+.x-ramassview aside .x-newtot,
+.x-ramassview aside .opt2 .lines{display:none}
 /* Kierros 31: hi-fi koko polulle. Kierroksen 27 x-hifi-kerros laajennettu tuotesivulta
    kaikkiin näkymiin: Kasken fontit ja värit, typografinen hierarkia, tilat ja kosketusalueet.
    Tuotesivun omat säännöt (#v-tuote.x-hifi) ovat tarkempia ja voittavat, joten se pysyy ennallaan. */
@@ -2158,7 +2163,7 @@ body.x-tbon .x-mbar .btn { background:var(--tb-ink,#262626);border-color:var(--t
       <div class="lab"><h2 id="s-var-ovi" class="t3">Väri</h2><p class="sm mu">Valitse ulko- ja sisäpuolen väri. Molemmat ovat valkoiset, ellet valitse toisin.</p></div>
       <div class="vgrid">
         <div class="s24">
-          <div class="s8"><p class="b">Ulkopuoli</p><div class="cgrid"><button type="button" class="ccard" aria-pressed="true"><span class="sq" style="background:rgb(253,253,245)"></span><span><span class="b">S 0502-Y</span><br>Valkoinen</span></button><button type="button" class="ccard" aria-pressed="false"><span class="sq" style="background:#a5b2b8"></span><span><span class="b">RR21</span><br>Vaaleanharmaa</span></button><button type="button" class="ccard" aria-pressed="false"><span class="sq" style="background:#757474"></span><span><span class="b">RR23</span><br>Tummanharmaa</span></button><button type="button" class="ccard" aria-pressed="false"><span class="sq" style="background:rgb(94,77,68)"></span><span><span class="b">TTM 540X</span><br>Keskiruskea</span></button><button type="button" class="ccard" aria-pressed="false"><span class="sq" style="background:#3D2100"></span><span><span class="b">RR32</span><br>Tummanruskea</span></button><button type="button" class="ccard" aria-pressed="false"><span class="sq" style="background:#7d0b15"></span><span><span class="b">RR29</span><br>Punainen</span></button></div><details class="mx"><summary class="more"><span class="cl2">Näytä kaikki värit</span><span class="op">Näytä vähemmän</span></summary><div class="mxb"><div class="f"><label for="hae-vari-ovi">Hae värikoodilla tai nimellä</label><input id="hae-vari-ovi" class="in" type="text" placeholder="esim. RR33"></div><div class="ph" role="img" aria-label="Paikka Kasken ovivärikartalle ja Kaski Musta -väreille" style="height:120px;border-radius:6px">[Kasken ovivärit ja Kaski Musta: myös tiiviste, välilista ja saranat mustina, +16,54 €]</div></div></details></div>
+          <div class="s8"><p class="b">Ulkopuoli</p><div class="cgrid"><button type="button" class="ccard" aria-pressed="true"><span class="sq" style="background:rgb(253,253,245)"></span><span><span class="b">S 0502-Y</span><br>Valkoinen</span></button><button type="button" class="ccard" aria-pressed="false"><span class="sq" style="background:#a5b2b8"></span><span><span class="b">RR21</span><br>Vaaleanharmaa</span></button><button type="button" class="ccard" aria-pressed="false"><span class="sq" style="background:#757474"></span><span><span class="b">RR23</span><br>Tummanharmaa</span></button><button type="button" class="ccard" aria-pressed="false"><span class="sq" style="background:rgb(94,77,68)"></span><span><span class="b">TTM 540X</span><br>Keskiruskea</span></button><button type="button" class="ccard" aria-pressed="false"><span class="sq" style="background:#3D2100"></span><span><span class="b">RR32</span><br>Tummanruskea</span></button><button type="button" class="ccard" aria-pressed="false"><span class="sq" style="background:#7d0b15"></span><span><span class="b">RR29</span><br>Punainen</span></button></div><details class="mx"><summary class="more"><span class="cl2">Näytä kaikki värit</span><span class="op">Näytä vähemmän</span></summary><div class="mxb"><div class="f"><label for="hae-vari-ovi">Hae värikoodilla tai nimellä</label><input id="hae-vari-ovi" class="in" type="text" placeholder="esim. RR33"></div><div class="ph" role="img" aria-label="Paikka Kasken ovivärikartalle" style="height:120px;border-radius:6px">[Kasken ovivärikartta]</div><p class="sm">Kaski Musta: myös tiiviste, välilista ja saranat mustina, +16,54 €.</p></div></details></div>
           <details class="mx x-inopen" open><summary class="more"><span class="cl2">Eri väri sisäpuolelle</span><span class="op">Sama väri sisälle ja ulos</span></summary><div class="mxb"><div class="s8"><p class="b">Sisäpuoli</p><div class="cgrid"><button type="button" class="ccard" aria-pressed="true"><span class="sq" style="background:rgb(253,253,245)"></span><span><span class="b">S 0502-Y</span><br>Valkoinen</span></button><button type="button" class="ccard" aria-pressed="false"><span class="sq" style="background:#a5b2b8"></span><span><span class="b">RR21</span><br>Vaaleanharmaa</span></button><button type="button" class="ccard" aria-pressed="false"><span class="sq" style="background:#757474"></span><span><span class="b">RR23</span><br>Tummanharmaa</span></button><button type="button" class="ccard" aria-pressed="false"><span class="sq" style="background:rgb(94,77,68)"></span><span><span class="b">TTM 540X</span><br>Keskiruskea</span></button><button type="button" class="ccard" aria-pressed="false"><span class="sq" style="background:#3D2100"></span><span><span class="b">RR32</span><br>Tummanruskea</span></button><button type="button" class="ccard" aria-pressed="false"><span class="sq" style="background:#7d0b15"></span><span><span class="b">RR29</span><br>Punainen</span></button></div></div></div></details>
         </div>
       </div>
@@ -10070,6 +10075,14 @@ renderGlass29(); renderK210();
 
   /* Iso luku sivupalkissa on muutoksen hinta, ei ikkunan kokonaishinta.
      Kokonaishinta jää erittelyyn. Sama luku näkyy mobiilin alapalkissa. */
+  /* Onko aukon elävä tila eri kuin talotehtaan valinta: muokkauksen aikana
+     vertailu tehdään kesken olevaan tilaan, ei vielä tallennettuun. */
+  function elava(r) {
+    try {
+      if (r.isDoor) return look(doorSnap(copy(door))) !== (r.dbase.raw || look(r.dbase));
+      return winLook(draft) !== winLook(r.base);
+    } catch (e) { return changed(r); }
+  }
   function deltaLine(v, r) {
     var side = v.querySelector('aside.side'); if (!side) return;
     var big = side.querySelector('p.big'); if (!big) return;
@@ -10085,9 +10098,11 @@ renderGlass29(); renderK210();
       if (e2 !== null) x = { d: e2, ph: true, tuntematon: false };
     }
     setText(big, x.tuntematon ? CFG.phText : (x.d > 0 ? '+' + hinta(x.d, x.ph) : hinta(0, false)));
+    /* Nolla tarkoittaa kahta eri asiaa: valinta on yhä talotehtaan tai se on
+       vaihdettu eikä vaihto maksa. Teksti kertoo kumpi. */
     p.textContent = x.tuntematon ? 'Muutoksen hinta tarkentuu.'
       : (x.d > 0 ? 'Lisähinta talotehtaan valintaan. Talotehtaan valinta sisältyy talokauppaan.'
-        : (x.d < 0 ? 'Ei lisähintaa. Talotehtaan valinta sisältyy talokauppaan.'
+        : (elava(r) ? 'Ei lisähintaa talotehtaan valintaan, joka sisältyy talokauppaan.'
           : 'Sama kuin talotehtaan valinta, joka sisältyy talokauppaan.'));
   }
 
@@ -10112,10 +10127,26 @@ renderGlass29(); renderK210();
           setText($('.x-racxt', bx), null);
           var ml = massLim(), lukossa = ml.filter(function (k) { return LIM[k] && LIM[k].lukko; });
           var nimet = lukossa.map(function (k) { return (LIM[k].lukkoOtsikko || LIM[k].otsikko).toLowerCase(); });
+          /* Luettelo pilkuilla ja viimeinen ja-sanalla, ja monikko kun nimiä on
+             useampi: "Ikkunan tyyppi, väri ja turvallisuus tulevat...". */
+          var lista = nimet.length < 2 ? nimet.join('')
+            : nimet.slice(0, -1).join(', ') + ' ja ' + nimet[nimet.length - 1];
           setText($('.x-racxi', bx), 'Muutos koskee kaikkia valitsemiasi aukkoja. Näet hinnan muutoksen oikealla.'
-            + (nimet.length ? ' ' + cap(nimet.join(' ja ')) + ' tulee talon suunnitelmasta, eikä sitä muuteta täällä.' : ''));
+            + (nimet.length ? ' ' + cap(lista)
+              + (nimet.length > 1 ? ' tulevat talon suunnitelmasta, eikä niitä muuteta täällä.'
+                : ' tulee talon suunnitelmasta, eikä sitä muuteta täällä.') : ''));
           limOn(vm, { rajat: ml });
           massOsittain(vm, massSnap ? massSnap.ids.map(find).filter(Boolean) : []);
+          /* Ostaja ei näe Kasken tuotesummia eikä kuluttajan sanastoa: hän maksaa
+             vain muutoksen. Summarivit piilotetaan tyylillä, koska näkymän oma
+             koodi kirjoittaa ne uudestaan jokaisella valinnalla. */
+          var mas = vm.querySelector('aside');
+          if (mas) {
+            var sb = mas.querySelector('p.sm > span.b');
+            if (sb && /Suunnitelma ei muutu/.test(txt(sb))) setText(sb, 'Talosi valinnat eivät muutu');
+            setText(mas.querySelector('p.mu2'),
+              'Hinta on muutos nykyisiin valintoihisi. Sis. alv. Talotehtaan valinnat sisältyvät talokauppaan.');
+          }
         } else {
           setText(vm.querySelector('h1'), null);
           setText($('.x-racxt', bx), null); setText($('.x-racxi', bx), null); limOff(vm);
@@ -10240,6 +10271,14 @@ renderGlass29(); renderK210();
 
   var _render = render;
   render = function () { _render(); paint(); };
+
+  /* Massamuokkauksen oma päivitys ei kulje renderin kautta, joten lukot ja
+     huomautukset piirretaan uudestaan myös siellä tehdyn valinnan jälkeen. */
+  if (VIEW[K5]) {
+    VIEW[K5].addEventListener('click', function () {
+      if (massOn) setTimeout(function () { paint(); }, 0);
+    }, true);
+  }
 
   /* Oven mallivalinta ei kutsu rendera, joten hintateksti päivitetään myös sitä kautta. */
   if (typeof renderDoor === 'function') {
