@@ -1318,7 +1318,7 @@ select.x-sel[data-pro="hela"] { width:100%;max-width:none }
    Varit tulevat talotehtaan poleteista, jotta seuraava talotehdas saa omansa. */
 #v-ra-tarjous, #v-ra-tarjous > .w{background:var(--tb-pinta,#f2f1ef)}
 #v-ra-tarjous .room2 .it{align-items:start;background:var(--tb-sivu,#fff);border-top:0;border-bottom:0;
-  border-radius:var(--tb-r,6px);padding:18px 20px;margin-bottom:12px}
+  border-radius:10px;padding:18px 20px;margin-bottom:12px}
 #v-ra-tarjous .room2 .it+.it{border-top:0}
 #v-ra-tarjous .ysum{background:var(--tb-sivu,#fff)}
 /* Tilaviestit ovat samaa pintaa kuin kortit, muuten ne katoavat taustaan. */
@@ -1367,6 +1367,16 @@ body.x-tbon { background:var(--tb-sivu,#fff) }
 body.x-tbon .x-mbar { background:var(--tb-sivu,#fff);border-top-color:var(--tb-ink,#262626) }
 body.x-tbon .x-mbar .btn { background:var(--tb-ink,#262626);border-color:var(--tb-ink,#262626);color:#fff }
 
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
 /* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
    tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
    on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
