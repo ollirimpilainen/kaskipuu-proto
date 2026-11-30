@@ -1296,6 +1296,12 @@ select.x-sel[data-pro="hela"] { width:100%;max-width:none }
    koska sivupalkki on kiinnitetty. */
 #v-ra-tarjous aside.ysum{max-height:calc(100vh - 48px);overflow:auto}
 #v-ra-tarjous .x-rabaseh{margin-bottom:2px}
+
+/* Vahvistus ennen lähettämistä: sama valintaruudun mitoitus kuin lisävarusteissa. */
+#v-ra-laheta .x-ralok{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;margin-top:24px;padding-top:16px;border-top:1px solid var(--ln);cursor:pointer}
+#v-ra-laheta .x-ralok input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;accent-color:#111010}
+#v-ra-laheta .x-ralok .ttl{font-weight:650;font-size:16px}
+#v-ra-laheta .x-ralwhy{margin-top:8px}
 /* Kierros 32: talotehtaan brändikerros ra-näkymissä.
    Kaikki värit ja fontit tulevat r32.js:n TB-objektista muuttujina, joten
    toisen talotehtaan ilme ei vaadi muutoksia tähän tiedostoon. */
@@ -8392,18 +8398,18 @@ renderGlass29(); renderK210();
   var OFFER = [
     { room: 'Mh1', preset: 'Makuuhuone', items: [{ w: 990, h: 2090, hinta: 99516 }] },
     { room: 'Mh2', preset: 'Makuuhuone', items: [{ w: 990, h: 2090, hinta: 105696 }] },
-    { room: 'Khh', preset: 'Muu', items: [{ door: true, w: 990, h: 2090, hinta: 480230, nimi: 'Parvekeovi, alumiini', laji: 'parvekeovi' }] },
+    { room: 'Khh', preset: 'Muu', items: [{ door: true, w: 990, h: 2090, hinta: 480230, nimi: 'Parvekeovi, alumiini', laji: 'parvekeovi', kuva: 'img/ovi-alumiini.jpg' }] },
     {
       room: 'Sauna ja Ph', preset: 'Kylpyhuone',
       items: [{ w: 690, h: 690, hinta: 53022 }, { w: 690, h: 690, hinta: 56398, nimi: 'Tuuletusikkuna, 1 osa' }]
     },
     {
       room: 'Ohh', preset: 'Olohuone', items: [{ w: 690, h: 2090, hinta: 82484 }, { w: 890, h: 2090, hinta: 93839 },
-      { door: true, w: 1390, h: 2090, hinta: 746740, nimi: 'Parvekeovi, alumiini', laji: 'parvekeovi' }, { w: 690, h: 2090, hinta: 82484 }]
+      { door: true, w: 1390, h: 2090, hinta: 746740, nimi: 'Parvekeovi, alumiini', laji: 'parvekeovi', kuva: 'img/ovi-alumiini.jpg' }, { w: 690, h: 2090, hinta: 82484 }]
     },
     { room: 'Keittiö', preset: 'Keittiö', items: [{ w: 1390, h: 690, hinta: 63320 }] },
-    { room: 'Eteinen', preset: 'Eteinen', items: [{ door: true, w: 990, h: 2090, hinta: 417196, nimi: 'Ulko-ovi, Kaski Design' }] },
-    { room: 'Varasto', preset: 'Muu', items: [{ door: true, w: 990, h: 2090, hinta: 336286, nimi: 'Varasto-ovi', laji: 'varasto-ovi' }] }
+    { room: 'Eteinen', preset: 'Eteinen', items: [{ door: true, w: 990, h: 2090, hinta: 417196, nimi: 'Ulko-ovi, Kaski Design', kuva: 'img/ovi-design.jpg' }] },
+    { room: 'Varasto', preset: 'Muu', items: [{ door: true, w: 990, h: 2090, hinta: 336286, nimi: 'Varasto-ovi', laji: 'varasto-ovi', kuva: 'img/ovi-varasto.jpg' }] }
   ];
 
   var RW = [], built = false, rseq = 0, active = null, sentSig = null;
@@ -8483,7 +8489,8 @@ renderGlass29(); renderK210();
           if (x.nimi) d.name = x.nimi;
           RW.push({
             id: 'ra' + (++rseq), room: g.room, isDoor: true, laji: x.laji || 'ulko-ovi',
-            kuvaton: !!x.nimi, dbase: d, dsnap: null, rajat: rajat, oprice: x.hinta || 0
+            kuva: x.kuva || null, kuvaton: !!x.nimi && !x.kuva,
+            dbase: d, dsnap: null, rajat: rajat, oprice: x.hinta || 0
           });
         } else {
           n++;
@@ -8499,7 +8506,9 @@ renderGlass29(); renderK210();
   function find(id) { for (var i = 0; i < RW.length; i++) if (RW[i].id === id) return RW[i]; return null; }
   function changed(r) { return r.isDoor ? !!r.dsnap : !!r.cfg; }
   function snapOf(r) { return r.isDoor ? (r.dsnap || r.dbase) : null; }
-  function label(r) { return r.room + ', ' + (r.isDoor ? (r.laji || 'ulko-ovi') : 'ikkuna ' + r.no); }
+  /* Tarjouksen laji pätee niin kauan kuin rivi on talotehtaan valinta. Oma valinta
+     tehdään proton ovikonfiguraattorilla, jonka tuote on ulko-ovi. */
+  function label(r) { return r.room + ', ' + (r.isDoor ? (!changed(r) && r.laji ? r.laji : 'ulko-ovi') : 'ikkuna ' + r.no); }
   function sizeOf(r) { return r.isDoor ? String(r.dbase.info).split(',')[0] : sizeText(r.base); }
 
   /* ---------- hinta on aina erotus talotehtaan valintaan ---------- */
@@ -8584,7 +8593,11 @@ renderGlass29(); renderK210();
     + '<dl class="x-erl x-rallist"></dl>'
     + '<div class="tot x-raltot"><span class="sm b">Maksat nyt</span><span class="v num x-ralamt"></span>'
     + '<span class="sm">Sis. alv. Talotehtaan valinnat sisältyvät talokauppaan.</span></div>'
-    + '<p style="margin-top:24px"><a class="btn x-pri x-ralgo" href="#ra-vahvistus" role="button">Lähetä valinnat</a></p>'
+    + '<label class="x-ralok"><input type="checkbox">'
+    + '<span class="ttl">Olen käynyt valinnat läpi</span></label>'
+    + '<p style="margin-top:24px"><a class="btn x-pri x-ralgo" href="#ra-vahvistus" role="button"'
+    + ' aria-describedby="ra-lwhy">Lähetä valinnat</a></p>'
+    + '<p class="sm mu x-ralwhy" id="ra-lwhy">Merkitse ensin, että olet käynyt valinnat läpi.</p>'
     + '</section></main>');
 
   var VC = shell('ra-vahvistus', 'ra-vahvistus',
@@ -8604,6 +8617,18 @@ renderGlass29(); renderK210();
   var RAKEYS = ['ra-tarjous', 'ra-laheta', 'ra-vahvistus'];
 
   var roomsEl = V.querySelector('.x-rarooms');
+
+  /* Ostaja kuittaa valinnat kerran ennen lähettämistä, ei jokaista aukkoa erikseen. */
+  var okBox = VL.querySelector('.x-ralok input'), okSig = null;
+  function okSync() {
+    var lg = VL.querySelector('.x-ralgo'), why = VL.querySelector('.x-ralwhy');
+    var on = !!(okBox && okBox.checked);
+    if (lg) { if (on) lg.removeAttribute('aria-disabled'); else lg.setAttribute('aria-disabled', 'true'); }
+    if (why) why.hidden = on;
+  }
+  if (okBox) okBox.addEventListener('change', function () { okSig = okBox.checked ? sig() : null; okSync(); });
+  function okClear() { if (okBox) okBox.checked = false; okSig = null; okSync(); }
+  okSync();
 
   /* ---------- massamuokkaus: ostaja muuttaa useaa aukkoa kerralla ----------
      Sama näkymä ja sama tapa kuin kuluttajan ostoskorissa. Ovet eivät ole mukana,
@@ -8690,15 +8715,20 @@ renderGlass29(); renderK210();
     var im = $('img', el), nm = $('.it-txt p.b', el), inf = $('.it-txt p.sm', el), pe = $('.it-p', el);
     if (r.isDoor) {
       var s = snapOf(r);
-      /* Tarjouksen ovituotteista ei ole proton kuvaa, joten näytetään kuvapaikka
-         eikä toisen tuotteen kuvaa. Ostajan oma valinta saa taas oikean kuvan. */
-      if (im && r.kuvaton && !changed(r)) { im.setAttribute('src', PHIMG); im.setAttribute('alt', ''); }
+      /* Tarjouksen ovituote on eri kuin proton oletusovi, joten rivillä on Kasken
+         kuva siitä tuoteryhmästä. Ostajan oma valinta saa taas proton kuvan.
+         Jos Kasken kuvaa ei ole, näytetään kuvapaikka eikä väärän tuotteen kuvaa. */
+      if (im && r.kuva && !changed(r)) { im.setAttribute('src', r.kuva); im.setAttribute('alt', s.name); }
+      else if (im && r.kuvaton && !changed(r)) { im.setAttribute('src', PHIMG); im.setAttribute('alt', ''); }
       else if (im && s.img) { im.setAttribute('src', s.img); im.setAttribute('alt', s.name); }
       if (nm) nm.textContent = s.name;
       if (inf) inf.textContent = s.info;
     } else {
       var c = r.cfg || r.base;
-      if (im && jakos[c.jako]) { im.setAttribute('src', jakos[c.jako].src); im.setAttribute('alt', rowAlt(c)); }
+      if (im && jakos[c.jako]) {
+        im.setAttribute('src', jakos[c.jako].src);
+        im.setAttribute('alt', (r.nimi && !changed(r)) ? r.nimi : rowAlt(c));
+      }
       /* Tarjouksen tuotetta ei aina voi rakentaa proton valinnoista. Silloin rivi
          kertoo tarjouksen nimen, kunnes ostaja tekee oman valintansa. */
       if (nm) nm.textContent = (r.nimi && !changed(r)) ? r.nimi : rowName(c);
@@ -8905,7 +8935,9 @@ renderGlass29(); renderK210();
       : 'Et muuttanut talotehtaan valintoja, joten lähetät ne sellaisinaan.';
     if (lt) lt.hidden = !pay;
     if (la) la.textContent = T.ph ? CFG.phText : eur(T.s);
-    if (lg) lg.textContent = pay ? 'Maksa ja lähetä' : 'Lähetä valinnat';
+    if (lg) lg.textContent = pay ? 'Maksa ja lähetä' : (fresh ? 'Lähetä muutokset' : 'Lähetä valinnat');
+    /* Kuittaus koskee niitä valintoja, jotka olivat näkyvissä kuitattaessa. */
+    if (okBox && okBox.checked && okSig !== sig()) okClear(); else okSync();
 
     /* Kiitos */
     var vs = VC.querySelector('.x-ravsum'), vl = VC.querySelector('.x-ravlist'), vn = VC.querySelector('.x-ravnext');
@@ -9351,7 +9383,13 @@ renderGlass29(); renderK210();
       }
       return;
     }
-    if (e.target.closest('.x-ralgo') && VL.contains(e.target.closest('.x-ralgo'))) { sentSig = sig(); }
+    var lgo = e.target.closest('.x-ralgo');
+    if (lgo && VL.contains(lgo)) {
+      if (lgo.getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
+      sentSig = sig();
+      /* Seuraava lähetys kuitataan uudestaan. */
+      okClear();
+    }
   }, true);
 
   /* Tarjouksessa 27608 ei ole rajauksia, joten esimerkki on ilman niitä. Rajausten
