@@ -2120,6 +2120,46 @@ body.x-tbon .x-mbar .btn { background:var(--tb-ink,#262626);border-color:var(--t
 .x-tb.x-hifi header.top p { color:var(--tb-ink) }
 .x-tb.x-hifi .x-logo { color:var(--tb-ink) }
 .x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
 /* Kierros 36: kassan rahti, toimitusaika ja kommentti, mittauskäynti yhteydenottopyyntönä, 96 mm:n karmi */
 .x-call36 { margin:0;align-self:start }
 .x-k96[hidden], .x-k96n[hidden], [aria-labelledby="s-kuka"] > .pc[hidden] { display:none }
@@ -8787,9 +8827,15 @@ perfText = function (c) {
     var sd = tOn ? side29(c) : 1;
     return ['U 0,76 W/m²K', 'g ' + (aOn ? '0,32' : (sd === 2 || sd === 4 ? '0,45' : '0,46')), 'Rw 46 dB'];
   }
-  if (t === 1 || t === 3) return _ptR29(c);
-  var a = perfArr({ fixed: c.type !== refType, thermo: t === 2, turva: tOn ? side29(c) : 1, crepi: nOn && !c.nk, etsattu: nOn && !!c.nk, aur: aOn });
-  return a || [CFG.perfNone, CFG.perfNone, CFG.perfNone];
+  /* Perus ilman auringonsuojaa vanhalla taulukolla; auringonsuojan kanssa stagingin luvuilla,
+     koska vanha taulukko ei tunne yhdistelmää ja näytti paikkamerkit. */
+  if (t === 3 || (t === 1 && !aOn)) return _ptR29(c);
+  var o29 = { fixed: c.type !== refType, thermo: t === 2, turva: tOn ? side29(c) : 1, crepi: nOn && !c.nk, etsattu: nOn && !!c.nk, aur: aOn };
+  var a = perfArr(o29);
+  /* Mittaamaton yhdistelmä: näkösuoja ei muuta U- eikä Rw-arvoa, joten luvut auringonsuojalla ilman näkösuojaa. */
+  if (!a && aOn && nOn) { o29.crepi = false; o29.etsattu = false; a = perfArr(o29); }
+  if (!a && aOn && tOn) { o29.turva = 1; a = perfArr(o29); }
+  return a || _ptR29(c);
 };
 
 /* ---------- 210 mm:n hinta valinnan kohdalla ---------- */
@@ -9140,8 +9186,36 @@ renderGlass29(); renderK210();
     if (!x.tuntematon) return x;
     /* Oven hintaa ei tunneta kokonaisuutena, koska koko ei ole proton
        vakiokoko. Arvio tulee mallien hinnoista tarjouksen hintaan nähden. */
-    var e = oviArvio(r);
-    return e === null ? x : { d: e, ph: true, tuntematon: false };
+    var e = oviArvio(r), l = oviLisat(r);
+    if (e === null && !l) return x;
+    return { d: (e || 0) + l, ph: true, tuntematon: false };
+  }
+  /* Oven lisävarusteet ja lukitus, jotka ostaja lisää talotehtaan oveen. Hinnat ovat
+     samat kuin oven lisävarustenäkymässä (stagingin /Price), lukitus stagingin hinnoin. */
+  function senteiksi(t) {
+    var m = /(\d[\d\s]*)(?:,(\d{2}))?\s*€/.exec(String(t || ''));
+    return m ? parseInt(m[1].replace(/\s/g, ''), 10) * 100 + (m[2] ? parseInt(m[2], 10) : 0) : 0;
+  }
+  function oviLisat(r, st) {
+    st = st || (r && r.dsnap && r.dsnap.state);
+    if (!r || !r.isDoor || !st || !r.dbase || !r.dbase.state) return 0;
+    var da, db, s = 0;
+    try { da = doorInfo(r.dbase.state); db = doorInfo(st); } catch (e) { return 0; }
+    var L = VIEW['ovi-lisavarusteet'];
+    (db.adds || []).forEach(function (n) {
+      if ((da.adds || []).indexOf(n) >= 0 || !L) return;
+      var lab = null;
+      $$('label.orow', L).forEach(function (l) {
+        var t = l.querySelector('.ttl');
+        if (!lab && t && txt(t).toLowerCase() === String(n).toLowerCase()) lab = l;
+      });
+      if (!lab) return;
+      var ns = $$('.num', lab);
+      if (ns.length) s += senteiksi(txt(ns[ns.length - 1]));
+    });
+    var lk = function (n) { n = String(n || '').toLowerCase(); return /älylukko/.test(n) ? 67536 : (/lisäturva|turvalukko/.test(n) ? 19590 : 0); };
+    s += Math.max(0, lk(db.luk) - lk(da.luk));
+    return s;
   }
   function deltaTxt(r) {
     var x = delta(r);
@@ -9576,10 +9650,10 @@ renderGlass29(); renderK210();
            esitetä rivikohtaisina: changeRows jättää hinnat pois. */
         var da = doorInfo(r.dbase.state), db = doorInfo(r.dsnap.state);
         var vanhaOvi = r.malli || r.nimi || (da.typeName + ', ' + da.model);
-        var uusiOvi = db.typeName + ', ' + db.model;
+        var uusiOvi = samaMalli(r, r.dsnap.state) ? vanhaOvi : db.typeName + ', ' + db.model;
         if (vanhaOvi !== uusiOvi) out.push(['Malli', vanhaOvi + ' → ' + uusiOvi, null]);
         if (da.rak !== db.rak) out.push(['Rakenne', da.rak + ' → ' + db.rak, null]);
-        if (da.lasi !== db.lasi) out.push(['Lasi', (da.lasi || 'ei') + ' → ' + (db.lasi || 'ei'), null]);
+        if (!samaArvo(da.lasi, db.lasi)) out.push(['Lasi', (da.lasi || 'ei') + ' → ' + (db.lasi || 'ei'), null]);
         if (da.luk !== db.luk) out.push(['Lukitus', da.luk + ' → ' + db.luk, null]);
         if (da.color !== db.color) out.push(['Väri', da.color + ' → ' + db.color, null]);
         db.adds.filter(function (x) { return da.adds.indexOf(x) < 0; })
@@ -9773,14 +9847,14 @@ renderGlass29(); renderK210();
     var im = $('img', el), nm = $('.it-txt p.b', el), inf = $('.it-txt p.sm', el), pe = $('.it-p', el);
     if (r.isDoor) {
       el.classList.add('x-raovi');
-      var s = snapOf(r);
+      var s = snapOf(r), sm = changed(r) && samaMalli(r, r.dsnap && r.dsnap.state);
       /* Tarjouksen ovituote on eri kuin proton oletusovi, joten rivillä on Kasken
          kuva siitä tuoteryhmästä. Ostajan oma valinta saa taas proton kuvan.
          Jos Kasken kuvaa ei ole, näytetään kuvapaikka eikä väärän tuotteen kuvaa. */
-      if (im && r.kuva && !changed(r)) { im.setAttribute('src', r.kuva); im.setAttribute('alt', s.name); }
-      else if (im && r.kuvaton && !changed(r)) { im.setAttribute('src', PHIMG); im.setAttribute('alt', ''); }
+      if (im && r.kuva && (!changed(r) || sm)) { im.setAttribute('src', r.kuva); im.setAttribute('alt', s.name); }
+      else if (im && r.kuvaton && (!changed(r) || sm)) { im.setAttribute('src', PHIMG); im.setAttribute('alt', ''); }
       else if (im && s.img) { im.setAttribute('src', s.img); im.setAttribute('alt', s.name); }
-      if (nm) nm.textContent = s.name;
+      if (nm) nm.textContent = sm ? r.dbase.name : s.name;
       if (inf) inf.textContent = s.info;
     } else {
       var c = r.cfg || r.base;
@@ -10037,11 +10111,12 @@ renderGlass29(); renderK210();
         var da = doorInfo(r.dbase.state);
         var db = r.dsnap ? doorInfo(r.dsnap.state) : null;
         var vanhaMalli = r.malli || (da.typeName + ', ' + da.model);
-        out.push(['Malli', vanhaMalli, db ? db.typeName + ', ' + db.model : vanhaMalli]);
+        out.push(['Malli', vanhaMalli, db && !samaMalli(r, r.dsnap.state) ? db.typeName + ', ' + db.model : vanhaMalli]);
         ['Vari', 'Lasi', 'Lukitus'].forEach(function (nimi) {
           var vanha = oviArvo(r, nimi === 'Vari' ? 'Väri' : nimi, da);
           var uusi = db ? (nimi === 'Vari' ? db.color : (nimi === 'Lasi' ? db.lasi : db.luk)) : vanha;
           if (!vanha && !uusi) return;
+          if (samaArvo(vanha, uusi)) uusi = vanha;
           out.push([nimi === 'Vari' ? 'Väri' : nimi, vanha || 'ei', uusi || 'ei']);
         });
         var va = da.adds.length ? da.adds.join(', ') : 'Ei';
@@ -10186,7 +10261,10 @@ renderGlass29(); renderK210();
           else if (nimi === 'Lasi' && ovi['Lasi']) uusi = ovi['Lasi'][2];
           else if ((nimi === 'Lasitus' || nimi === 'Suoritustaso') && (ovi['Lasi'] || ovi['Malli'])) vahvistaa = true;
           else if (nimi === 'Lukitus' && ovi['Lukitus']) uusi = ovi['Lukitus'][2];
-          else if (nimi === 'Lisävarusteet' && ovi['Lisävarusteet']) uusi = ovi['Lisävarusteet'][2];
+          else if (nimi === 'Lisävarusteet' && ovi['Lisävarusteet']) {
+            var lisatyt = String(ovi['Lisävarusteet'][2]).split(', ').filter(function (x) { return x && x !== 'Ei' && String(ovi['Lisävarusteet'][1]).split(', ').indexOf(x) < 0; });
+            uusi = lisatyt.length ? (vanha && vanha !== 'Ei' ? vanha + ', ' : '') + lisatyt.join(', ') : vanha;
+          }
         }
         var dt = D.createElement('dt');
         dt.textContent = nimi;
@@ -10925,6 +11003,19 @@ renderGlass29(); renderK210();
     });
   }
 
+  /* Talotehtaan ovimalli (esim. Ofelia) ei ole proton luettelossa, vaan tila käyttää
+     listan ensimmäistä mallia. Malli on yhä talotehtaan malli niin kauan kuin
+     mallivalinta on sama kuin tarjouksen tilassa, vaikka väri tai varusteet muuttuvat. */
+  function mallinIdx(st) {
+    try { var g = dByClass('md4')[0]; return g && st && st.sel ? st.sel[g.k] : null; } catch (e) { return null; }
+  }
+  function samaMalli(r, st) {
+    return !!(r && r.isDoor && r.dbase && r.dbase.state && st && mallinIdx(st) !== null && mallinIdx(st) === mallinIdx(r.dbase.state));
+  }
+  function samaArvo(a, b) {
+    var n = function (x) { return String(x || '').toLowerCase().replace(/\s+lasi$/, '').trim(); };
+    return n(a) === n(b);
+  }
   function tarjousMalli(v, r) {
     var vanha = v.querySelector('.x-ratmalli');
     if (!r || !r.isDoor || !r.nimi) {
@@ -10969,9 +11060,7 @@ renderGlass29(); renderK210();
        valinta nollataan, ettei kahta korttia näytetä valittuna. */
     var sama = !changed(r);
     try {
-      if (typeof door !== 'undefined' && door && r.dbase.raw) {
-        sama = look(doorSnap(copy(door))) === r.dbase.raw;
-      }
+      if (typeof door !== 'undefined' && door) sama = samaMalli(r, door);
     } catch (e3) { }
     b3.setAttribute('aria-pressed', sama ? 'true' : 'false');
     $$('button.md4', v).forEach(function (m2) {
@@ -11076,8 +11165,8 @@ renderGlass29(); renderK210();
     if (r.isDoor && x.tuntematon && typeof door !== 'undefined' && door) {
       var g2 = null;
       try { g2 = dByClass('md4')[0]; } catch (e9) { g2 = null; }
-      var e2 = g2 ? oviArvio(r, door.sel[g2.k]) : null;
-      if (e2 !== null) x = { d: e2, ph: true, tuntematon: false };
+      var e2 = g2 ? oviArvio(r, door.sel[g2.k]) : null, l2 = oviLisat(r, door);
+      if (e2 !== null || l2) x = { d: (e2 || 0) + l2, ph: true, tuntematon: false };
     }
     setText(big, x.tuntematon ? CFG.phText : (x.d > 0 ? '+' + hinta(x.d, x.ph) : hinta(0, false)));
     /* Nolla tarkoittaa kahta eri asiaa: valinta on yhä talotehtaan tai se on
@@ -12300,7 +12389,13 @@ var _wr38 = winRowsNow; winRowsNow = function () {
     var n = pnum(r[1]); if (n !== null) R.sum -= n; return false;
   });
   R.rows.forEach(function (r) {
-    if (r[0] === 'Sälekaihdin' && salekJ >= 0 && draft.chk[salekJ]) r[0] = 'Sälekaihdin' + salekText38(draft);
+    if (r[0] === 'Sälekaihdin' && salekJ >= 0 && draft.chk[salekJ]) {
+      /* Rivin hinta on valitun tyypin hinta, ei perusvarusteen paikkahinta, jotta rivit täsmäävät summaan. */
+      var vanha = pnum(r[1]); if (vanha !== null) R.sum -= vanha;
+      var amt = SK38[skOf38(draft)].amt, uusi = amt ? pnum('+' + amt) : 0;
+      r[1] = amt ? '+' + amt : 'Hinta tarkentuu'; if (uusi) R.sum += uusi;
+      r[0] = 'Sälekaihdin' + salekText38(draft);
+    }
     if (r[0] === 'Ristikko' && ristJ38 >= 0 && draft.chk[ristJ38]) r[0] = cap(ristText38(draft));
   });
   varuItems38(draft).forEach(function (x) { var n = pnum('+' + x[1]); R.rows.push([x[0], '+' + x[1]]); if (n === null) R.ok = false; else R.sum += n; });
