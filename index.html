@@ -1357,6 +1357,10 @@ select.x-sel[data-pro="hela"] { width:100%;max-width:none }
 #v-muokkaa.x-ramassview aside.side{background:var(--tb-sivu,#fff)}
 /* Sama toiminto on sisällön lopussa, joten sivupalkin painike jää pois. */
 #v-muokkaa.x-ramassview aside.side a.x-asbtn{display:none}
+
+/* Värikortti: nimi on pääasia, koodi lisätieto. */
+.x-cnimi{font-weight:650}
+button.ccard .b{font-weight:400;color:var(--mu,#6b6b6b)}
 /* Kierros 31: hi-fi koko polulle. Kierroksen 27 x-hifi-kerros laajennettu tuotesivulta
    kaikkiin näkymiin: Kasken fontit ja värit, typografinen hierarkia, tilat ja kosketusalueet.
    Tuotesivun omat säännöt (#v-tuote.x-hifi) ovat tarkempia ja voittavat, joten se pysyy ennallaan. */
@@ -8933,6 +8937,45 @@ renderGlass29(); renderK210();
     return box;
   }
 
+  /* Värikortissa nimi ensin ja koodi perässä: ostaja tunnistaa värin nimestä,
+     ei tunnuksesta. Koodi jää .b-elementtiin, koska haut etsivät sen avulla. */
+  (function () {
+    $$('button.ccard').forEach(function (b2) {
+      var wrap = null;
+      Array.prototype.forEach.call(b2.children, function (c) {
+        if (!wrap && c.tagName === 'SPAN' && !c.classList.contains('sq')) wrap = c;
+      });
+      if (!wrap || wrap.querySelector('.x-cnimi')) return;
+      var koodi = wrap.querySelector('.b');
+      if (!koodi) return;
+      var tn = null;
+      Array.prototype.forEach.call(wrap.childNodes, function (n) {
+        if (n.nodeType === 3 && String(n.nodeValue).trim()) tn = n;
+      });
+      if (!tn) return;
+      var nimi = D.createElement('span');
+      nimi.className = 'x-cnimi';
+      nimi.textContent = String(tn.nodeValue).trim();
+      tn.parentNode.removeChild(tn);
+      wrap.insertBefore(nimi, wrap.firstChild);
+      wrap.appendChild(koodi);
+    });
+  })();
+
+  /* Ovikoon moduulitunnus ei kerro ostajalle mitään, joten millimitta sen viereen. */
+  (function () {
+    $$('section[aria-labelledby="s-kok-ovi"] [aria-pressed]').forEach(function (b2) {
+      if (b2.querySelector('.x-kokomm')) return;
+      var t = b2.querySelector('.b');
+      var m = /^(\d+)\u00d7(\d+)$/.exec(txt(t || b2));
+      if (!m) return;
+      var sp = D.createElement('span');
+      sp.className = 'sm mu x-kokomm';
+      sp.textContent = ' ' + (m[1] * 100 - 10) + ' \u00d7 ' + (m[2] * 100 - 10) + ' mm';
+      if (t) t.parentNode.insertBefore(sp, t.nextSibling); else b2.appendChild(sp);
+    });
+  })();
+
   function rowEl2(r) {
     var el = rowTpl.cloneNode(true);
     el.className = 'it x-rait';
@@ -9481,6 +9524,27 @@ renderGlass29(); renderK210();
     });
   }
 
+  /* Ostajan tilassa valmis valinta on talotehtaan valinta, ei proton oletus eikä
+     "yleisin". Teksti palautuu ennalleen, kun räätälöinnistä poistutaan. */
+  var OLETUS = [
+    [/\S+ osa on valittu, koska se on yleisin\./, 'Jako on talotehtaan valinta.'],
+    [/, sama kuin valitsemasi\./, ', talotehtaan valinta.'],
+    [/on valittu, ellet valitse toisin\./, 'on talotehtaan valinta.'],
+    [/\S+ on valittu, koska se on Kasken oletus\./, 'Malli on talotehtaan valinta.'],
+    [/Molemmat ovat valkoiset, ellet valitse toisin\./, 'V\u00e4rit ovat talotehtaan valinta.']
+  ];
+  function oletusTekstit(v, paalle) {
+    $$('p, span', v).forEach(function (el) {
+      if (el.children.length || el.closest('aside')) return;
+      if (!paalle) { if (el.hasAttribute('data-ra-t0')) setText(el, null); return; }
+      var t0 = el.getAttribute('data-ra-t0') || txt(el);
+      if (!t0) return;
+      var t = t0;
+      OLETUS.forEach(function (x) { t = t.replace(x[0], x[1]); });
+      if (t !== t0) setText(el, t);
+    });
+  }
+
   function apply(on, key) {
     allCfg().forEach(function (k) {
       var v = VIEW[k]; if (!v) return;
@@ -9489,6 +9553,7 @@ renderGlass29(); renderK210();
       var r = mine ? find(active) : null;
       box.hidden = !mine;
       hideSel(v, HIDE_ALL.concat(isWin(k) ? HIDE_W : HIDE_D), mine);
+      oletusTekstit(v, mine);
       if (mine && r) {
         setText($('.x-racxt', box), label(r));
         setText($('.x-racxi', box), 'Talotehtaan aukko ' + sizeOf(r) + '. Mitat, karmisyvyys ja asennus tulevat talosi suunnitelmasta, joten niitä ei valita tässä.');
