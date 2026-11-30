@@ -1332,6 +1332,24 @@ select.x-sel[data-pro="hela"] { width:100%;max-width:none }
 /* Pienoiskuva pitää aukon mittasuhteet 72 pikselin ruudussa. */
 #v-ra-tarjous .x-rapic{position:relative;display:flex;align-items:center;justify-content:center;width:72px;height:72px;flex:none}
 #v-ra-tarjous .x-rapic img{display:block}
+
+/* Oikea sarake: tila tai hinta ja sen alla toiminto, samaan reunaan tasattuna.
+   Toiminto ei liiku, kun valintalista avataan, koska sarakkeet ovat erillään. */
+#v-ra-tarjous .room2 .it{grid-template-columns:72px minmax(0,1fr) 210px}
+#v-ra-tarjous .x-raside{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
+#v-ra-tarjous .x-raside .acts{justify-content:flex-end;margin-top:0}
+#v-ra-tarjous .acts .act{min-height:44px}
+@media (max-width:760px){
+  #v-ra-tarjous .room2 .it{grid-template-columns:72px minmax(0,1fr)}
+  #v-ra-tarjous .x-raside{grid-column:1 / -1;align-items:flex-start;text-align:left;flex-direction:row;align-items:baseline;gap:16px;flex-wrap:wrap}
+  #v-ra-tarjous .x-raside .acts{justify-content:flex-start}
+}
+
+/* Muutoslista: mitä ostaja muutti talotehtaan valintaan nähden. */
+#v-ra-tarjous .x-ramuutos{margin:8px 0 0}
+#v-ra-tarjous .x-ramuutos p{margin:0 0 2px}
+#v-ra-tarjous .x-ramuutos ul{margin:0;padding-left:18px}
+#v-ra-tarjous .x-ramuutos li{margin:0 0 2px}
 /* Kierros 31: hi-fi koko polulle. Kierroksen 27 x-hifi-kerros laajennettu tuotesivulta
    kaikkiin näkymiin: Kasken fontit ja värit, typografinen hierarkia, tilat ja kosketusalueet.
    Tuotesivun omat säännöt (#v-tuote.x-hifi) ovat tarkempia ja voittavat, joten se pysyy ennallaan. */
@@ -8733,6 +8751,67 @@ renderGlass29(); renderK210();
     wrap.appendChild(ov);
   }
 
+  /* Muutetulla rivillä luetellaan vain se, mikä muuttui. Pelkkä uusi kokoonpano
+     pakottaisi ostajan vertaamaan kahta pitkää riviä keskenään. */
+  function lisPoi(lis, poi) {
+    var o = [];
+    if (lis.length) o.push('lisätty ' + lis.join(', '));
+    if (poi.length) o.push('poistettu ' + poi.join(', '));
+    return o.join('; ');
+  }
+  function changeList(r) {
+    var out = [];
+    try {
+      if (r.isDoor) {
+        var da = doorInfo(r.dbase.state), db = doorInfo(r.dsnap.state);
+        var vanha = r.nimi || (da.typeName + ', ' + da.model), uusi = db.typeName + ', ' + db.model;
+        if (vanha !== uusi) out.push(['Ovi', vanha + ' → ' + uusi]);
+        if (da.rak !== db.rak) out.push(['Rakenne', da.rak + ' → ' + db.rak]);
+        if (da.lasi !== db.lasi) out.push(['Lasi', (da.lasi || 'ei lasia') + ' → ' + (db.lasi || 'ei lasia')]);
+        if (da.luk !== db.luk) out.push(['Lukitus', da.luk + ' → ' + db.luk]);
+        if (da.color !== db.color) out.push(['Väri', da.color + ' → ' + db.color]);
+        var dl = db.adds.filter(function (x) { return da.adds.indexOf(x) < 0; });
+        var dp = da.adds.filter(function (x) { return db.adds.indexOf(x) < 0; });
+        if (dl.length || dp.length) out.push(['Lisävarusteet', lisPoi(dl, dp)]);
+        return out;
+      }
+      var a = r.base, b = r.cfg;
+      if (a.type !== b.type) out.push(['Ikkuna', types[a.type] + ' → ' + types[b.type]]);
+      if (a.jako !== b.jako && jakos[a.jako] && jakos[b.jako]) out.push(['Jako', jakos[a.jako].parts + ' → ' + jakos[b.jako].parts]);
+      var ga = glassParts(a, false), gb = glassParts(b, false);
+      var gl = gb.filter(function (x) { return ga.indexOf(x) < 0; });
+      var gp = ga.filter(function (x) { return gb.indexOf(x) < 0; });
+      if (gl.length || gp.length) out.push(['Lasit', lisPoi(gl, gp)]);
+      if (colorText(a) !== colorText(b)) out.push(['Väri', colorText(a) + ' → ' + colorText(b)]);
+      var la = [], lp = [];
+      adds.forEach(function (x, i) {
+        if (!!a.chk[i] === !!b.chk[i]) return;
+        (b.chk[i] ? la : lp).push(String(x.title).toLowerCase());
+      });
+      if (la.length || lp.length) out.push(['Lisävarusteet', lisPoi(la, lp)]);
+    } catch (e) { }
+    return out;
+  }
+  function changeEl(r) {
+    var pairs = changeList(r);
+    if (!pairs.length) return null;
+    var box = D.createElement('div');
+    box.className = 'x-ramuutos';
+    var h = D.createElement('p');
+    h.className = 'sm b';
+    h.textContent = 'Muutit talotehtaan valintaa:';
+    box.appendChild(h);
+    var ul = D.createElement('ul');
+    ul.className = 'sm';
+    pairs.forEach(function (x) {
+      var li = D.createElement('li');
+      li.textContent = x[0] + ': ' + x[1];
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    return box;
+  }
+
   function rowEl2(r) {
     var el = rowTpl.cloneNode(true);
     el.className = 'it x-rait';
@@ -8761,7 +8840,6 @@ renderGlass29(); renderK210();
       if (nm) nm.textContent = (r.nimi && !changed(r)) ? r.nimi : rowName(c);
       if (inf) inf.textContent = rowInfo(c);
     }
-    if (nm && changed(r)) { var t = D.createElement('span'); t.className = 'tag'; t.textContent = 'Oma valinta'; nm.appendChild(t); }
     /* Aukon tunnus vain, kun huoneessa on useampi samanlainen aukko. */
     var samoja = RW.filter(function (x) { return x.room === r.room && !!x.isDoor === !!r.isDoor; }).length;
     if (nm && samoja > 1) {
@@ -8781,12 +8859,11 @@ renderGlass29(); renderK210();
       }).join(', ') + '.';
       inf.parentNode.insertBefore(lp, inf.nextSibling);
     }
-    /* Muutetulla rivillä näkyy myös se, mikä talotehtaan valinta oli. */
+    /* Muutetulla rivillä rivitieto on vain koko, ja muutokset luetellaan erikseen. */
     if (inf && changed(r)) {
-      var was = D.createElement('p');
-      was.className = 'sm mu x-rawas';
-      was.textContent = 'Talotehtaan valinta: ' + (r.isDoor ? r.dbase.name + ', ' + r.dbase.info : rowInfo(r.base));
-      inf.parentNode.insertBefore(was, inf.nextSibling);
+      inf.textContent = sizeOf(r);
+      var ch = changeEl(r);
+      if (ch) inf.parentNode.insertBefore(ch, inf.nextSibling);
     }
     var acts = $('.acts', el);
     if (acts) acts.parentNode.insertBefore(selEl(r), acts);
@@ -8828,6 +8905,15 @@ renderGlass29(); renderK210();
       }
     }
     if (pe) { var pt = deltaTxt(r); pe.textContent = pt; pe.classList.toggle('mu', pt === 'Sisältyy'); }
+    /* Tila tai hinta ja sen alla toiminto samassa oikeassa sarakkeessa, kuten
+       stagingissa. Vasen sarake kertoo mikä aukko on, oikea mitä sille tehdään. */
+    if (pe && acts && acts.parentNode) {
+      var side = D.createElement('div');
+      side.className = 'x-raside';
+      pe.parentNode.insertBefore(side, pe);
+      side.appendChild(pe);
+      side.appendChild(acts);
+    }
     if (SEL && typeof ckTpl !== 'undefined' && ckTpl) {
       el.classList.add('itb');
       if (r.isDoor) {
