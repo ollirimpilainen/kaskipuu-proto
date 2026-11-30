@@ -9605,6 +9605,62 @@ renderGlass29(); renderK210();
     });
   }
 
+  /* Tarjouksen ovimalli mallilistan ensimmäiseksi kortiksi, jotta ostaja pääsee
+     takaisin talotehtaan malliin myös konfiguraattorin sisällä. Kortti ei kuulu
+     proton mallivalintaryhmään, joten se ei sekoita ryhmän indeksejä. */
+  function tarjousMalli(v, r) {
+    var vanha = v.querySelector('.x-ratmalli');
+    if (!r || !r.isDoor || !r.nimi) {
+      if (vanha && vanha.parentNode) vanha.parentNode.removeChild(vanha);
+      return;
+    }
+    var eka = null;
+    $$('button.md4', v).forEach(function (b2) { if (!eka && !b2.classList.contains('x-ratmalli')) eka = b2; });
+    if (!eka) return;
+    var b3 = vanha;
+    if (!b3) {
+      b3 = D.createElement('button');
+      b3.type = 'button';
+      b3.className = 'md4 x-ratmalli';
+      eka.parentNode.insertBefore(b3, eka);
+      b3.addEventListener('click', function () {
+        var rr = active ? find(active) : null;
+        if (!rr || !rr.dbase || !rr.dbase.state) return;
+        door = copy(rr.dbase.state);
+        if (typeof renderDoor === 'function') renderDoor();
+      });
+    }
+    b3.textContent = '';
+    if (r.kuva) {
+      var im = D.createElement('img');
+      im.setAttribute('src', r.kuva);
+      im.setAttribute('alt', '');
+      b3.appendChild(im);
+    }
+    var wrap = D.createElement('span');
+    wrap.className = 's4';
+    var n1 = D.createElement('span'); n1.className = 'b'; n1.textContent = r.nimi;
+    var n2 = D.createElement('span'); n2.className = 'sm mu'; n2.textContent = 'Talotehtaan valinta';
+    var n3 = D.createElement('span'); n3.className = 'sm num'; n3.textContent = 'Sisältyy';
+    wrap.appendChild(n1); wrap.appendChild(n2); wrap.appendChild(n3);
+    b3.appendChild(wrap);
+    b3.setAttribute('aria-label', r.nimi + ', talotehtaan valinta, sisältyy');
+    /* Valittuna niin kauan kuin ovi on kokonaan talotehtaan valinta. Tarjouksen
+       tuote on protossa sama malli kuin listan ensimmäinen, joten listan oma
+       valinta nollataan, ettei kahta korttia näytetä valittuna. */
+    var sama = !changed(r);
+    try {
+      if (typeof door !== 'undefined' && door && r.dbase.raw) {
+        sama = look(doorSnap(copy(door))) === r.dbase.raw;
+      }
+    } catch (e3) { }
+    b3.setAttribute('aria-pressed', sama ? 'true' : 'false');
+    $$('button.md4', v).forEach(function (m2) {
+      if (m2 === b3) return;
+      if (sama) m2.setAttribute('aria-pressed', 'false');
+    });
+  }
+
   function apply(on, key) {
     allCfg().forEach(function (k) {
       var v = VIEW[k]; if (!v) return;
@@ -9614,6 +9670,7 @@ renderGlass29(); renderK210();
       box.hidden = !mine;
       hideSel(v, HIDE_ALL.concat(isWin(k) ? HIDE_W : HIDE_D), mine);
       oletusTekstit(v, mine);
+      tarjousMalli(v, mine ? r : null);
       if (mine && r) {
         setText($('.x-racxt', box), label(r));
         setText($('.x-racxi', box), 'Talotehtaan aukko ' + sizeOf(r) + '. Mitat, karmisyvyys ja asennus tulevat talosi suunnitelmasta, joten niitä ei valita tässä.');
@@ -9865,7 +9922,11 @@ renderGlass29(); renderK210();
   /* Oven mallivalinta ei kutsu rendera, joten hintateksti päivitetään myös sitä kautta. */
   if (typeof renderDoor === 'function') {
     var _rd = renderDoor;
-    renderDoor = function () { _rd(); paint(); doorName(); };
+    renderDoor = function () {
+      _rd(); paint(); doorName();
+      var rr = active ? find(active) : null;
+      if (rr && rr.isDoor) CKD.forEach(function (key2) { if (VIEW[key2]) tarjousMalli(VIEW[key2], rr); });
+    };
   }
 
   /* Talotehtaan ovi on tarjouksen tuote, jota proton mallilistassa ei ole.
