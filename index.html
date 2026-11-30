@@ -2351,6 +2351,23 @@ aside dl.sum dd.x-s39h, aside dl.sum dd.x-s39m, aside dl.sum dd.x-s39d { white-s
 aside dl.sum .x-off39 { display:none !important }
 /* Lasin pintakuva: valokuva, ohut reuna, ei pyöristystä */
 .x-swimg39 { display:block; object-fit:cover; border:1px solid var(--ln, #ddd8d7) }
+/* Kierros 40: hienovaraiset animaatiot. 7 näkymän vaihto: sisältö häivyttyy sisään 0,15 s, ylätunniste
+   pysyy paikallaan. 9 vahvistuksen valintamerkki piirtyy kerran. Vähennetty liike: vain häivytys. */
+@keyframes x40in { from { opacity:0 } to { opacity:1 } }
+body > .x-view:not([hidden]) main { animation:x40in .15s cubic-bezier(.23,1,.32,1) }
+
+.x-ok40 { display:block;width:48px;height:48px;margin:0 0 16px;color:var(--tb-ink,var(--ink,#262626)) }
+.x-ok40 svg { display:block;width:48px;height:48px;overflow:visible }
+.x-ok40c, .x-ok40p { fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round }
+.x-ok40c { stroke-dasharray:1;stroke-dashoffset:0 }
+.x-ok40p { stroke-dasharray:1;stroke-dashoffset:0 }
+@keyframes x40draw { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
+@keyframes x40ok { from { opacity:0;transform:scale(.95) } to { opacity:1;transform:none } }
+@media (prefers-reduced-motion: no-preference) {
+  body > .x-view:not([hidden]) .x-ok40 { animation:x40ok .2s cubic-bezier(.23,1,.32,1) both }
+  body > .x-view:not([hidden]) .x-ok40c { animation:x40draw .35s cubic-bezier(.23,1,.32,1) both }
+  body > .x-view:not([hidden]) .x-ok40p { animation:x40draw .25s cubic-bezier(.23,1,.32,1) .2s both }
+}
 
 /* mobiili */
 .x-mbar { display:none }
@@ -13369,6 +13386,170 @@ var _re38 = renderEdit; renderEdit = function () {
     renderJ39(); renderSum39(); renderHints39(); renderNk39(); paintPreview();
   };
   render();
+})();
+/* Kierros 40: hienovaraiset animaatiot (1.12.2026). Vain palaute ja tilan muutos, ei koristetta.
+   1 hinta vaihtuu, 2 muutoslista ilmestyy korttiin, 3 Käyty läpi -merkki, 4 painikkeen painallus,
+   5 massamuokkauksen valintatila, 6 banneri, 7 näkymän vaihto (CSS), 8 avautuvat osiot,
+   9 vahvistuksen valintamerkki (CSS). Näppäimistöllä tehtyjä valintoja ei animoida.
+   Kun käyttäjä haluaa vähemmän liikettä, jäljelle jää pelkkä häivytys. */
+(function () {
+  var D40 = document;
+  var RM40 = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var EO40 = 'cubic-bezier(0.23, 1, 0.32, 1)';
+  function vahan40() { return !!(RM40 && RM40.matches); }
+  /* Sama elementti voi saada saman tapahtuman useasti samassa ruudussa: animoidaan kerran. */
+  function kerran40(el) {
+    var n = (window.performance && performance.now) ? performance.now() : Date.now();
+    if (el.__t40 && n - el.__t40 < 50) return false;
+    el.__t40 = n; return true;
+  }
+  function anim40(el, liike, kesto) {
+    if (!el || !el.animate || !kerran40(el)) return;
+    var a = vahan40() ? [{ opacity: 0 }, { opacity: 1 }] : liike;
+    try { el.animate(a, { duration: kesto || 200, easing: EO40 }); } catch (e) { }
+  }
+  function nakyva40(el) { return !!(el && el.offsetParent !== null); }
+
+  /* 1 Hinta: sama elementti saa uuden tekstin, vanha häivytetään kevyellä sumennuksella uuteen. */
+  var HINTA40 = 'aside p.big, aside .num, aside .v, .x-raext, dd.x-ert, .tot .num, .tot .v';
+  var hinnat40 = new WeakMap();
+  function hinta40(el) {
+    if (vahan40()) { anim40(el, null, 160); return; }
+    if (!el.animate || !kerran40(el)) return;
+    try {
+      el.animate([{ opacity: 0.25, filter: 'blur(2px)' }, { opacity: 1, filter: 'blur(0)' }],
+        { duration: 220, easing: EO40 });
+    } catch (e) { }
+  }
+
+  /* 2, 3 ja hinta kortilla: räätälöintialustan kortit piirretään joka kerta uudestaan, joten
+     muutos tunnistetaan kortin paikan mukaan. Piilossa olevaa näkymää ei verrata, jolloin
+     muokkaimesta palaavalle näkyy juuri se kortti, jota hän muutti. */
+  var kortit40 = {};
+  function kortit40Skannaa() {
+    var V = D40.getElementById('v-ra-tarjous');
+    if (!V || V.hidden) return;
+    var its = V.querySelectorAll('.room2 .it');
+    Array.prototype.forEach.call(its, function (it, i) {
+      var mu = it.querySelector('.x-ramuutos');
+      var muT = mu ? mu.textContent : '';
+      var km = it.querySelector('.x-rakaytym');
+      var pr = it.querySelector('.x-raside .num') || it.querySelector('.x-raside .pe') || it.querySelector('.x-raside > :first-child');
+      var prT = pr ? pr.textContent : '';
+      var v = kortit40[i];
+      if (v) {
+        if (mu && muT && muT !== v.mu) anim40(mu, [{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], 220);
+        if (km && !v.km) anim40(km, [{ opacity: 0, transform: 'scale(0.95)' }, { opacity: 1, transform: 'none' }], 180);
+        if (pr && prT !== v.pr) hinta40(pr);
+      }
+      kortit40[i] = { mu: muT, km: !!km, pr: prT };
+    });
+  }
+
+  /* 5 ja 6: valintapalkki ja banneri ovat pysyviä elementtejä, joiden hidden vaihtuu. */
+  var tila40 = new WeakMap();
+  function pysyvat40() {
+    Array.prototype.forEach.call(D40.querySelectorAll('.selbar'), function (sb) {
+      var nyt = nakyva40(sb), oli = tila40.get(sb);
+      if (nyt && oli === false) {
+        anim40(sb, [{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], 180);
+        var vw = sb.closest('.x-view');
+        if (vw) Array.prototype.forEach.call(vw.querySelectorAll('.it .ck'), function (ck) {
+          anim40(ck, [{ opacity: 0, transform: 'scale(0.95)' }, { opacity: 1, transform: 'none' }], 180);
+        });
+      }
+      tila40.set(sb, nyt);
+    });
+    Array.prototype.forEach.call(D40.querySelectorAll('.banner'), function (bn) {
+      if (!nakyva40(bn)) { tila40.set(bn, ''); return; }
+      var t = bn.textContent, oli = tila40.get(bn);
+      if (oli !== undefined && t !== oli) anim40(bn, [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], 220);
+      tila40.set(bn, t);
+    });
+  }
+
+  function skannaa40() {
+    var V = D40.querySelector('body > .x-view:not([hidden])');
+    if (V) Array.prototype.forEach.call(V.querySelectorAll(HINTA40), function (el) {
+      if (!nakyva40(el)) return;
+      var t = el.textContent, oli = hinnat40.get(el);
+      if (oli !== undefined && oli !== t && /\d/.test(t)) hinta40(el);
+      hinnat40.set(el, t);
+    });
+    kortit40Skannaa();
+    pysyvat40();
+  }
+  var ajossa40 = false;
+  function ajasta40() {
+    if (ajossa40) return;
+    ajossa40 = true;
+    requestAnimationFrame(function () { ajossa40 = false; skannaa40(); });
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(ajasta40).observe(D40.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
+  }
+  ajasta40();
+
+  /* 4 Painallus: vain osoittimella, ei näppäimistöllä. Painaessa 0,12 s, irrottaessa 0,16 s. */
+  var PAINIKE40 = '.btn, .btn2, a.act, button.act';
+  var painettu40 = null;
+  function irti40() {
+    var el = painettu40; painettu40 = null;
+    if (!el || !el.__a40) return;
+    var a = el.__a40; el.__a40 = null;
+    try {
+      var b = el.animate([{ scale: '0.97' }, { scale: '1' }], { duration: 160, easing: EO40 });
+      a.cancel();
+      b.onfinish = function () { b.cancel(); };
+    } catch (e) { try { a.cancel(); } catch (e2) { } }
+  }
+  D40.addEventListener('pointerdown', function (e) {
+    if (vahan40() || e.button !== 0) return;
+    var el = e.target.closest ? e.target.closest(PAINIKE40) : null;
+    if (!el || !el.animate) return;
+    irti40();
+    try { el.__a40 = el.animate([{ scale: '1' }, { scale: '0.97' }], { duration: 120, easing: EO40, fill: 'forwards' }); painettu40 = el; } catch (e2) { }
+  }, true);
+  ['pointerup', 'pointercancel', 'dragstart'].forEach(function (n) { D40.addEventListener(n, irti40, true); });
+  D40.addEventListener('pointerout', function (e) { if (painettu40 && e.target === painettu40 && !painettu40.contains(e.relatedTarget)) irti40(); }, true);
+
+  /* 8 Avautuvat osiot: sisältö häivyttyy sisään, korkeutta ei animoida. */
+  D40.addEventListener('toggle', function (e) {
+    var d = e.target;
+    if (!d || d.tagName !== 'DETAILS' || !d.open) return;
+    Array.prototype.forEach.call(d.children, function (c) {
+      if (c.tagName === 'SUMMARY') return;
+      anim40(c, [{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], 180);
+    });
+  }, true);
+  /* Näytä kaikki ominaisuudet piirtää listan uudestaan: lista häivyttyy sisään kytkimen jälkeen. */
+  D40.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('.x-yhtsw')) return;
+    setTimeout(function () {
+      var L = D40.querySelector('#v-ra-laheta .x-yht');
+      /* Kytkin itse pysyy paikallaan, vain lista sen alla häivyttyy. */
+      if (L) Array.prototype.forEach.call(L.children, function (c) {
+        if (c.querySelector('.x-yhtsw') || c.classList.contains('x-yhtsw')) return;
+        anim40(c, [{ opacity: 0.3 }, { opacity: 1 }], 180);
+      });
+    }, 0);
+  });
+
+  /* 9 Vahvistus: valintamerkki otsikon yläpuolelle, piirtyy kerran kun näkymä avautuu (CSS). */
+  ['v-vahvistus', 'v-ra-vahvistus'].forEach(function (id) {
+    var V = D40.getElementById(id); if (!V) return;
+    var h = V.querySelector('main h1'); if (!h || V.querySelector('.x-ok40')) return;
+    var s = D40.createElement('span');
+    s.className = 'x-ok40';
+    s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = '<svg viewBox="0 0 48 48" width="48" height="48" focusable="false">'
+      + '<circle class="x-ok40c" cx="24" cy="24" r="22" pathLength="1"></circle>'
+      + '<path class="x-ok40p" d="M14 24.5l7 7 13-14" pathLength="1"></path></svg>';
+    var hh = h.closest('.hh') || h;
+    /* Yläotsake (esim. tilausnumero) kuuluu otsikkoon, joten merkki tulee sen yläpuolelle. */
+    if (hh === h && h.previousElementSibling && h.previousElementSibling.classList.contains('eb')) hh = h.previousElementSibling;
+    hh.parentNode.insertBefore(s, hh);
+  });
 })();
 })();
 
