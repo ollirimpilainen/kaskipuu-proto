@@ -8604,13 +8604,19 @@ renderGlass29(); renderK210();
   }
   function delta(r) {
     if (!changed(r)) return { d: 0, ph: false };
-    return r.isDoor ? diff(r.dsnap.price, r.dbase.price) : diff(priceOf(r.cfg), priceOf(r.base));
+    if (!r.isDoor) return diff(priceOf(r.cfg), priceOf(r.base));
+    var x = diff(r.dsnap.price, r.dbase.price);
+    if (!x.tuntematon) return x;
+    /* Oven hintaa ei tunneta kokonaisuutena, koska koko ei ole proton
+       vakiokoko. Arvio tulee mallien hinnoista tarjouksen hintaan nähden. */
+    var e = oviArvio(r);
+    return e === null ? x : { d: e, ph: true, tuntematon: false };
   }
   function deltaTxt(r) {
     var x = delta(r);
     if (x.tuntematon) return CFG.phText;
     if (x.d > 0) return '+' + hinta(x.d, x.ph);
-    return changed(r) ? 'Ei hyvitystä' : 'Sisältyy';
+    return changed(r) ? 'Ei lisähintaa' : 'Sisältyy';
   }
   function extrasTotal() {
     var s = 0, ph = false, tuntematon = false;
@@ -8900,7 +8906,11 @@ renderGlass29(); renderK210();
           return function (o, uusi) { if (g) o.sel[g.k] = uusi.sel[g.k]; };
         };
         var vanha = r.nimi || (da.typeName + ', ' + da.model), uusi = db.typeName + ', ' + db.model;
-        if (vanha !== uusi) out.push(['Ovi', vanha + ' → ' + uusi, dHinta(kopioiRyhma(dByClass('md4')[0]))]);
+        if (vanha !== uusi) {
+          var dm = oviArvio(r);
+          out.push(['Ovi', vanha + ' → ' + uusi,
+            dm === null ? dHinta(kopioiRyhma(dByClass('md4')[0])) : (dm > 0 ? '+' + hinta(dm, true) : 'Ei lisähintaa')]);
+        }
         if (da.rak !== db.rak) out.push(['Rakenne', da.rak + ' → ' + db.rak, dHinta(kopioiRyhma(dFindPc(/lämpö/i)))]);
         if (da.lasi !== db.lasi) out.push(['Lasi', (da.lasi || 'ei lasia') + ' → ' + (db.lasi || 'ei lasia')]);
         if (da.luk !== db.luk) out.push(['Lukitus', da.luk + ' → ' + db.luk, dHinta(kopioiRyhma(dFindPc(/lukitus/i)))]);
@@ -9619,32 +9629,54 @@ renderGlass29(); renderK210();
     if (!el.hasAttribute('data-ra-a0')) el.setAttribute('data-ra-a0', el.getAttribute(nimi) || '');
     el.setAttribute(nimi, arvo);
   }
+  /* Mallikortin alkuperäinen katalogihinta. Ostajan tilassa kortissa lukee
+     erotus, joten alkuperäinen luetaan setTextin talteenotosta. */
+  function mallihinta(i) {
+    var g = null;
+    try { g = dByClass('md4')[0]; } catch (e7) { return null; }
+    if (!g || !g.items || !g.items[i]) return null;
+    var pe = null;
+    $$('.num', g.items[i]).forEach(function (x) { if (!pe) pe = x; });
+    if (!pe) return null;
+    var t = pe.hasAttribute('data-ra-t0') ? pe.getAttribute('data-ra-t0') : txt(pe);
+    var pr = parsePrice(t);
+    return (pr && pr.kind === 'exact') ? pr.val : null;
+  }
+  /* Oven muutoksen hinta: valitun mallin katalogihinta miinus tarjouksen oman
+     oven hinta. Ostaja maksaa vain korotuksen, joten halvempi ei tuota
+     hyvitystä. Katalogihinta on vakiokoolle, joten luku on arvio. */
+  function oviArvio(r, sel) {
+    if (!r || !r.isDoor || !r.oprice) return null;
+    var g = null;
+    try { g = dByClass('md4')[0]; } catch (e8) { return null; }
+    if (!g) return null;
+    var i = sel;
+    if (i === undefined || i === null) {
+      if (!r.dsnap || !r.dsnap.state) return null;
+      i = r.dsnap.state.sel[g.k];
+    }
+    var h = mallihinta(i);
+    if (h === null) return null;
+    var d = h - r.oprice;
+    if (d <= 0) return 0;
+    return Math.round(d / 1000) * 1000;
+  }
+
   function malliHinnat(v, r) {
     var g = null;
     try { g = dByClass('md4')[0]; } catch (e4) { return; }
     if (!g || !g.items) return;
-    /* Erotus lasketaan mallikorttien omista hinnoista, koska oven kokonaishinta
-       on tuntematon silloin kun koko ei ole proton oletus. Nämä ovat Kasken
-       mallihintoja, joten erotus on tarkka. */
-    var arvot = g.items.map(function (el) {
-      var pe = null;
-      $$('.num', el).forEach(function (x) { if (!pe) pe = x; });
-      if (!pe) return null;
-      var t = pe.hasAttribute('data-ra-t0') ? pe.getAttribute('data-ra-t0') : txt(pe);
-      var pr = parsePrice(t);
-      return (pr && pr.kind === 'exact') ? pr.val : null;
-    });
-    var pohja = null;
-    try { pohja = arvot[r && r.dbase && r.dbase.state ? r.dbase.state.sel[g.k] : -1]; } catch (e6) { pohja = null; }
+    /* Erotus lasketaan tarjouksen oman oven hintaan nähden, ei proton
+       oletusoveen. Katalogihinta on vakiokoolle, joten luku on arvio. */
     g.items.forEach(function (el, k) {
       if (!v.contains(el)) return;
       var pe = null;
       $$('.num', el).forEach(function (x) { if (!pe) pe = x; });
       if (!pe) return;
       if (!r) { setText(pe, null); setAttr(el, 'aria-label', null); return; }
-      if (arvot[k] === null || pohja === null || pohja === undefined) return;
-      var d = arvot[k] - pohja;
-      var t = d === 0 ? 'Sisältyy' : (d > 0 ? '+' : '\u2212') + eur(Math.abs(d));
+      var d = oviArvio(r, k);
+      if (d === null) return;
+      var t = d > 0 ? '+' + hinta(d, true) : 'Ei lisähintaa';
       setText(pe, t);
       var al = String(el.hasAttribute('data-ra-a0') ? el.getAttribute('data-ra-a0') : (el.getAttribute('aria-label') || ''));
       setAttr(el, 'aria-label', al.replace(/,\s*[\d\s]+,\d{2}\s*€\s*$/, ', ' + t));
@@ -9786,10 +9818,18 @@ renderGlass29(); renderK210();
     var p = side.querySelector('.x-radelta');
     if (!p) { p = D.createElement('p'); p.className = 'sm x-radelta'; big.parentNode.insertBefore(p, big.nextSibling); }
     var x = diff(nowPrice(r), basePrice(r));
-    setText(big, x.ph ? CFG.phText : (x.d > 0 ? '+' + eur(x.d) : eur(0)));
-    p.textContent = x.ph ? 'Muutoksen hinta tarkentuu.'
+    /* Ovella kokonaishintaa ei tunneta, koska koko ei ole proton vakiokoko.
+       Arvio lasketaan mallien hinnoista tarjouksen oven hintaan nähden. */
+    if (r.isDoor && x.tuntematon && typeof door !== 'undefined' && door) {
+      var g2 = null;
+      try { g2 = dByClass('md4')[0]; } catch (e9) { g2 = null; }
+      var e2 = g2 ? oviArvio(r, door.sel[g2.k]) : null;
+      if (e2 !== null) x = { d: e2, ph: true, tuntematon: false };
+    }
+    setText(big, x.tuntematon ? CFG.phText : (x.d > 0 ? '+' + hinta(x.d, x.ph) : hinta(0, false)));
+    p.textContent = x.tuntematon ? 'Muutoksen hinta tarkentuu.'
       : (x.d > 0 ? 'Lisähinta talotehtaan valintaan. Talotehtaan valinta sisältyy talokauppaan.'
-        : (x.d < 0 ? 'Valitsit talotehtaan valintaa edullisemman. Hyvitystä ei makseta.'
+        : (x.d < 0 ? 'Ei lisähintaa. Talotehtaan valinta sisältyy talokauppaan.'
           : 'Sama kuin talotehtaan valinta, joka sisältyy talokauppaan.'));
   }
 
