@@ -2225,6 +2225,26 @@ body.x-tbon .x-mbar .btn { background:var(--tb-ink,#262626);border-color:var(--t
 .x-tb.x-hifi header.top p { color:var(--tb-ink) }
 .x-tb.x-hifi .x-logo { color:var(--tb-ink) }
 .x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+/* Kierros 33: hi-fi-kerros tulee tyylitiedostossa brändin jälkeen, joten yläpalkki
+   tarvitsee yhden luokan lisää voittaakseen. Muu hi-fi lukee poletteja, jotka brändi
+   on jo asettanut, joten vain palkki ja sen tekstit tarvitsevat oman sääntönsä. */
+.x-tb.x-hifi header.top { background:var(--tb-palkki);color:var(--tb-ink);border-bottom:1px solid var(--tb-viiva) }
+.x-tb.x-hifi header.top a,
+.x-tb.x-hifi header.top .sm,
+.x-tb.x-hifi header.top .b,
+.x-tb.x-hifi header.top p { color:var(--tb-ink) }
+.x-tb.x-hifi .x-logo { color:var(--tb-ink) }
+.x-tb.x-hifi header.top .btn2 { background:transparent;border:1px solid var(--tb-viiva);color:var(--tb-ink) }
 /* Kierros 36: kassan rahti, toimitusaika ja kommentti, mittauskäynti yhteydenottopyyntönä, 96 mm:n karmi */
 .x-call36 { margin:0;align-self:start }
 .x-k96[hidden], .x-k96n[hidden], [aria-labelledby="s-kuka"] > .pc[hidden] { display:none }
@@ -2372,6 +2392,34 @@ body > .x-view:not([hidden]) main { animation:x40fade .3s cubic-bezier(.33,1,.68
   body > .x-view:not([hidden]) .x-ok40c { animation:x40draw .6s cubic-bezier(.65,0,.35,1) .1s both }
   body > .x-view:not([hidden]) .x-ok40p { animation:x40draw .4s cubic-bezier(.65,0,.35,1) .55s both }
 }
+/* Kierros 41: Kasken logo räätälöintialustan yläpalkin oikeassa reunassa ja pohjapiirros galleriassa. */
+.x-kaski41 { display:flex;align-items:center;margin-left:auto;flex:none }
+.x-kaski41 svg { display:block;height:32px;width:auto }
+.x-kaski41 path { fill:var(--tb-ink,#262626) }
+.x-kaski41 path.x-lf1 { fill:#e4002b }
+.x-kaski41 path.x-lf2 { fill:#971b2f }
+/* Pohjapiirros: koko kuva näkyy, ei rajausta, valkoinen pohja kuten piirustuksessa. */
+#v-ra-tarjous .x-ragal .x-tbgal-g .x-tbpohja a { display:block;background:#fff;cursor:zoom-in }
+#v-ra-tarjous .x-ragal .x-tbgal-g .x-tbpohja img { object-fit:contain;background:#fff;width:100% }
+/* Maksa lisät: maksutavat ja pankit (simulaatio). */
+#v-ra-maksa .x-ramtavat { border:0;padding:0;margin:24px 0 0;display:flex;flex-direction:column;gap:8px }
+#v-ra-maksa .x-ramtavat legend { margin-bottom:12px;padding:0 }
+#v-ra-maksa .x-ramtapa { display:grid;grid-template-columns:24px 1fr;align-items:start;gap:12px;padding:16px;border:1px solid var(--ln,#d9d9d9);border-radius:8px;background:var(--tb-sivu,#fff);cursor:pointer }
+#v-ra-maksa .x-ramtapa:has(input:checked) { box-shadow:inset 0 0 0 2px var(--tb-ink,#262626);border-color:var(--tb-ink,#262626) }
+#v-ra-maksa .x-ramtapa input { width:20px;height:20px;margin:2px 0 0;accent-color:var(--tb-ink,#262626) }
+#v-ra-maksa .x-ramtt { display:flex;flex-direction:column;gap:2px }
+#v-ra-maksa .x-rampankit { display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:0 0 8px }
+#v-ra-maksa .x-rampankki { min-height:48px;padding:8px 12px;border:1px solid var(--ln,#d9d9d9);border-radius:8px;background:var(--tb-sivu,#fff);font:inherit;font-weight:500;cursor:pointer;color:var(--tb-ink,#262626) }
+#v-ra-maksa .x-rampankki[aria-checked="true"] { box-shadow:inset 0 0 0 2px var(--tb-ink,#262626);border-color:var(--tb-ink,#262626) }
+#v-ra-maksa .x-ramgo[aria-disabled="true"] { opacity:.7;pointer-events:none }
+#v-ra-maksa .x-ramrivit .sr { display:flex;justify-content:space-between;gap:12px }
+/* Sama asettelu kuin Tarkista ja lähetä -näkymässä: sisältö vasemmalla, yhteenveto oikealla. */
+#v-ra-maksa .ysum { background:var(--tb-sivu,#fff) }
+#v-ra-maksa .lay { display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start }
+#v-ra-maksa .tot { display:flex;flex-direction:column;align-items:flex-start;gap:2px }
+#v-ra-maksa .x-ramrivit { display:flex;flex-direction:column;gap:6px;margin-bottom:16px }
+#v-ra-maksa .x-ramrivit:empty { display:none }
+@media (max-width:980px) { #v-ra-maksa .lay { grid-template-columns:minmax(0,1fr) } }
 
 /* mobiili */
 .x-mbar { display:none }
@@ -3912,7 +3960,7 @@ function needDelta(c, i) {
   if (r.kind === 'lookup' && (!w.known || !wo.known)) return CFG.phText;
   var d = w.ex - wo.ex, ph = w.ph.slice();
   wo.ph.forEach(function (x) { var k = ph.indexOf(x); if (k >= 0) ph.splice(k, 1); });
-  if (ph.length && !d) return '+' + Math.round(phc(ph) / 100) + ' €';
+  if (ph.length && !d) return '+' + eur(phc(ph));
   if (ph.length) return '+' + eur(d + phc(ph));
   if (d) return '+' + eur(d);
   return null;
@@ -3938,7 +3986,7 @@ function dAdd(a, b) { return { known: a.known && b.known, ex: a.ex + b.ex, ph: a
 function sgnEur(c) { return (c < 0 ? MINUS : '+') + eur(Math.abs(c)); }
 function fmtD(d) {
   if (!d.known) return CFG.phText;
-  if (d.phAny && !d.ex) return (d.ph < 0 ? MINUS : '+') + Math.round(Math.abs(d.ph) / 100) + ' €';
+  if (d.phAny && !d.ex) return sgnEur(d.ph);
   if (d.phAny) return sgnEur(d.ex + d.ph);
   if (d.ex) return sgnEur(d.ex);
   return null;
@@ -6362,7 +6410,7 @@ var _dsR7 = doorSnap; doorSnap = function (o) { var s = _dsR7(o); if (o.inst ===
 function instRow(b, amt) {
   if (!b) return;
   var tot = b.querySelector('.tot'), r = b.querySelector('.sr.x-instr');
-  if (!r && tot) { r = D.createElement('div'); r.className = 'sr x-instr'; r.innerHTML = '<span>Asennus, arvio</span><span class="num"></span>'; tot.parentNode.insertBefore(r, tot); }
+  if (!r && tot) { r = D.createElement('div'); r.className = 'sr x-instr'; r.innerHTML = '<span>Asennus</span><span class="num"></span>'; tot.parentNode.insertBefore(r, tot); }
   if (r) { r.hidden = !amt; r.lastChild.textContent = eur(amt); }
 }
 function renderInstSums() {
@@ -6472,7 +6520,7 @@ function renderInstText() {
   var amt = instTotal();
   noInstNodes.forEach(function (x) {
     var local = x.v === VIEW['lisavarusteet'] ? (draft && draft.inst === 'kaski') : (x.v === VIEW['ovi-lisavarusteet'] ? (door && door.inst === 'kaski') : amt > 0);
-    var t = local ? x.tpl.replace(/, ei asennusta\./, '.').replace(/ Ei sisällä asennusta\./, ' Asennus arviona mukana.').replace(/Yhteensä ilman asennusta/, 'Yhteensä, asennus arviona') : x.tpl;
+    var t = local ? x.tpl.replace(/, ei asennusta\./, '.').replace(/ Ei sisällä asennusta\./, ' Asennus mukana.').replace(/Yhteensä ilman asennusta/, 'Yhteensä asennuksen kanssa') : x.tpl;
     if (x.n.nodeValue !== t) x.n.nodeValue = t;
   });
   var v5 = K5 ? VIEW[K5] : null;
@@ -6611,10 +6659,10 @@ var _ritR9 = renderInstText; renderInstText = function () {
   ['maksa', 'vahvistus'].forEach(function (k) {
     var v = VIEW[k]; if (!v) return;
     var r = v.querySelector('.sr.x-instr'); if (r) r.firstChild.textContent = 'Asennus';
-    var w = D.createTreeWalker(v, NodeFilter.SHOW_TEXT, null), n; while ((n = w.nextNode())) if (/Asennus arviona mukana\./.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace('Asennus arviona mukana.', 'Sisältää asennuksen.');
+    var w = D.createTreeWalker(v, NodeFilter.SHOW_TEXT, null), n; while ((n = w.nextNode())) if (/Asennus mukana\./.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace('Asennus mukana.', 'Sisältää asennuksen.');
   });
   ['tilaa', 'tarkistus', 'mittaus', 'verkkotapaaminen'].forEach(function (k) {
-    var v = VIEW[k], r = v ? v.querySelector('.sr.x-instr') : null; if (!r) return; var iq = instQty(); r.firstChild.textContent = 'Asennus, arvio (' + iq + (iq === 1 ? ' tuote' : ' tuotetta') + ')';
+    var v = VIEW[k], r = v ? v.querySelector('.sr.x-instr') : null; if (!r) return; var iq = instQty(); r.firstChild.textContent = 'Asennus (' + iq + (iq === 1 ? ' tuote' : ' tuotetta') + ')';
   });
   instNotes.forEach(function (x) {
     if (!amt) return;
@@ -6846,7 +6894,7 @@ function renderApTable() {
   if (bar) { bar.hidden = !nSel; bar.querySelector('.x-apn').textContent = nSel + (nSel === 1 ? ' ikkuna valittu' : ' ikkunaa valittu'); }
   var all = allRows(), qW = 0, qD = 0; all.forEach(function (r) { if (r.door) qD += r.qty; else qW += r.qty; });
   var sr = apAside.querySelector('.x-apsr'); sr.innerHTML = '';
-  [['Ikkunat, ' + qW + ' kpl', hankeTotal(all.filter(function (r) { return !r.door; })), qW], ['Ovet, ' + qD + ' kpl', hankeTotal(all.filter(function (r) { return r.door; })), qD], ['Asennus, arvio', { known: true, ex: instTotal(), ph: [] }, instTotal()]].forEach(function (x) {
+  [['Ikkunat, ' + qW + ' kpl', hankeTotal(all.filter(function (r) { return !r.door; })), qW], ['Ovet, ' + qD + ' kpl', hankeTotal(all.filter(function (r) { return r.door; })), qD], ['Asennus', { known: true, ex: instTotal(), ph: [] }, instTotal()]].forEach(function (x) {
     if (!x[2]) return; var d = apCell('div', 'sr', '<span></span><span class="num"></span>'); d.firstChild.textContent = x[0]; putPrice(d.lastChild, x[1]); sr.appendChild(d);
   });
   var T = totAdd(hankeTotal(all), { known: true, ex: instTotal(), ph: [] });
@@ -9252,14 +9300,12 @@ renderGlass29(); renderK210();
   function diff(A, B) {
     var x = diffRaw(A, B);
     if (x.tuntematon) return x;
-    /* Arvio pyöristetään kymmeniin euroihin vasta näyttöä varten. */
-    return { d: x.ph ? Math.round(x.d / 1000) * 1000 : x.d, ph: x.ph, tuntematon: false };
+    /* Kaikki hinnat tulevat rajapinnasta, joten erotus näytetään sentilleen eikä arviona. */
+    return { d: x.d, ph: false, tuntematon: false };
   }
   /* Arviohinta pyöreänä ilman senttejä, tarkka hinta sentilleen. */
-  function hinta(d, arvio) {
-    if (!arvio) return eur(d);
-    return String(Math.round(d / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €';
-  }
+  /* Kaikki hinnat tulevat rajapinnasta, joten ne näytetään aina sentilleen (kierros 41). */
+  function hinta(d) { return eur(d); }
   function basePrice(r) { return r.isDoor ? r.dbase.price : priceOf(r.base); }
   function nowPrice(r) {
     if (r.isDoor) { try { return doorCalc(door); } catch (e) { return null; } }
@@ -9272,9 +9318,10 @@ renderGlass29(); renderK210();
     if (!x.tuntematon) return x;
     /* Oven hintaa ei tunneta kokonaisuutena, koska koko ei ole proton
        vakiokoko. Arvio tulee mallien hinnoista tarjouksen hintaan nähden. */
-    var e = oviArvio(r), l = oviLisat(r);
-    if (e === null && !l) return x;
-    return { d: (e || 0) + l, ph: true, tuntematon: false };
+    /* Ovimallin hintaa ei saa rajapinnasta ilman konfiguraatiota: jos malli vaihtuu, hinta
+       on tuntematon. Lisävarusteet ja lukitus ovat rajapinnan hintoja. */
+    if (!samaMalli(r, r.dsnap && r.dsnap.state)) return x;
+    return { d: oviLisat(r), ph: false, tuntematon: false };
   }
   /* Oven lisävarusteet ja lukitus, jotka ostaja lisää talotehtaan oveen. Hinnat ovat
      samat kuin oven lisävarustenäkymässä (stagingin /Price), lukitus stagingin hinnoin. */
@@ -9380,6 +9427,39 @@ renderGlass29(); renderK210();
     + '<p class="sm mu x-ralwhy" id="ra-lwhy">Merkitse ensin, että olet käynyt valinnat läpi.</p>'
     + '</div></aside></div></main>');
 
+  /* Maksu (kierros 41): ostaja valitsee maksutavan ja maksaa lisät. Simulaatio, joka ei veloita mitään:
+     Maksa-painike näyttää hetken käsittelyn ja vie vahvistukseen, jolloin valinnat lähtevät. */
+  var MAKSUTAVAT = [
+    { k: 'pankki', t: 'Verkkopankki', d: 'Maksat oman pankkisi tunnuksilla.',
+      pankit: ['OP', 'Nordea', 'Danske Bank', 'S-Pankki', 'Aktia', 'POP Pankki', 'Säästöpankki', 'Handelsbanken', 'Ålandsbanken', 'Oma Säästöpankki'] },
+    { k: 'kortti', t: 'Korttimaksu', d: 'Visa, Mastercard tai American Express.' },
+    { k: 'mobiili', t: 'Mobiilimaksu', d: 'MobilePay, Apple Pay tai Google Pay.' },
+    { k: 'lasku', t: 'Lasku', d: 'Maksuaika 14 päivää.' }
+  ];
+  var VM = shell('ra-maksa', 'ra-maksa',
+    '<main class="c" style="padding-top:40px;padding-bottom:96px"><div class="lay">'
+    + '<section class="plan" aria-labelledby="ram-h">'
+    + '<div class="hh"><h1 id="ram-h">Maksa lisät</h1></div>'
+    + '<p class="sm"><a class="lk" href="#ra-laheta">Takaisin tarkistamaan</a></p>'
+    + '<p class="x-ramsum"></p>'
+    + '<fieldset class="x-ramtavat"><legend class="t3">Maksutapa</legend>'
+    + MAKSUTAVAT.map(function (m, i) {
+      return '<label class="x-ramtapa"><input type="radio" name="ra-maksutapa" value="' + m.k + '"' + (i === 0 ? ' checked' : '') + '>'
+        + '<span class="x-ramtt"><span class="b">' + m.t + '</span><span class="sm mu">' + m.d + '</span></span></label>'
+        + (m.pankit ? '<div class="x-rampankit" role="radiogroup" aria-label="Valitse pankki">' + m.pankit.map(function (b, j) {
+          return '<button type="button" class="x-rampankki" role="radio" aria-checked="' + (j === 0 ? 'true' : 'false') + '">' + b + '</button>';
+        }).join('') + '</div>' : '');
+    }).join('')
+    + '</fieldset>'
+    + '</section>'
+    + '<aside class="ysum" aria-labelledby="ram-yh"><h2 id="ram-yh" class="ysum-h">Yhteenveto</h2><div class="ysum-b">'
+    + '<div class="x-ramrivit"></div>'
+    + '<div class="tot"><span class="sm b">Maksettava</span><span class="v num x-ramamt"></span>'
+    + '<span class="sm">Sis. alv. Talotehtaan valinnat sisältyvät talokauppaan.</span></div>'
+    + '<p style="margin-top:24px"><a class="btn x-pri x-ramgo" href="#ra-vahvistus" role="button">Maksa</a></p>'
+    + '<p class="sm mu x-ramwait" role="status" aria-live="polite"></p>'
+    + '</div></aside></div></main>');
+
   var VC = shell('ra-vahvistus', 'ra-vahvistus',
     '<main class="c" style="padding-top:40px;padding-bottom:96px">'
     + '<section class="plan" aria-labelledby="rav-h" style="max-width:720px">'
@@ -9391,10 +9471,11 @@ renderGlass29(); renderK210();
     + '</section></main>');
 
   [['ra-tarjous', V, 'Talosi ikkunat ja ovet'], ['ra-laheta', VL, 'Tarkista ja lähetä'],
+  ['ra-maksa', VM, 'Maksa lisät'],
   ['ra-vahvistus', VC, 'Kiitos, valintasi on lähetetty']].forEach(function (x) {
     KEYS.push(x[0]); VIEW[x[0]] = x[1]; CFG.views.push({ key: x[0], title: x[2] });
   });
-  var RAKEYS = ['ra-tarjous', 'ra-laheta', 'ra-vahvistus'];
+  var RAKEYS = ['ra-tarjous', 'ra-laheta', 'ra-maksa', 'ra-vahvistus'];
 
   /* Prototyypin työkalu, ei osa ostajan näkymää: esimerkki takaisin koskemattomaksi
      ennen seuraavaa katsojaa. Erotettu tuotteesta omalla vaimealla kehyksellään. */
@@ -9480,6 +9561,27 @@ renderGlass29(); renderK210();
   function winRowsRa() { return RW.filter(function (r) { return !r.isDoor; }); }
   function selIds() { return SEL ? Object.keys(SEL).filter(function (k) { return SEL[k]; }) : []; }
   function snapTake() { return RW.map(function (r) { return r.isDoor ? copy(r.dsnap) : copy(r.cfg); }); }
+  /* Bannerin teksti lasketaan muutetuista ikkunoista eikä valitusta vaihtoehdosta: kiinteä ikkuna voi
+     saada eri kaihdintyypin kuin avattava, ja hinta näytetään sentilleen samoin kuin yhteenvedossa. */
+  function massTeksti() {
+    if (!massSnap || !massSnap.ids) return { n: lastMass.n, t: lastMass.text + ', ' + lastMass.d };
+    var tekstit = [], ero = 0, tunt = false, n = 0;
+    massSnap.ids.forEach(function (id) {
+      var i = -1; RW.forEach(function (r2, k) { if (r2.id === id) i = k; });
+      var r = RW[i]; if (!r || r.isDoor) return;
+      var ennen = massSnap.rows[i] ? diff(priceOf(massSnap.rows[i]), priceOf(r.base)) : { d: 0 };
+      var nyt = delta(r);
+      if (nyt.tuntematon || ennen.tuntematon) tunt = true; else ero += (nyt.d || 0) - (ennen.d || 0);
+      /* Vain ikkunat, jotka oikeasti muuttuivat: lukittu valinta ei muutu. */
+      if (JSON.stringify(massSnap.rows[i] || null) === JSON.stringify(r.cfg || null)) return;
+      n++;
+      var tt = changeRows(r).map(function (x) { return x[1]; }).join(', ');
+      tt = tt.charAt(0).toLowerCase() + tt.slice(1);
+      if (tt && tekstit.indexOf(tt) < 0) tekstit.push(tt);
+    });
+    var t = tekstit.length ? tekstit.join('; ') : lastMass.text;
+    return { n: n, t: t + ', ' + (tunt ? CFG.phText : (ero > 0 ? '+' + hinta(ero) : 'ei lisähintaa')) };
+  }
   function snapPut(sn) { RW.forEach(function (r, i) { if (r.isDoor) r.dsnap = sn[i]; else r.cfg = sn[i]; }); }
 
   /* Muutos on se, missä lähdeikkunan valinta poikkeaa talotehtaan valinnasta. Koko,
@@ -9504,15 +9606,18 @@ renderGlass29(); renderK210();
     var ids = selIds().filter(function (id) { return id !== SAMA; });
     if (!src || !ids.length) return;
     massSnap = { rows: snapTake(), ids: ids };
-    var ennen = 0, jalkeen = 0, ph = false;
+    var ennen = 0, jalkeen = 0, ph = false, tekstit = [];
     ids.forEach(function (id) {
       var r = find(id); if (!r || r.isDoor) return;
       var x0 = delta(r); ennen += x0.d || 0;
       samaMuutos(src, r);
       var x1 = delta(r); jalkeen += x1.d || 0; ph = ph || !!x1.ph;
+      /* Banneri kertoo, mitä ikkunoihin oikeasti tuli: kiinteä ikkuna voi saada eri kaihdintyypin kuin lähde. */
+      var tt = changeRows(r).map(function (x) { return x[1]; }).join(', ');
+      if (tt && tekstit.indexOf(tt) < 0) tekstit.push(tt);
     });
     var dd = jalkeen - ennen;
-    lastMass = { n: ids.length, text: changeRows(src).map(function (x) { return x[1]; }).join(', '),
+    lastMass = { n: ids.length, text: tekstit.length ? tekstit.join('; ') : changeRows(src).map(function (x) { return x[1]; }).join(', '),
       d: dd > 0 ? '+' + hinta(dd, ph) : 'ei lisähintaa' };
     SEL = null; SAMA = null;
     raRender();
@@ -10542,9 +10647,16 @@ renderGlass29(); renderK210();
       if (!massBanner.hidden && bp && lastMass) {
         bp.textContent = '';
         var bb = D.createElement('span'); bb.className = 'b';
-        bb.textContent = 'Muutit ' + (lastMass.n === 1 ? '1 ikkunan' : lastMass.n + ' ikkunaa') + ':';
-        bp.appendChild(bb);
-        bp.appendChild(D.createTextNode(' ' + lastMass.text + ', ' + lastMass.d + '.'));
+        var mt = massTeksti();
+        if (mt.n === 0) {
+          bb.textContent = 'Muutosta ei tehty.';
+          bp.appendChild(bb);
+          bp.appendChild(D.createTextNode(' Valitsemissasi ikkunoissa tämä on valittu talopakettiin.'));
+        } else {
+          bb.textContent = 'Muutit ' + (mt.n === 1 ? '1 ikkunan' : mt.n + ' ikkunaa') + ':';
+          bp.appendChild(bb);
+          bp.appendChild(D.createTextNode(' ' + mt.t + '.'));
+        }
       }
     }
 
@@ -10580,7 +10692,7 @@ renderGlass29(); renderK210();
     $$('.x-rakayty').forEach(function (el) {
       el.textContent = 'Käyty läpi ' + kaytyja() + ' / ' + RW.length;
     });
-    var T = extrasTotal(), pay = !T.tuntematon && T.s > 0 && !T.ph, arvio = !T.tuntematon && T.s > 0 && T.ph;
+    var T = extrasTotal(), pay = T.tuntematon || T.s > 0, arvio = false;
     var note = V.querySelector('.x-raextnote');
     if (note) note.textContent = T.ph
       ? 'Arvio. Kaski vahvistaa lisien hinnan ennen tilausta.'
@@ -10606,8 +10718,8 @@ renderGlass29(); renderK210();
       if (!snd || !snd.hidden) {
         var steps = pay
           ? (T.ph
-            ? ['Tarkistat lähetettävät valinnat.', 'Maksat lisät verkkopankissa.', 'Kaski vahvistaa lisien hinnan ennen tilausta.']
-            : ['Tarkistat lähetettävät valinnat.', 'Maksat lisät verkkopankissa.', FACT + ' saa valintasi heti maksun jälkeen.'])
+            ? ['Tarkistat lähetettävät valinnat.', 'Valitset maksutavan ja maksat lisät.', 'Kaski vahvistaa lisien hinnan ennen tilausta.']
+            : ['Tarkistat lähetettävät valinnat.', 'Valitset maksutavan ja maksat lisät.', FACT + ' saa valintasi heti maksun jälkeen.'])
           : (arvio
             ? ['Tarkistat lähetettävät valinnat.', 'Kaski vahvistaa lisien hinnan.', 'Maksat lisät, kun hinta on vahvistettu.']
             : ['Tarkistat lähetettävät valinnat.', FACT + ' saa valintasi heti.']);
@@ -10628,8 +10740,25 @@ renderGlass29(); renderK210();
       lt.hidden = !pay && !arvio;
       var ltb = lt.querySelector('.sm.b'); if (ltb) ltb.textContent = arvio ? 'Lisien arvio' : 'Maksat nyt';
     }
-    if (la) la.textContent = T.tuntematon ? CFG.phText : (T.ph ? 'noin ' + hinta(T.s, true) : eur(T.s));
-    if (lg) lg.textContent = pay ? 'Maksa ja lähetä' : 'Lähetä valinnat';
+    if (la) la.textContent = T.tuntematon ? CFG.phText : eur(T.s);
+    if (lg) { lg.textContent = pay ? 'Maksa ja lähetä' : 'Lähetä valinnat'; lg.setAttribute('href', pay ? '#ra-maksa' : '#ra-vahvistus'); }
+
+    /* Maksa lisät */
+    var ms = VM.querySelector('.x-ramsum'), mr = VM.querySelector('.x-ramrivit'), mam = VM.querySelector('.x-ramamt'), mgo = VM.querySelector('.x-ramgo');
+    var summa = T.tuntematon ? CFG.phText : eur(T.s);
+    if (ms) ms.textContent = 'Maksat talosi lisävalinnat. ' + FACT + ' saa valintasi heti maksun jälkeen.';
+    if (mr) {
+      mr.textContent = '';
+      changedRows().forEach(function (r) {
+        var x = delta(r); if (!x.tuntematon && !(x.d > 0)) return;
+        var d2 = D.createElement('div'); d2.className = 'sr';
+        var a = D.createElement('span'); a.textContent = label(r);
+        var b = D.createElement('span'); b.className = 'num'; b.textContent = x.tuntematon ? CFG.phText : '+' + eur(x.d);
+        d2.appendChild(a); d2.appendChild(b); mr.appendChild(d2);
+      });
+    }
+    if (mam) mam.textContent = summa;
+    if (mgo && !mgo.hasAttribute('data-busy')) mgo.textContent = 'Maksa ' + summa;
     /* Kuittaus koskee niitä valintoja, jotka olivat näkyvissä kuitattaessa. */
     if (okBox && okBox.checked && okSig !== sig()) okClear(); else okSync();
 
@@ -10640,7 +10769,7 @@ renderGlass29(); renderK210();
     if (vs) vs.textContent = pay
       ? (T.ph
         ? 'Lähetit talosi valinnat ja maksoit lisät, arviolta ' + hinta(T.s, true) + '. Kaski vahvistaa hinnan ennen tilausta.'
-        : 'Lähetit talosi valinnat ja maksoit lisät ' + eur(T.s) + '.')
+        : 'Lähetit talosi valinnat ja maksoit lisät ' + (T.tuntematon ? CFG.phText : eur(T.s)) + ' (' + maksutapaNimi() + ').')
       : (arvio
         ? 'Lähetit talosi valinnat. Lisien hinta on arviolta ' + hinta(T.s, true) + ', ja Kaski vahvistaa sen ennen maksua.'
         : 'Lähetit talosi valinnat. Ne sisältyvät talokauppaan, eikä lisää maksettavaa tullut.');
@@ -11104,9 +11233,8 @@ renderGlass29(); renderK210();
       $$('.num', el).forEach(function (x) { if (!pe) pe = x; });
       if (!pe) return;
       if (!r) { setText(pe, null); setAttr(el, 'aria-label', null); return; }
-      var d = oviArvio(r, k);
-      if (d === null) return;
-      var t = d > 0 ? '+' + hinta(d, true) : 'Ei lisähintaa';
+      /* Mallien hinnat vaativat rajapinnassa konfiguraation, joten erotusta ei näytetä arviona. */
+      var t = CFG.phText;
       setText(pe, t);
       var al = String(el.hasAttribute('data-ra-a0') ? el.getAttribute('data-ra-a0') : (el.getAttribute('aria-label') || ''));
       setAttr(el, 'aria-label', al.replace(/,\s*[\d\s]+,\d{2}\s*€\s*$/, ', ' + t));
@@ -11290,10 +11418,8 @@ renderGlass29(); renderK210();
     /* Ovella kokonaishintaa ei tunneta, koska koko ei ole proton vakiokoko.
        Arvio lasketaan mallien hinnoista tarjouksen oven hintaan nähden. */
     if (r.isDoor && x.tuntematon && typeof door !== 'undefined' && door) {
-      var g2 = null;
-      try { g2 = dByClass('md4')[0]; } catch (e9) { g2 = null; }
-      var e2 = g2 ? oviArvio(r, door.sel[g2.k]) : null, l2 = oviLisat(r, door);
-      if (e2 !== null || l2) x = { d: (e2 || 0) + l2, ph: true, tuntematon: false };
+      /* Mallin vaihdon hintaa ei saa rajapinnasta, lisävarusteiden ja lukituksen saa. */
+      if (samaMalli(r, door)) x = { d: oviLisat(r, door), ph: false, tuntematon: false };
     }
     setText(big, x.tuntematon ? CFG.phText : (x.d > 0 ? '+' + hinta(x.d, x.ph) : hinta(0, false)));
     /* Nolla tarkoittaa kahta eri asiaa: valinta on yhä talotehtaan tai se on
@@ -11469,12 +11595,50 @@ renderGlass29(); renderK210();
     var lgo = e.target.closest('.x-ralgo');
     if (lgo && VL.contains(lgo)) {
       if (lgo.getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
+      /* Lisät maksetaan ensin: valinnat lähtevät vasta maksunäkymän Maksa-painikkeesta. */
+      if (lgo.getAttribute('href') === '#ra-maksa') return;
       sentSig = sig();
       lastMass = null; massSnap = null;
       /* Seuraava lähetys kuitataan uudestaan. */
       okClear();
     }
   }, true);
+
+  function maksutapaNimi() {
+    var r0 = VM.querySelector('input[name="ra-maksutapa"]:checked'), k = r0 ? r0.value : 'pankki', t = '';
+    MAKSUTAVAT.forEach(function (m) { if (m.k === k) t = m.t.toLowerCase(); });
+    if (k === 'pankki') { var pb = VM.querySelector('.x-rampankki[aria-checked="true"]'); if (pb) t += ', ' + pb.textContent; }
+    return t;
+  }
+  function maksuPankit() {
+    var r0 = VM.querySelector('input[name="ra-maksutapa"]:checked');
+    var pk = VM.querySelector('.x-rampankit'); if (pk) pk.hidden = !r0 || r0.value !== 'pankki';
+  }
+  VM.addEventListener('change', maksuPankit);
+  VM.addEventListener('click', function (e) {
+    var pb = e.target.closest ? e.target.closest('.x-rampankki') : null;
+    if (pb) {
+      $$('.x-rampankki', VM).forEach(function (b) { b.setAttribute('aria-checked', b === pb ? 'true' : 'false'); });
+      return;
+    }
+    var go = e.target.closest ? e.target.closest('.x-ramgo') : null;
+    if (!go) return;
+    e.preventDefault();
+    if (go.hasAttribute('data-busy')) return;
+    /* Simuloitu maksu: hetken käsittely, sitten valinnat lähtevät ja ostaja näkee vahvistuksen. */
+    go.setAttribute('data-busy', '1'); go.setAttribute('aria-disabled', 'true');
+    var t0 = go.textContent; go.textContent = 'Maksetaan…';
+    var w = VM.querySelector('.x-ramwait'); if (w) w.textContent = 'Käsitellään maksua (' + maksutapaNimi() + ').';
+    setTimeout(function () {
+      sentSig = sig();
+      lastMass = null; massSnap = null;
+      okClear();
+      go.removeAttribute('data-busy'); go.removeAttribute('aria-disabled'); go.textContent = t0;
+      if (w) w.textContent = '';
+      location.hash = '#ra-vahvistus';
+    }, 1200);
+  });
+  maksuPankit();
 
   var _render = render;
   render = function () { _render(); paint(); };
@@ -11661,7 +11825,7 @@ renderEditAside();
         { src: 'img/6c2961832a0e79a0426983ea394643f5.jpg', alt: 'Tumma Kannustalon talo, jonka olohuoneen seinä on lasia' },
         { src: 'img/e98e83e3e9f3092ac32f2fdde0f0e6ef.jpg', alt: 'Valaistu terassi illalla, takana korkea lasiseinä' },
         { src: 'img/9f7f1afc20aa9f78f6178ac60750b104.jpg', alt: 'Vaalea sisätila, iso ikkuna ja tumma sisäovi' },
-        { src: 'img/972d567c792597a308d3ad8e71797693.jpg', alt: 'Valkoinen Kannustalon talo, kuisti ja ulko-ovi' }
+        { src: 'img/auma-100-pohja.jpg', alt: 'Talosi pohjapiirros, Auma 100', pohja: true }
       ]
     },
     /* tuotteen tekijä: tämä puoli pysyy Kasken */
@@ -11730,7 +11894,7 @@ renderEditAside();
     };
   }
 
-  var RAK = ['ra-tarjous', 'ra-laheta', 'ra-vahvistus'];
+  var RAK = ['ra-tarjous', 'ra-laheta', 'ra-maksa', 'ra-vahvistus'];
   var VS = [];
   RAK.forEach(function (k) { if (VIEW[k]) VS.push(VIEW[k]); });
   if (!VS.length) return;
@@ -11879,6 +12043,14 @@ renderEditAside();
       im.src = k.src; im.alt = k.alt;
       im.setAttribute('loading', 'lazy');
       im.setAttribute('decoding', 'async');
+      /* Pohjapiirros näytetään kokonaan rajaamatta, ja se aukeaa täysikokoisena luettavaksi. */
+      if (k.pohja) {
+        f.className = 'x-tbpohja';
+        var la = D.createElement('a');
+        la.href = k.src; la.target = '_blank'; la.rel = 'noopener';
+        la.appendChild(im); f.appendChild(la); g.appendChild(f);
+        return;
+      }
       f.appendChild(im); g.appendChild(f);
     });
     sec.appendChild(g);
@@ -12377,20 +12549,24 @@ function skList38(c) {
   if (hMm38(c) > 0 && hMm38(c) < 400) return [0, 1];
   return [0, 1, 2, 3, 4, 5];
 }
-function skAmt38(i) { return SK38[i].amt ? '+' + SK38[i].amt : 'Hinta tarkentuu'; }
+function skAmt38(i) { return SK38[i].amt ? '+' + SK38[i].amt : CFG.phText; }
 var SS38 = { sarana: 'Saranapuoli', vasen: 'Vasen', oikea: 'Oikea', lukko: 'Lukkopuoli' };
 var SSW38 = { sarana: 'saranapuolella', vasen: 'vasemmalla', oikea: 'oikealla', lukko: 'lukkopuolella' };
 var RT38 = [
   { t: 'Kehäristikko', k: 'keha', d: 'Kiinnitetään puitteen kehään.', amt: null },
-  { t: 'Liimaristikko', k: 'liima', d: 'Liimataan lasin pintaan.', amt: '150 €' },
-  { t: 'Irtoristikko', k: 'irto', d: 'Irrotettava, saat sen pois pesun ajaksi.', amt: '120 €' }
+  /* Rajapinnassa kaikki ristikkotyypit maksavat saman (1.12.2026), joten tyyppi ei muuta ristikon hintaa. */
+  { t: 'Liimaristikko', k: 'liima', d: 'Liimataan lasin pintaan.', amt: null },
+  { t: 'Irtoristikko', k: 'irto', d: 'Irrotettava, saat sen pois pesun ajaksi.', amt: null }
 ];
 var RM38 = ['Perinteinen', 'Sakara', 'T-malli', 'Atrain'];
 var RP38 = ['30 mm A+A', '30 mm B+A', '30 mm B+B', '30 mm A+B', '60 mm', '90 mm'];
 var RL38 = ['26 mm', '60 mm', '90 mm'];
 var VN38 = { ei: 'Ei', tuul: 'Tuuletusikkuna', hata: 'Hätäpoistumisikkuna', luukku: 'Tuuletusluukku' };
 var VD38 = { ei: 'Tavallinen avattava aukko.', tuul: 'Avaat tuuletukseen yhdellä painikkeella.', hata: 'Aukeaa kokonaan, poistumistie esimerkiksi makuuhuoneesta.', luukku: 'Kapea umpinainen luukku tuuletukseen.' };
-var VP38 = { tuul: (CFG.massPrices && CFG.massPrices['Tuuletusikkuna']) || '33,75 €', hata: '60 €', luukku: '190 €', h: '60 €', i: '40 €' };
+/* Hinnat stagingin /Price-kutsusta (1.12.2026): hätäpoistumisikkuna, tuuletusluukku ja alumiiniverkkoinen
+   hyttyspuite. Invasulkijalle rajapinnassa ei ole hintaa: null näkyy paikkamerkkinä eikä laske summaan nollaa. */
+var VP38 = { tuul: (CFG.massPrices && CFG.massPrices['Tuuletusikkuna']) || '33,75 €', hata: '44,14 €', luukku: '13,12 €', h: '160,21 €', i: null };
+function vpAmt38(a) { return a ? '+' + a : CFG.phText; }
 var ristJ38 = -1, tuulJ38 = -1;
 adds.forEach(function (r, j) { var t = String(r.title || ''); if (/^ristikko$/i.test(t)) ristJ38 = j; if (/^tuuletusikkuna$/i.test(t)) tuulJ38 = j; });
 darkLabel = '';
@@ -12460,18 +12636,21 @@ var _po38 = priceOf; priceOf = function (c, sel) {
   var P = _po38.call(this, c2, sel);
   if (!P || !c || !c.chk) return P;
   var Q = sh38(P); Q.ph = (P.ph || []).slice();
-  if (c2 !== c) { var i = Q.ph.indexOf(adds[salekJ].amt); if (i >= 0) { if (SK38[skOf38(c)].amt) Q.ph[i] = SK38[skOf38(c)].amt; else Q.ph.splice(i, 1); } }
+  /* Hinta, jota rajapinta ei anna, tekee koko hinnasta tuntemattoman. Nollana se vääristäisi summat. */
+  var tunt = false;
+  if (c2 !== c) { var i = Q.ph.indexOf(adds[salekJ].amt); if (i >= 0) { if (SK38[skOf38(c)].amt) Q.ph[i] = SK38[skOf38(c)].amt; else { Q.ph.splice(i, 1); tunt = true; } } }
   if (ristJ38 >= 0 && c.chk[ristJ38] && !adds[ristJ38].dis) {
     var r = ristOf38(c);
-    if (r.t) { if (adds[ristJ38].kind === 'exact') Q.ex -= adds[ristJ38].val; Q.ph.push(RT38[r.t].amt); }
+    if (r.t && RT38[r.t].amt) { if (adds[ristJ38].kind === 'exact') Q.ex -= adds[ristJ38].val; Q.ph.push(RT38[r.t].amt); }
   }
   var V = varuOf38(c), nt = 0;
   V.forEach(function (x) {
     if (x.v === 'tuul') { nt++; if (nt > 1) Q.ph.push(VP38.tuul); }
     else if (x.v !== 'ei') Q.ph.push(VP38[x.v]);
     if (x.h) Q.ph.push(VP38.h);
-    if (x.i) Q.ph.push(VP38.i);
+    if (x.i) { if (VP38.i) Q.ph.push(VP38.i); else tunt = true; }
   });
+  if (tunt) Q.known = false;
   return Q;
 };
 
@@ -12640,7 +12819,7 @@ function renderRist38() {
   if (!rBox38 || !draft) return;
   var on = !!draft.chk[ristJ38]; rBox38.hidden = !on;
   var r = ristOf38(draft), num = $$('span.num', $('label.orow', adds[ristJ38].el)).pop();
-  if (num) num.textContent = '+' + (r.t ? RT38[r.t].amt : eur(adds[ristJ38].val || 0));
+  if (num) num.textContent = '+' + (r.t && RT38[r.t].amt ? RT38[r.t].amt : eur(adds[ristJ38].val || 0));
   if (!on) return;
   pick38(rBox38, 'rt', r.t);
   $$('[data-rf]', rBox38).forEach(function (el) { var f = el.getAttribute('data-rf'); if (D.activeElement !== el) el.value = String(r[f]); });
@@ -12696,10 +12875,10 @@ function renderVaru38() {
       var lab = n > 1 ? 'Aukko ' + (k + 1) : 'Ikkunan aukko';
       h += '<div class="x-au38" data-au="' + k + '"><p class="b x-aut38" id="x-au38-' + k + '">' + lab + '</p><div class="x-bc38" role="radiogroup" aria-labelledby="x-au38-' + k + '">'
         + ['ei', 'tuul', 'hata', 'luukku'].filter(function (v) { return v !== 'luukku' || n > 1; }).map(function (v) {
-          return card38('va', v, VARU38[v], VN38[v], VD38[v], v === 'ei' ? 'Sisältyy' : (v === 'tuul' && !okT ? 'Ei saatavilla' : '+' + VP38[v]));
+          return card38('va', v, VARU38[v], VN38[v], VD38[v], v === 'ei' ? 'Sisältyy' : (v === 'tuul' && !okT ? 'Ei saatavilla' : vpAmt38(VP38[v])));
         }).join('') + '</div>'
-        + '<div class="x-auo38" hidden><label class="chk"><input type="checkbox" data-vo="h"><span>Hyttyspuite</span><span class="num">+' + VP38.h + '</span></label>'
-        + '<label class="chk"><input type="checkbox" data-vo="i"><span>Invasulkija</span><span class="num">+' + VP38.i + '</span></label></div></div>';
+        + '<div class="x-auo38" hidden><label class="chk"><input type="checkbox" data-vo="h"><span>Hyttyspuite</span><span class="num">' + vpAmt38(VP38.h) + '</span></label>'
+        + '<label class="chk"><input type="checkbox" data-vo="i"><span>Invasulkija</span><span class="num">' + vpAmt38(VP38.i) + '</span></label></div></div>';
     }
     vList38.innerHTML = h;
     $$('.x-bcard38[data-va="tuul"]', vList38).forEach(function (b) { b.disabled = !okT; b.classList.toggle('dis', !okT); });
@@ -13196,8 +13375,8 @@ var _re38 = renderEdit; renderEdit = function () {
   var LEVD = { CL: 'CLA1/CLK1', DE: 'CLA1/CLK1', SA: 'DLA2/DLK2', PD: 'LA/LK1' };
   var LASI7 = ['Crepi', 'Satiini', 'Kirkas', 'Cotswold', 'URA8R', 'Laako', 'Raitalasi'];
   var LEVL = { CL: LASI7.slice(0, 5), DE: LASI7, SA: LASI7, PD: LASI7 }, LEVLD = { CL: 'Crepi', DE: 'Kirkas', SA: 'Crepi', PD: 'Kirkas' };
-  /* Parioven lisähinta: stagingin /Price, oletusmitat, ero yksiovisen hintaan (30.11.2026), pyöristetty arvio */
-  var PARI = { CL: 1980, DE: 1390, SA: 2650, PD: 3520 };
+  /* Parioven lisähinta: stagingin /Price, oletusmitat, ero yksiovisen hintaan (1.12.2026), sentilleen */
+  var PARI = { CL: 1977.41, DE: 1384.52, SA: 2649.20, PD: 2578.67 };
   function colKey(o) { var c = typeof doorModel === 'function' ? doorModel(o).col : ''; return /Puudesign/i.test(c) ? 'PD' : (/Saaristo/.test(c) ? 'SA' : (/^Design/.test(c) ? 'DE' : 'CL')); }
   function isPalo(o) { var g = dFindPc(/lämpö/i); return !!(g && /palo/i.test(gTitle(g, o.sel[g.k]))); }
   function lvState(o) {
@@ -13354,7 +13533,7 @@ var _re38 = renderEdit; renderEdit = function () {
       dEr.forEach(function (d) {
         var dl = d.querySelector('dl'); if (!dl || dl.querySelector('.x-pari39')) return;
         var dts = dl.querySelectorAll('dt'), last = dts[dts.length - 1];
-        var dt = D.createElement('dt'); dt.className = 'x-pari39'; dt.textContent = 'Pariovi, arvio';
+        var dt = D.createElement('dt'); dt.className = 'x-pari39'; dt.textContent = 'Pariovi';
         var dd = D.createElement('dd'); dd.className = 'x-pari39'; dd.textContent = String(amt).replace(/^\+\s*/, '');
         if (last) { dl.insertBefore(dt, last); dl.insertBefore(dd, last); } else { dl.appendChild(dt); dl.appendChild(dd); }
       });
@@ -13554,6 +13733,27 @@ var _re38 = renderEdit; renderEdit = function () {
     /* Yläotsake (esim. tilausnumero) kuuluu otsikkoon, joten merkki tulee sen yläpuolelle. */
     if (hh === h && h.previousElementSibling && h.previousElementSibling.classList.contains('eb')) hh = h.previousElementSibling;
     hh.parentNode.insertBefore(s, hh);
+  });
+})();
+/* Kierros 41: Kasken logo räätälöintialustan yläpalkin oikeaan reunaan (1.12.2026). Talotehtaan logo
+   pysyy vasemmalla. Logo kopioidaan kuluttajan yläpalkista, jotta muoto on sama; vaalealla pohjalla
+   kirjaimet ovat tummat ja punaiset merkit ennallaan (r41.css). */
+(function () {
+  var D41 = document;
+  var lahde = D41.querySelector('#v-tuote header .x-logo svg');
+  if (!lahde) return;
+  ['v-ra-tarjous', 'v-ra-laheta', 'v-ra-maksa', 'v-ra-vahvistus'].forEach(function (id) {
+    var c = D41.querySelector('#' + id + ' header.top .c');
+    if (!c || c.querySelector('.x-kaski41')) return;
+    var s = D41.createElement('span');
+    s.className = 'x-kaski41';
+    s.setAttribute('role', 'img');
+    s.setAttribute('aria-label', 'Kaski');
+    var svg = lahde.cloneNode(true);
+    svg.removeAttribute('width'); svg.removeAttribute('height');
+    svg.setAttribute('aria-hidden', 'true');
+    s.appendChild(svg);
+    c.appendChild(s);
   });
 })();
 })();
