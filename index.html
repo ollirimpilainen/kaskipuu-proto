@@ -10782,6 +10782,13 @@ renderGlass29(); renderK210();
 
     /* Kiitos */
     var vs = VC.querySelector('.x-ravsum'), vl = VC.querySelector('.x-ravlist'), vn = VC.querySelector('.x-ravnext');
+    /* Kun ostaja maksoi lisät, otsikko kertoo myös maksusta (Olli 1.12.2026). */
+    var vh = VC.querySelector('#rav-h');
+    var vht = pay ? 'Kiitos, lisät on maksettu ja valintasi lähetetty' : 'Kiitos, valintasi on lähetetty';
+    if (vh) vh.textContent = vht;
+    /* Sama otsikko selaimen välilehdelle. */
+    CFG.views.forEach(function (cv) { if (cv.key === 'ra-vahvistus') cv.title = vht; });
+    if (!VC.hidden) D.title = vht;
     if (vs) vs.textContent = pay
       ? (T.ph
         ? 'Lähetit talosi valinnat ja maksoit lisät, arviolta ' + hinta(T.s, true) + '. Kaski vahvistaa hinnan ennen tilausta.'
