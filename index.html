@@ -2403,7 +2403,8 @@ body > .x-view:not([hidden]) main { animation:x40fade .3s cubic-bezier(.33,1,.68
   body > .x-view:not([hidden]) .x-ok40p { animation:x40draw .4s cubic-bezier(.65,0,.35,1) .55s both }
 }
 /* Kierros 41: Kasken logo räätälöintialustan yläpalkin oikeassa reunassa ja pohjapiirros galleriassa. */
-.x-kaski41 { display:flex;align-items:center;margin-left:auto;flex:none }
+.x-kaski41 { display:flex;align-items:center;gap:12px;margin-left:auto;flex:none }
+.x-kaski41t { font-size:14px;line-height:1;color:var(--tb-mu,#6b6b6b);white-space:nowrap }
 .x-kaski41 svg { display:block;height:32px;width:auto }
 .x-kaski41 path { fill:var(--tb-ink,#262626) }
 .x-kaski41 path.x-lf1 { fill:#e4002b }
@@ -9172,6 +9173,10 @@ renderGlass29(); renderK210();
     c.sel = needs.map(function () { return 0; });
     if (iH >= 0) c.sel[iH] = x.lampo ? needs[iH].n - 1 : 0;
     if (iT >= 0) c.sel[iT] = x.turva ? needs[iT].n - 1 : 0;
+    /* Talopakettiin lukittu näkösuoja on myös tarjouksen lähtötila: muuten lukittu kortti
+       näkyisi valitsemattomana ja lasit Vakiolaseina (Olli 1.12.2026). */
+    var iN0 = needIdx('n-nako');
+    if (iN0 >= 0 && (x.rajat || []).indexOf('nakosuojaOn') >= 0) c.sel[iN0] = needs[iN0].n - 1;
     c.chk = adds.map(function () { return false; });
     c.sub = adds.map(function () { return false; });
     c.open = adds.map(function () { return false; });
@@ -10995,6 +11000,7 @@ renderGlass29(); renderK210();
       el.classList.remove('x-lockcard');
     });
     $$('[data-ral-open]', v).forEach(function (d) { d.open = d.getAttribute('data-ral-open') === '1'; d.removeAttribute('data-ral-open'); });
+    $$('[data-ral-pp]', v).forEach(function (pp) { pp.textContent = pp.getAttribute('data-ral-pp'); pp.removeAttribute('data-ral-pp'); });
     $$('.x-ralim', v).forEach(function (p) { p.parentNode.removeChild(p); });
     $$('[data-ral-t]', v).forEach(function (h) { h.textContent = h.getAttribute('data-ral-t'); h.removeAttribute('data-ral-t'); });
     $$('.x-ralocked, .x-ranarrow, .x-ralone', v).forEach(function (g) { g.classList.remove('x-ralocked', 'x-ranarrow', 'x-ralone'); });
@@ -11077,6 +11083,17 @@ renderGlass29(); renderK210();
               o.classList.add('x-lockcard');
               if (!o.hasAttribute('data-ral-ti')) o.setAttribute('data-ral-ti', o.hasAttribute('tabindex') ? o.getAttribute('tabindex') : '');
               o.setAttribute('tabindex', '-1');
+              /* Talotehtaan valinta ei ole suositus eikä lisähinta: merkki pois ja hinnan
+                 tilalle Sisältyy, koska valinta kuuluu talopakettiin (Olli 1.12.2026). */
+              $$('.bdg', o).forEach(function (bd) {
+                if (!bd.hasAttribute('data-ral')) bd.setAttribute('data-ral', bd.hidden ? '1' : '0');
+                bd.hidden = true;
+              });
+              var pp = o.querySelector('.pc-p');
+              if (pp) {
+                if (!pp.hasAttribute('data-ral-pp') && pp.textContent !== 'Sisältyy') pp.setAttribute('data-ral-pp', pp.textContent);
+                pp.textContent = 'Sisältyy';
+              }
               /* Kortti voi olla Näytä kaikki -osan sisällä: osa auki, sen avaaja piiloon. */
               var dd0 = o.closest('details');
               if (dd0 && g.contains(dd0)) {
@@ -11092,6 +11109,12 @@ renderGlass29(); renderK210();
               }
               lukkoKortit.push(o);
             });
+          });
+          /* Pinnan valinta on lukossa, joten sen selite ("Kuvio on Crepi, edullisempi kahdesta")
+             jäisi irralleen kortin viereen. Kuvio näkyy aukon tiedoissa. */
+          $$('.pc-sub .x-nkt', g).forEach(function (nk) {
+            if (!nk.hasAttribute('data-ral')) nk.setAttribute('data-ral', nk.hidden ? '1' : '0');
+            nk.hidden = true;
           });
           $$('details', g).forEach(function (d) {
             if (d.hasAttribute('data-ral-open')) return;
@@ -13756,14 +13779,20 @@ var _re38 = renderEdit; renderEdit = function () {
   ['v-ra-tarjous', 'v-ra-laheta', 'v-ra-maksa', 'v-ra-vahvistus'].forEach(function (id) {
     var c = D41.querySelector('#' + id + ' header.top .c');
     if (!c || c.querySelector('.x-kaski41')) return;
+    /* Olli 1.12.2026: logon vasemmalla puolella kerrotaan, että ikkunat ja ovet tulevat Kaskelta. */
     var s = D41.createElement('span');
     s.className = 'x-kaski41';
-    s.setAttribute('role', 'img');
-    s.setAttribute('aria-label', 'Kaski');
+    var t = D41.createElement('span');
+    t.className = 'x-kaski41t';
+    t.textContent = 'Ikkunat ja ovet';
+    var lg = D41.createElement('span');
+    lg.setAttribute('role', 'img');
+    lg.setAttribute('aria-label', 'Kaski');
     var svg = lahde.cloneNode(true);
     svg.removeAttribute('width'); svg.removeAttribute('height');
     svg.setAttribute('aria-hidden', 'true');
-    s.appendChild(svg);
+    lg.appendChild(svg);
+    s.appendChild(t); s.appendChild(lg);
     c.appendChild(s);
   });
 })();
