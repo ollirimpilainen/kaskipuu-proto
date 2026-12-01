@@ -2403,7 +2403,8 @@ body > .x-view:not([hidden]) main { animation:x40fade .3s cubic-bezier(.33,1,.68
   body > .x-view:not([hidden]) .x-ok40p { animation:x40draw .4s cubic-bezier(.65,0,.35,1) .55s both }
 }
 /* Kierros 41: Kasken logo räätälöintialustan yläpalkin oikeassa reunassa ja pohjapiirros galleriassa. */
-.x-kaski41 { display:flex;align-items:center;gap:12px;margin-left:auto;flex:none }
+/* Peruslinjaan: logon kirjaimet ulottuvat kuvan alareunaan asti, joten tekstin peruslinja osuu kirjainten alareunaan. */
+.x-kaski41 { display:flex;align-items:baseline;gap:12px;margin-left:auto;flex:none }
 .x-kaski41t { font-size:14px;line-height:1;color:var(--tb-mu,#6b6b6b);white-space:nowrap }
 .x-kaski41 svg { display:block;height:32px;width:auto }
 .x-kaski41 path { fill:var(--tb-ink,#262626) }
