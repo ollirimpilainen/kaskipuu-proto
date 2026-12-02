@@ -8623,6 +8623,8 @@ function talotehdas(m) { if (m && m.tunnus) TALOTEHTAAT[String(m.tunnus).toLower
     tekstivari: '#1b1d1e',
     /* Valitun kortin ja nostolaatikon pohja. */
     korostus: '#f4efeb',
+    /* Sivun pohja korttien takana: Designtalon sivujen tausta (Olli 2.12.2026). */
+    tausta: '#f6f5f3',
     pyoristys: { painike: '0' },
     yhteys: {
       nimitys: 'Designtalon talomyyjä',
@@ -11894,7 +11896,8 @@ renderEditAside();
      talotehtaat/<tunnus>.js (kenttä brandi). Pakolliset: nimi, logo, paavari,
      korostus, yhteys ja galleria. Valinnaiset: tekstivari (neutraalien sävyjen pohja,
      oletus paavari), paavariHover (painikkeen hover, oletus johdettu) ja
-     pyoristys.painike (painikkeen kulmat). Typografia on Kasken. */
+     pyoristys.painike (painikkeen kulmat) ja
+     tausta (sivun pohja korttien takana, oletus johdettu tekstiväristä). Typografia on Kasken. */
   var TB = TALOTEHDAS.brandi;
   /* Tuotteen tekijä: tämä puoli pysyy Kasken, joten se ei ole talotehtaan määrittelyssä. */
   var KASKI = { nimi: 'Kaski', vari: '#b60022' };
@@ -11950,7 +11953,7 @@ renderEditAside();
        pääväri, kuten Kannustalolla. */
     var paa = turva(TB.tekstivari || TB.paavari);
     var act = turva(TB.paavari);
-    var pinta = seos(paa, 0.09), tausta = seos(paa, 0.05), lampo = vaalea(TB.korostus, paa);
+    var pinta = seos(paa, 0.09), tausta = TB.tausta || seos(paa, 0.05), lampo = vaalea(TB.korostus, paa);
     return {
       act: act,                      /* painikkeet ja korostukset */
       actHover: TB.paavariHover ? turva(TB.paavariHover) : seos(act, 0.72),
