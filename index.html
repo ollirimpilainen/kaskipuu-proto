@@ -2028,6 +2028,11 @@ body.x-tbon.x-tbr .x-mbar .btn, body.x-tbon.x-tbr .x-mbar .btn2 { border-radius:
 }
 .x-eisovi43 .b, #v-muokkaa .pc-sub > span:first-child:has(> span.b) > .b { font-weight:700;color:var(--x43-ink) }
 .x-eisovi43 .x-lok-i { display:none }
+/* A8 Kasken mittausohje ohjelaatikossa: avattava osa samassa typografiassa kuin ohjeteksti. */
+.oh .x-mo43 { margin:12px 0 0;font-size:14px;line-height:1.5 }
+.oh .x-mo43 > summary { cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:3px }
+.oh .x-mo43 ul { margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px }
+.oh .x-mo43 p { margin:8px 0 0 }
 
 /* mobiili */
 .x-mbar { display:none }
@@ -2183,8 +2188,8 @@ body.x-tbon.x-tbr .x-mbar .btn, body.x-tbon.x-tbr .x-mbar .btn2 { border-radius:
         <aside class="oh" aria-label="Ohje: näin mittaat">
           <p class="oh-h"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5v.5"/></svg>Näin mittaat</p>
           <figure class="oh-fig"><svg viewBox="0 0 280 210" width="280" height="210" role="img" aria-label="Ikkunan leveys ja korkeus mitataan karmin ulkoreunasta ulkoreunaan"><g stroke="#8a8f96" stroke-width="1" stroke-dasharray="3 3"><line x1="56" y1="22" x2="56" y2="40"/><line x1="216" y1="22" x2="216" y2="40"/><line x1="216" y1="40" x2="240" y2="40"/><line x1="216" y1="184" x2="240" y2="184"/></g><g stroke="#2b2f36" stroke-width="1.5"><line x1="56" y1="26" x2="216" y2="26"/><line x1="56" y1="20" x2="56" y2="32"/><line x1="216" y1="20" x2="216" y2="32"/><line x1="234" y1="40" x2="234" y2="184"/><line x1="228" y1="40" x2="240" y2="40"/><line x1="228" y1="184" x2="240" y2="184"/></g><rect x="56" y="40" width="160" height="144" fill="#fbfbfc" stroke="#2b2f36" stroke-width="3"/><rect x="68" y="52" width="136" height="120" fill="#e9edf0" stroke="#2b2f36" stroke-width="1.5"/><text x="136" y="16" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="#2b2f36">Leveys</text><text x="256" y="112" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="#2b2f36" transform="rotate(90 256 112)">Korkeus</text><text x="136" y="203" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#5b616a">karmin ulkoreunasta ulkoreunaan</text></svg></figure>
-          <p class="oh-txt">Mittaa vanha ikkuna karmin ulkoreunasta ulkoreunaan, leveys ja korkeus. Tarkat mitat, avautumissuunta ja karmisyvyys kysytään vasta, kun tilaat.</p>
-        <div class="x-take"><a class="lk" href="#mittausohje-pdf">Lataa mittausohje</a><button type="button" class="x-what x-take-mail" aria-expanded="false">Lähetä ohje sähköpostiin</button><div class="x-take-f" hidden><label class="xs b" for="x-ohje-ikkuna">Sähköposti</label><div class="x-take-r"><input id="x-ohje-ikkuna" class="in" type="email" autocomplete="email"><button type="button" class="btn2 bs x-take-go">Lähetä</button></div><p class="xs x-take-st" role="status"></p></div></div></aside>
+          <p class="oh-txt">Mittaa vanha ikkuna karmin ulkoreunasta ulkoreunaan, leveys ja korkeus. Tarkat mitat, avautumissuunta ja karmisyvyys kysytään vasta, kun tilaat.</p><details class="x-mo43"><summary>Tarkat mitat: Kasken ohje</summary><ul><li>Irrota peitelistat ja katso eristerako. Jos se on yli 15 mm, uusi ikkuna on vanhan kokoinen. Jos se on 15 mm tai alle, vähennä vanhasta 20 mm (990 × 990 → 970 × 970).</li><li>Jos listat eivät irtoa, mittaa listojen väli ja pyöristä alas senttiin (1174 × 1278 → 1170 × 1270).</li><li>Kivi-, betoni- tai rappausseinässä ilman listoja mittaa aukko ja vähennä 20 mm (1230 × 1230 → 1210 × 1210).</li><li>Jos vesipellissä ei ole kaatoa, vähennä korkeudesta 30 mm.</li><li>Märkätiloissa ja saunassa tarkista aukko sekä sisältä että ulkoa.</li></ul><p>Nyrkkisääntö 1970-luvulta lähtien rakennetuissa taloissa: vanha 990 mm, uusi 970 mm. Tehdas ei muuta ilmoitettuja mittoja.</p></details>
+        <div class="x-take"><a class="lk" href="img/kaski-mittausohje-11-2026.pdf" target="_blank" rel="noopener">Lataa mittausohje</a><button type="button" class="x-what x-take-mail" aria-expanded="false">Lähetä ohje sähköpostiin</button><div class="x-take-f" hidden><label class="xs b" for="x-ohje-ikkuna">Sähköposti</label><div class="x-take-r"><input id="x-ohje-ikkuna" class="in" type="email" autocomplete="email"><button type="button" class="btn2 bs x-take-go">Lähetä</button></div><p class="xs x-take-st" role="status"></p></div></div></aside>
       </div>
     </section>
     <section class="sec" aria-labelledby="s-var" style="border-bottom:1px solid var(--ln)">
@@ -2378,8 +2383,8 @@ body.x-tbon.x-tbr .x-mbar .btn, body.x-tbon.x-tbr .x-mbar .btn2 { border-radius:
         <aside class="oh" aria-label="Ohje: näin mittaat">
           <p class="oh-h"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5v.5"/></svg>Näin mittaat</p>
           <figure class="oh-fig"><svg viewBox="20 0 240 270" width="160" height="180" role="img" aria-label="Oven leveys ja korkeus mitataan karmin ulkoreunasta ulkoreunaan"><g stroke="#8a8f96" stroke-width="1" stroke-dasharray="3 3"><line x1="96" y1="22" x2="96" y2="40"/><line x1="184" y1="22" x2="184" y2="40"/><line x1="184" y1="40" x2="208" y2="40"/><line x1="184" y1="244" x2="208" y2="244"/></g><g stroke="#2b2f36" stroke-width="1.5"><line x1="96" y1="26" x2="184" y2="26"/><line x1="96" y1="20" x2="96" y2="32"/><line x1="184" y1="20" x2="184" y2="32"/><line x1="202" y1="40" x2="202" y2="244"/><line x1="196" y1="40" x2="208" y2="40"/><line x1="196" y1="244" x2="208" y2="244"/></g><rect x="96" y="40" width="88" height="204" fill="#fbfbfc" stroke="#2b2f36" stroke-width="3"/><rect x="104" y="48" width="72" height="196" fill="#e9edf0" stroke="#2b2f36" stroke-width="1.5"/><rect x="112" y="60" width="56" height="64" fill="#fbfbfc" stroke="#2b2f36" stroke-width="1"/><rect x="110" y="146" width="12" height="4" rx="2" fill="#2b2f36"/><text x="140" y="16" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="#2b2f36">Leveys</text><text x="224" y="142" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="#2b2f36" transform="rotate(90 224 142)">Korkeus</text><text x="140" y="263" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#5b616a">karmin ulkoreunasta ulkoreunaan</text></svg></figure>
-          <p class="oh-txt">Mittaa vanhan oven karmi ulkoreunasta ulkoreunaan, leveys ja korkeus. Saranapuoli kysytään vasta, kun tilaat.</p>
-        <div class="x-take"><a class="lk" href="#mittausohje-pdf">Lataa mittausohje</a><button type="button" class="x-what x-take-mail" aria-expanded="false">Lähetä ohje sähköpostiin</button><div class="x-take-f" hidden><label class="xs b" for="x-ohje-ovi">Sähköposti</label><div class="x-take-r"><input id="x-ohje-ovi" class="in" type="email" autocomplete="email"><button type="button" class="btn2 bs x-take-go">Lähetä</button></div><p class="xs x-take-st" role="status"></p></div></div></aside>
+          <p class="oh-txt">Mittaa vanhan oven karmi ulkoreunasta ulkoreunaan, leveys ja korkeus. Saranapuoli kysytään vasta, kun tilaat.</p><details class="x-mo43"><summary>Tarkat mitat: Kasken ohje</summary><p>Samat säännöt kuin ikkunassa, mutta vähennä korkeudesta 30 mm, koska ulko-ovet on mitoitettu tiukasti. Tehdas ei muuta ilmoitettuja mittoja.</p></details>
+        <div class="x-take"><a class="lk" href="img/kaski-mittausohje-11-2026.pdf" target="_blank" rel="noopener">Lataa mittausohje</a><button type="button" class="x-what x-take-mail" aria-expanded="false">Lähetä ohje sähköpostiin</button><div class="x-take-f" hidden><label class="xs b" for="x-ohje-ovi">Sähköposti</label><div class="x-take-r"><input id="x-ohje-ovi" class="in" type="email" autocomplete="email"><button type="button" class="btn2 bs x-take-go">Lähetä</button></div><p class="xs x-take-st" role="status"></p></div></div></aside>
       </div>
     </section><section class="sec x-karmi" aria-labelledby="s-karmi"><div class="lab"><h2 id="s-karmi" class="t3">Karmisyvyys</h2><p class="sm mu">Valitse seinän paksuuden mukaan. Tätä ei voi valita puolestasi.</p></div><div class="x-pcol"><div class="x-chips" role="radiogroup" aria-labelledby="s-karmi"><button type="button" class="xm chip" aria-pressed="false">115 mm</button><button type="button" class="xm chip" aria-pressed="false">130 mm</button><button type="button" class="xm chip" aria-pressed="false">170 mm</button><button type="button" class="xm chip" aria-pressed="false">210 mm</button><button type="button" class="xm chip" aria-pressed="false">Tarkistetaan mittauksessa</button></div><p class="x-err" role="alert" hidden>Valitse karmisyvyys ennen kuin jatkat.</p></div></section>
     <section class="sec" aria-labelledby="s-lev">
@@ -2537,16 +2542,16 @@ body.x-tbon.x-tbr .x-mbar .btn, body.x-tbon.x-tbr .x-mbar .btn2 { border-radius:
       <div class="s8"><p class="eb">Tarjous [10482]</p><h1>Tarjouksesi</h1><p class="mu">[Myyjän nimi] mittasi ikkunat ja oven 12.11. Tarjouksessa ovat samat tuotteet asennettuina.</p></div>
       <section class="s12" aria-labelledby="s-sis">
         <div class="s4"><h2 id="s-sis" class="t3">Mitä tarjouksessa on</h2><p class="sm mu">Viimeiseen sarakkeeseen voit kirjoittaa toisen tarjouksen samat kohdat. <a class="lk" href="#hanke">Avaa suunnitelma</a> nähdäksesi ikkunat ja oven.</p></div>
-        <table class="tb"><thead><tr><th>Kohta</th><th class="r">Kasken tarjous</th><th class="r">Toinen tarjous</th></tr></thead><tbody><tr><td>Ikkunat, 5 kpl, valmistetaan mittojen mukaan</td><td class="r">4 671,64 €</td><td class="r"><span class="fill"></span></td></tr><tr><td>Ulko-ovi, Kaski Classic UOL1</td><td class="r">2 641,36 €</td><td class="r"><span class="fill"></span></td></tr><tr><td>Vanhojen ikkunoiden ja oven purku</td><td class="r">sisältyy</td><td class="r"><span class="fill"></span></td></tr><tr><td>Asennus</td><td class="r">2 100 €</td><td class="r"><span class="fill"></span></td></tr><tr><td>Tilkitys ja vedeneristys</td><td class="r">sisältyy</td><td class="r"><span class="fill"></span></td></tr><tr><td>Sisä- ja ulkolistat</td><td class="r">240 €</td><td class="r"><span class="fill"></span></td></tr><tr><td>Jätteiden vienti</td><td class="r">sisältyy</td><td class="r"><span class="fill"></span></td></tr><tr><td>Rahti</td><td class="r">90 €</td><td class="r"><span class="fill"></span></td></tr><tr><td>Takuu</td><td class="r">ikkunat [x] v, asennus [x] v</td><td class="r"><span class="fill"></span></td></tr><tr><td>Kuka vastaa mitoista</td><td class="r">Kaski</td><td class="r"><span class="fill"></span></td></tr></tbody></table>
+        <table class="tb"><thead><tr><th>Kohta</th><th class="r">Kasken tarjous</th><th class="r">Toinen tarjous</th></tr></thead><tbody><tr><td>Ikkunat, 5 kpl, valmistetaan mittojen mukaan</td><td class="r">4 671,64 €</td><td class="r"><span class="fill"></span></td></tr><tr><td>Ulko-ovi, Kaski Classic UOL1</td><td class="r">2 641,36 €</td><td class="r"><span class="fill"></span></td></tr><tr><td>Vanhojen ikkunoiden ja oven purku</td><td class="r">sisältyy</td><td class="r"><span class="fill"></span></td></tr><tr><td>Asennus</td><td class="r">2 100 €</td><td class="r"><span class="fill"></span></td></tr><tr><td>Tilkitys ja vedeneristys</td><td class="r">sisältyy</td><td class="r"><span class="fill"></span></td></tr><tr><td>Sisä- ja ulkolistat</td><td class="r">240 €</td><td class="r"><span class="fill"></span></td></tr><tr><td>Jätteiden vienti</td><td class="r">sisältyy</td><td class="r"><span class="fill"></span></td></tr><tr><td>Rahti</td><td class="r">[Kasken hinta]</td><td class="r"><span class="fill"></span></td></tr><tr><td>Takuu</td><td class="r">ikkunat [x] v, asennus [x] v</td><td class="r"><span class="fill"></span></td></tr><tr><td>Kuka vastaa mitoista</td><td class="r">Kaski</td><td class="r"><span class="fill"></span></td></tr></tbody></table>
         <p class="sm"><a class="lk" href="#tulosta">Tulosta vertailulista</a></p>
       </section>
-      <p class="terms" style="border-top:1px solid var(--ln);padding-top:24px;max-width:none">Hyväksyminen on sitova tilaus. Maksuehdot: [Kasken ehdot]. Asennuspäivä sovitaan kanssasi hyväksynnän jälkeen, ja toimitus on noin 6-8 viikon kuluttua. Mittojen mukaan valmistettua tuotetta ei voi palauttaa [Kasken vahvistus].</p>
+      <p class="terms" style="border-top:1px solid var(--ln);padding-top:24px;max-width:none">Hyväksyminen on sitova tilaus. Maksuehdot: [Kasken ehdot]. Asennuspäivä sovitaan kanssasi hyväksynnän jälkeen, ja toimitus on noin 6-8 viikon kuluttua. Mittojen mukaan valmistettua tuotetta ei voi palauttaa.</p>
       <div class="navb" style="border-top:0;padding-top:0"><a class="btn2" href="#jaa">Jaa linkki, esimerkiksi puolisolle</a><a class="btn" href="#tilaa">Hyväksy tarjous</a></div>
     </div>
     <aside class="ysum" aria-labelledby="yh-tarjous">
       <h2 id="yh-tarjous" class="ysum-h">Hinta asennettuna</h2>
       <div class="ysum-b">
-        <div class="tot" style="border-top:0;padding-top:0"><span class="v num">9 743,00 €</span><span class="sm">Sisältää alv:n. Kotitalousvähennys: [Kasken laskelma].</span></div>
+        <div class="tot" style="border-top:0;padding-top:0"><span class="v num">9 743,00 €</span><span class="sm">Sisältää alv:n. Kotitalousvähennys on 40 % asennustyön osuudesta, omavastuu 150 € ja enintään 2 100 € henkilöltä vuodessa. Sinun vähennyksesi: [Kasken laskelma].</span></div>
         
         <div class="help"><div class="help-p"><span class="ava" role="img" aria-label="Kuva myyjästä">[kuva]</span><div><p class="help-t">[Myyjän nimi]</p><p class="sm">Teki tarjouksesi ja vastaa kysymyksiisi.</p></div></div><div class="help-b"><a class="btn2 bs" href="tel:+358000000000">Soita</a><a class="btn2 bs" href="#muutos">Pyydä muutosta</a></div></div>
       </div>
@@ -2678,7 +2683,7 @@ body.x-tbon.x-tbr .x-mbar .btn, body.x-tbon.x-tbr .x-mbar .btn2 { border-radius:
       <div class="ysum-b">
         <div class="sr"><span>Ikkunat, 5 kpl</span><span class="num">4 671,64 €</span></div>
         <div class="sr"><span>Ovet, 1 kpl</span><span class="num">2 641,36 €</span></div>
-        <div class="sr"><span>Verkkotapaaminen<span class="sub">to 12.11. klo 17.30</span></span><span class="num">Maksuton</span></div><div class="sr x-fr36"><span>Rahti</span><span class="num">90 €</span></div>
+        <div class="sr"><span>Verkkotapaaminen<span class="sub">to 12.11. klo 17.30</span></span><span class="num">Maksuton</span></div><div class="sr x-fr36"><span>Rahti</span><span class="num">[Kasken hinta]</span></div>
         <div class="tot"><span class="sm b">Yhteensä</span><span class="v num">7 403,00 €</span><span class="sm">Sis. alv. Ei sisällä asennusta. Summaan lisätään rahti.</span></div>
         <div class="routes"><h3 class="sm b">Et maksa vielä</h3><p class="xs">Kaski käy tapaamisessa kirjatut mitat läpi, ja saat maksulinkin sähköpostiisi. Hinta muuttuu vain, jos muutat valintoja tai tarkka mitta muuttaa ikkunan tai oven kokoa.</p></div>
         <div class="help"><div class="help-p"><span class="ava" role="img" aria-label="Kuva asiantuntijasta">[kuva]</span><div><p class="help-t">Kysyttävää?</p><p class="sm">[Nimi], alueesi asiantuntija, auttaa puhelimessa.</p></div></div><div class="help-b"><a class="btn2 bs" href="tel:+358000000000">Soita asiantuntijalle</a><a class="btn2 bs" href="#soittopyynto">Pyydä soittoa</a></div></div>
@@ -2710,7 +2715,7 @@ body.x-tbon.x-tbr .x-mbar .btn, body.x-tbon.x-tbr .x-mbar .btn2 { border-radius:
       <div class="ysum-b">
         <div class="sr"><span>Ikkunat, 5 kpl</span><span class="num">4 671,64 €</span></div>
         <div class="sr"><span>Ovet, 1 kpl</span><span class="num">2 641,36 €</span></div>
-        <div class="sr x-fr36"><span>Rahti</span><span class="num">90 €</span></div>
+        <div class="sr x-fr36"><span>Rahti</span><span class="num">[Kasken hinta]</span></div>
         <div class="tot"><span class="sm b">Yhteensä</span><span class="v num">7 403,00 €</span><span class="sm">Sis. alv. Ei sisällä asennusta. Summaan lisätään rahti.</span></div>
         
         <div class="help"><div class="help-p"><span class="ava" role="img" aria-label="Kuva tilauskäsittelijästä">[kuva]</span><div><p class="help-t">Yhteyshenkilösi</p><p class="sm">[Nimi], tilauskäsittelijäsi, hoitaa tilauksesi alusta loppuun.</p></div></div><div class="help-b"><a class="btn2 bs" href="tel:+358000000000">Soita</a><a class="btn2 bs" href="mailto:tilaukset@example.com">Lähetä viesti</a></div></div>
@@ -2740,7 +2745,7 @@ body.x-tbon.x-tbr .x-mbar .btn, body.x-tbon.x-tbr .x-mbar .btn2 { border-radius:
         <div class="lab"><h2 id="s-mt" class="t3">Maksutapa</h2></div>
         <div class="ph payph" role="img" aria-label="Paikka Kasken maksutavoille">[Kasken maksutavat]</div>
       </section>
-      <p class="terms" style="padding:24px 0 0;border-top:1px solid var(--ln);max-width:none">Toimitamme kotiovelle arviolta 6-8 viikossa. Lopullinen toimitusaika varmistuu lähempänä toimitusta. Mittojen mukaan valmistetulla tuotteella ei ole palautusoikeutta [Kasken vahvistus]. Maksamalla hyväksyt [Kasken toimitusehdot].</p>
+      <p class="terms" style="padding:24px 0 0;border-top:1px solid var(--ln);max-width:none">Toimitamme kotiovelle arviolta 6-8 viikossa. Lopullinen toimitusaika varmistuu lähempänä toimitusta. Rahti sisältää purun peräläudalta toimitusosoitteessa. Nostokalusto sekä pakkausten ja purkujätteiden kierrätys eivät sisälly toimitukseen. Mittojen mukaan valmistetulla tuotteella ei ole palautusoikeutta. Tehdas ei muuta ilmoitettuja mittoja, ja vastaat itse ilmoittamistasi mitoista. Maksamalla hyväksyt <a class="lk" href="#toimitusehdot">ikkuna- ja ovitoimitusten yleiset sopimusehdot</a>.</p>
       <div class="navb" style="border-top:0;padding-top:24px"><a class="btn2" href="#tilaa">Muuta tietoja</a><a class="btn" href="#vahvistus">Maksa <span class="num" style="margin-left:6px">7 403,00 €</span></a></div>
     </div>
     <aside class="ysum" aria-labelledby="yh-maksa">
@@ -2748,7 +2753,7 @@ body.x-tbon.x-tbr .x-mbar .btn, body.x-tbon.x-tbr .x-mbar .btn2 { border-radius:
       <div class="ysum-b">
         <div class="sr"><span>Ikkunat, 5 kpl</span><span class="num">4 671,64 €</span></div>
         <div class="sr"><span>Ovet, 1 kpl</span><span class="num">2 641,36 €</span></div>
-        <div class="sr x-fr36"><span>Rahti</span><span class="num">90 €</span></div>
+        <div class="sr x-fr36"><span>Rahti</span><span class="num">[Kasken hinta]</span></div>
         <div class="tot"><span class="sm b">Maksettava</span><span class="v num">7 403,00 €</span><span class="sm">Sis. alv. Ei sisällä asennusta. Summaan lisätään rahti.</span></div>
         
         <div class="help"><div class="help-p"><span class="ava" role="img" aria-label="Kuva tilauskäsittelijästä">[kuva]</span><div><p class="help-t">Huomasitko virheen?</p><p class="sm">[Nimi], tilauskäsittelijäsi, hoitaa tilauksesi alusta loppuun.</p></div></div><div class="help-b"><a class="btn2 bs" href="tel:+358000000000">Soita</a><a class="btn2 bs" href="mailto:tilaukset@example.com">Lähetä viesti</a></div></div>
@@ -2770,7 +2775,7 @@ body.x-tbon.x-tbr .x-mbar .btn, body.x-tbon.x-tbr .x-mbar .btn2 { border-radius:
     <div class="tm" style="gap:24px">
       <div class="s8"><p class="eb">Tilausnumero [10482]</p><h1>Kiitos, tilauksesi on vahvistettu</h1><p class="mu">Saimme maksusi. Vahvistus on sähköpostissasi.</p></div>
       <ol class="steps" aria-label="Tilauksen vaiheet">
-        <li class="done"><span class="n" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="s4"><p class="b">Tilaus lähetetty</p><p class="sm mu">10.11.</p></div></li><li class="done"><span class="n" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="s4"><p class="b">Tarkistus</p><p class="sm mu">11.11.</p></div></li><li class="done"><span class="n" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="s4"><p class="b">Maksu</p><p class="sm mu">11.11.</p></div></li><li class="cur" aria-current="step"><span class="n" aria-hidden="true">4</span><div class="s4"><p class="b">Toimitus</p><p class="sm mu">Arvioitu toimitusaika on 6-8 viikkoa. Lopullinen toimitusaika varmistuu lähempänä toimitusta. Rahtiyhtiö sopii toimituspäivän kanssasi [Kasken käytäntö: milloin ja miten].</p></div></li>
+        <li class="done"><span class="n" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="s4"><p class="b">Tilaus lähetetty</p><p class="sm mu">10.11.</p></div></li><li class="done"><span class="n" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="s4"><p class="b">Tarkistus</p><p class="sm mu">11.11.</p></div></li><li class="done"><span class="n" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="s4"><p class="b">Maksu</p><p class="sm mu">11.11.</p></div></li><li class="cur" aria-current="step"><span class="n" aria-hidden="true">4</span><div class="s4"><p class="b">Tilausvahvistus</p><p class="sm mu">Saat tilausvahvistuksen sähköpostiin. Tarkista heti mitat, kätisyydet ja varusteet. Voit muuttaa tilausta 3 työpäivän ajan tilausvahvistuksen päiväyksestä.</p></div></li><li><span class="n" aria-hidden="true">5</span><div class="s4"><p class="b">Toimitus</p><p class="sm mu">Arvioitu toimitusaika on 6-8 viikkoa. Lopullinen toimitusaika varmistuu lähempänä toimitusta. Rahtiyhtiö sopii toimituspäivän kanssasi [Kasken käytäntö: milloin ja miten].</p></div></li>
       </ol>
       
     </div>
@@ -2779,7 +2784,7 @@ body.x-tbon.x-tbr .x-mbar .btn, body.x-tbon.x-tbr .x-mbar .btn2 { border-radius:
       <div class="ysum-b">
         <div class="sr"><span>Ikkunat, 5 kpl</span><span class="num">4 671,64 €</span></div>
         <div class="sr"><span>Ovet, 1 kpl</span><span class="num">2 641,36 €</span></div>
-        <div class="sr x-fr36"><span>Rahti</span><span class="num">90 €</span></div>
+        <div class="sr x-fr36"><span>Rahti</span><span class="num">[Kasken hinta]</span></div>
         <div class="tot"><span class="sm b">Maksettu</span><span class="v num">7 403,00 €</span><span class="sm">Sis. alv. Ei sisällä asennusta. Summaan lisätään rahti.</span></div>
         
         <div class="help"><div class="help-p"><span class="ava" role="img" aria-label="Kuva tilauskäsittelijästä">[kuva]</span><div><p class="help-t">Yhteyshenkilösi</p><p class="sm">[Nimi], tilauskäsittelijäsi, hoitaa tilauksesi alusta loppuun.</p></div></div><div class="help-b"><a class="btn2 bs" href="tel:+358000000000">Soita</a><a class="btn2 bs" href="mailto:tilaukset@example.com">Lähetä viesti</a></div></div>
@@ -2827,7 +2832,7 @@ body.x-tbon.x-tbr .x-mbar .btn, body.x-tbon.x-tbr .x-mbar .btn2 { border-radius:
             <div class="f"><label for="vk">Karmin vasemmasta reunasta välikarmin keskelle, mm</label><input id="vk" class="in num nin" type="text" inputmode="numeric" value="1000" aria-describedby="vk-v"></div>
             <p id="vk-v" class="hint">250-2500 mm.</p></div>
           <div class="s8" role="radiogroup" aria-labelledby="ks-h"><div class="lh"><p id="ks-h" class="b" style="margin:0">Karmisyvyys</p><button type="button" class="ib" aria-label="Ohje: karmisyvyys" aria-expanded="false" data-ap-info="karmi" aria-controls="ks-ohje"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5v.5"/></svg></button></div><div class="cl"><button type="button" class="chip" aria-pressed="false">130 mm</button><button type="button" class="chip" aria-pressed="true">170 mm</button><button type="button" class="chip" aria-pressed="false">210 mm</button></div><p class="hint">170 mm on Kasken oletus.</p>
-            <div data-ap-panel="karmi" hidden><div id="ks-ohje" class="oh ohs"><figure class="oh-fig"><img src="img/279001129edb15c3d0ba9896b6700f8d.jpg" alt="Kasken kuva: ikkunan leikkaus, karmin syvyys mitattuna karmin sisäreunasta ulkoreunaan" style="max-height:120px"></figure><div class="s8"><p class="oh-txt">Karmisyvyys on mitta karmin sisäreunasta ulkoreunaan. Sen on oltava seinää kapeampi. Saneerauskohteessa valitse se alkuperäisten ikkunoiden mukaan.</p></div></div></div></div>
+            <div data-ap-panel="karmi" hidden><div id="ks-ohje" class="oh ohs"><figure class="oh-fig"><img src="img/279001129edb15c3d0ba9896b6700f8d.jpg" alt="Kasken kuva: ikkunan leikkaus, karmin syvyys mitattuna karmin sisäreunasta ulkoreunaan" style="max-height:120px"></figure><div class="s8"><p class="oh-txt">Karmisyvyys on mitta karmin sisäreunasta ulkoreunaan. Sen on oltava seinää kapeampi. Saneerauskohteessa valitse se alkuperäisten ikkunoiden mukaan. Valitse lähin, ja jos olet epävarma, pienempi (vanha 140 mm, uusi 130 mm).</p></div></div></div></div>
         </div>
       </div>
     </section>
@@ -3008,7 +3013,7 @@ body.x-tbon.x-tbr .x-mbar .btn, body.x-tbon.x-tbr .x-mbar .btn2 { border-radius:
           <p class="spec"><span class="b">I5 ei ole tilauksessa,</span> koska siltä puuttuvat mitat. <a class="lk" href="#ap-hanke">Täydennä suunnitelmassa</a></p>
           <p class="spec"><span class="b">Kaikissa:</span> lämpimämpi, turvalasi sisäpuolella, ulkoa RR23 Tummanharmaa, sisältä valkoinen, karmisyvyys 170 mm, korvausilmaventtiili Biobe VS-40, karmiporaus ja peitetulpat.</p>
           <table class="tbl"><thead><tr><th>Tunnus</th><th>Huone</th><th>Ikkuna</th><th class="r">Leveys × korkeus, mm</th><th>Kätisyys</th><th class="r">kpl</th><th class="r">Yhteensä</th></tr></thead><tbody><tr><td class="b">I1</td><td>Olohuone</td><td><span class="ik"><img src="img/4fce98ccffe97c8692c580e4b7ee6b1d.png" alt=""><span class="nmw">Avattava, 2 osaa</span></span></td><td class="r ro">1500 × 1400</td><td>Vasen, oikea</td><td class="r ro">2</td><td class="r"><span class="pr">3 180 €</span></td></tr><tr><td class="b">I2</td><td>Makuuhuoneet</td><td><span class="ik"><img src="img/96b158674ecb66ea2365a8b445a4de26.png" alt=""><span class="nmw">Avattava, 1 osa</span></span></td><td class="r ro">1000 × 1200</td><td>Vasen</td><td class="r ro">4</td><td class="r"><span class="pr">4 520 €</span></td></tr><tr><td class="b">I3</td><td>Olohuone</td><td><span class="ik"><img src="img/96b158674ecb66ea2365a8b445a4de26.png" alt=""><span class="nmw">Kiinteä, 1 osa</span></span></td><td class="r ro">1000 × 1200</td><td>Ei aukea</td><td class="r ro">2</td><td class="r"><span class="pr">2 080 €</span></td></tr><tr><td class="b">I4</td><td>Eteinen</td><td><span class="ik"><img src="img/96b158674ecb66ea2365a8b445a4de26.png" alt=""><span class="nmw">Kiinteä, 1 osa</span></span></td><td class="r ro">600 × 600</td><td>Ei aukea</td><td class="r ro">3</td><td class="r"><span class="pr">1 920 €</span></td></tr></tbody></table>
-          <label class="chk confirm" id="vahvistus"><input type="checkbox"><span><span class="b">Mitat, kätisyydet ja karmisyvyydet ovat oikein.</span><br>Ikkunat tehdään näillä tiedoilla. Mittatilaustuotetta ei voi palauttaa [Kasken ehto].</span></label>
+          <label class="chk confirm" id="vahvistus"><input type="checkbox"><span><span class="b">Mitat, kätisyydet ja karmisyvyydet ovat oikein.</span><br>Ikkunat tehdään näillä tiedoilla, eikä tehdas muuta ilmoitettuja mittoja. Mittatilaustuotetta ei voi palauttaa.</span></label>
           <div class="svc"><p class="svc-h"><svg class="svc-i" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="11" width="26" height="10" rx="1.5"/><path d="M8 11v4M12 11v6M16 11v4M20 11v6M24 11v4"/></svg>Et halua vastata mitoista itse?</p><p class="sm">Kaski mittaa kohteessa, kun Kaski myös asentaa. Mittauskäynti sisältyy asennukseen.</p><a class="btn2 bs" href="#mittaus">Kaski mittaa ja asentaa</a></div>
         </div>
       </section>
@@ -3044,7 +3049,7 @@ body.x-tbon.x-tbr .x-mbar .btn, body.x-tbon.x-tbr .x-mbar .btn2 { border-radius:
       <h2 id="yh-ap-tilaus" class="ysum-h">Yhteenveto</h2>
       <div class="ysum-b">
         <div class="sr"><span>Ikkunat, 11 kpl</span><span class="num">11 700 €</span></div>
-        <div class="sr x-fr36"><span>Rahti</span><span class="num">90 €</span></div>
+        <div class="sr x-fr36"><span>Rahti</span><span class="num">[Kasken hinta]</span></div>
         <div class="tot"><span class="sm b">Yhteensä</span><span class="v num">11 790 €</span><span class="sm">Sis. alv. ja rahdin. Ilman alv:tä <span class="num">9 390 €</span>. Ei sisällä asennusta.</span></div>
         <div class="routes"><h3 class="sm b">Et maksa vielä</h3><p class="xs">Kaski käy mitat ja valinnat läpi, ja saat maksulinkin sähköpostiisi. Hinta muuttuu vain, jos muutat valintoja.</p></div>
         <div class="help"><div class="help-p"><span class="ava" role="img" aria-label="Kuva asiantuntijasta">[kuva]</span><div><p class="help-t">Kysyttävää tilauksesta?</p><p class="sm">[Nimi], alueesi asiantuntija, auttaa puhelimessa.</p></div></div><div class="help-b"><a class="btn2 bs" href="tel:+358000000000">Soita asiantuntijalle</a><a class="btn2 bs" href="#soittopyynto">Pyydä soittoa</a></div></div>
@@ -5142,7 +5147,8 @@ var _dcC = doorCalc; doorCalc = function (o) {
     var p = parsePrice(gPrice(g, g.def));
     if (p.kind === 'exact' && p.val > 0) ex += p.val;
   });
-  if (omat) ex += OMAT_LISA;
+  /* Omien mittojen hinnan laskee Kasken rajapinta, joten hinta on paikkamerkki (vastaus 7). */
+  if (omat) return { known: false };
   return { known: true, ex: ex, ph: r.ph };
 };
 var _dsC = doorSnap; doorSnap = function (o) {
@@ -5592,8 +5598,8 @@ function renderOffer() {
   var ownP = TJ.querySelector('.x-tj-own');
   if (!ownP) { ownP = D.createElement('p'); ownP.className = 'sm x-tj-own'; var tb0 = TJ.querySelector('table.tb'); tb0.parentNode.insertBefore(ownP, tb0.nextSibling); }
   ownP.hidden = !own.length; ownP.textContent = own.length ? 'Asennat itse, ei mukana asennuksessa: ' + own.join('; ') + '.' : '';
-  if (tjRows.rahti) tjRows.rahti.children[1].textContent = '90 €';
-  var tot = totAdd(totAdd(tW, hankeTotal(dr)), { known: true, ex: asen + list + RAHTI, ph: [] });
+  if (tjRows.rahti) tjRows.rahti.children[1].textContent = '[Kasken hinta]';
+  var tot = totAdd(totAdd(tW, hankeTotal(dr)), { known: false });
   var tv = TJ.querySelector('.ysum .tot .v'); if (tv) putPrice(tv, tot);
   var k = lastBooked || 'mittaus', sl = booked[k] || (VIEW[k] ? slotOf(VIEW[k]) : ''), d = dayOf(sl), until = new Date(d.getTime()); until.setDate(until.getDate() + 3);
   var uTxt = dm(until) + '2026';
@@ -6109,7 +6115,7 @@ function renderDoorEr() {
     if (p.kind === 'exact' && p.val) { rows.push([it.title, eur(p.val)]); sum += p.val; }
     else if (p.kind === 'ph') rows.push([it.title, String(it.price).replace(/^\+\s*/, '')]);
   });
-  if (segG && door.sel[segG.k] === 1) { rows.push(['Omat mitat, arvio', eur(OMAT_LISA)]); sum += OMAT_LISA; }
+  if (segG && door.sel[segG.k] === 1) { rows.push(['Omat mitat', CFG.phText]); }
   rows.unshift([(m ? gTitle(m, door.sel[m.k]) : 'Ovi') + ' ja vakiovalinnat', eur(P.ex - sum)]);
   dEr.forEach(function (d) { var bg = d.closest('aside').querySelector('p.big'); fillDl(d.querySelector('dl'), rows.concat([['Yhteensä', bg ? txt(bg) : eur(P.ex), true]])); });
 }
@@ -6260,7 +6266,7 @@ if (VV) {
   var stepsV = VV.querySelector('ol.steps'), lis = stepsV ? $$('li', stepsV) : [], last = lis[lis.length - 1];
   if (last) { vvInstLi = D.createElement('li'); vvInstLi.hidden = true; vvInstLi.innerHTML = '<span class="n" aria-hidden="true"></span><div class="s4"><p class="b">Asennus</p><p class="sm mu"></p></div>'; stepsV.insertBefore(vvInstLi, last); }
 }
-var payTerms = VIEW['maksa'] ? VIEW['maksa'].querySelector('p.terms') : null, payTerms0 = payTerms ? payTerms.textContent : '';
+var payTerms = VIEW['maksa'] ? VIEW['maksa'].querySelector('p.terms') : null, payTerms0 = payTerms ? payTerms.innerHTML : '';
 var _ritR9 = renderInstText; renderInstText = function () {
   _ritR9();
   var amt = instTotal(), items = instItems();
@@ -6281,7 +6287,7 @@ var _ritR9 = renderInstText; renderInstText = function () {
     vvInstLi.querySelector('.sm').textContent = amt ? 'Kaski asentaa: ' + items.join(', ') + '. Sovimme asennuspäivän kanssasi, kun toimitusaika varmistuu.' : '';
     var nums = $$('ol.steps > li:not([hidden]) .n', VV); nums.forEach(function (sp, i) { if (!sp.querySelector('svg')) sp.textContent = String(i + 1); });
   }
-  if (payTerms) payTerms.textContent = amt ? payTerms0.replace(/^Toimitamme kotiovelle/, 'Toimitamme kotiovelle, ja Kaski asentaa ' + items.join(', ') + '. Toimitus') : payTerms0;
+  if (payTerms) payTerms.innerHTML = amt ? payTerms0.replace(/^Toimitamme kotiovelle/, 'Toimitamme kotiovelle, ja Kaski asentaa ' + items.join(', ') + '. Toimitus') : payTerms0;
 };
 /* Kierros 10: ikkunan esikatselu valitun värin mukaan, rahti mukaan hankkeen loppusummaan */
 function winHex(c) { var b = c && colBtns[0] ? colBtns[0][c.col[0]] : null, q = b ? b.querySelector('.sq') : null; return q ? q.style.background : ''; }
@@ -7339,7 +7345,7 @@ var SVC_I = '<svg class="svc-i" viewBox="0 0 32 32" aria-hidden="true"><rect x="
     }).join('') + '</div></section>'
     + '<section class="x-ps" aria-labelledby="t-tapa"><h2 id="t-tapa">Kaksi tapaa tilata</h2><div class="g2 x-two">'
     + '<div class="s8"><h3 class="need-h" style="margin:0">Tilaa itse</h3><p class="sm">Suunnittele ikkuna verkossa ja tilaa se toimitettuna. Asennat itse tai omalla asentajalla.</p><p><a class="lk x-pgo2" href="#rakenne">Suunnittele tämä ikkuna</a></p></div>'
-    + '<div class="s8"><h3 class="need-h" style="margin:0">Kaski mittaa ja asentaa</h3><p class="sm">Hoidamme mittauksen, asennuksen ja vanhojen ikkunoiden poiskuljetuksen. Työn osuudesta voi hakea kotitalousvähennystä. Mittauskäynti sisältyy asennukseen eikä sitä veloiteta erikseen.</p><p><a class="lk" href="#mittaus">Pyydä mittauskäynti</a></p></div></div></section>'
+    + '<div class="s8"><h3 class="need-h" style="margin:0">Kaski mittaa ja asentaa</h3><p class="sm">Hoidamme mittauksen, asennuksen ja vanhojen ikkunoiden poiskuljetuksen. Työn osuudesta voi hakea kotitalousvähennystä: 40 % työn osuudesta, omavastuu 150 € henkilöltä. Mittauskäynti sisältyy asennukseen eikä sitä veloiteta erikseen.</p><p><a class="lk" href="#mittaus">Pyydä mittauskäynti</a></p></div></div></section>'
     + '<section class="x-ps" aria-labelledby="t-pdf"><h2 id="t-pdf">Tuotekortit</h2><p class="sm mu">PDF-tiedostot avautuvat uuteen välilehteen.</p><ul class="x-pdf sm">'
     + [['2026/04/msea-kaski.pdf', 'Kaski MSEA'], ['2026/04/kaski-msea-thermo-1.pdf', 'Kaski MSEA Thermo'], ['2026/04/kaski-msea22-thermo.pdf', 'Kaski MSEA 2+2 Thermo'], ['2020/11/kaski-msea-musta.pdf', 'Kaski MSEA Thermo musta']].map(function (p) {
       return '<li><a class="lk" href="' + PDF + p[0] + '" target="_blank" rel="noopener">' + p[1] + '</a> <span class="mu">PDF</span></li>';
@@ -7958,7 +7964,7 @@ var FOOT27 = [
     sp.innerHTML = '<img class="x-simg" src="' + IMG27.asennus + '" alt="Kasken asentaja kiinnittää uutta ikkunaa paikalleen" loading="lazy">'
       + '<div class="x-ways">'
       + '<div class="x-way"><h3>Tilaa itse</h3><p>Suunnittele ikkuna verkossa ja tilaa se toimitettuna kotiovelle. Asennat itse tai omalla asentajalla.</p><p><a class="lk x-arr x-pgo2" href="#rakenne">Aloita suunnittelu</a></p></div>'
-      + '<div class="x-way"><h3>Kaski mittaa ja asentaa</h3><p>Hoidamme mittauksen, asennuksen ja vanhojen ikkunoiden poiskuljetuksen. Työn osuudesta voi hakea kotitalousvähennystä. Mittauskäynti sisältyy asennukseen eikä sitä veloiteta erikseen.</p><p><a class="lk x-arr" href="#mittaus">Pyydä mittauskäynti</a></p></div>'
+      + '<div class="x-way"><h3>Kaski mittaa ja asentaa</h3><p>Hoidamme mittauksen, asennuksen ja vanhojen ikkunoiden poiskuljetuksen. Työn osuudesta voi hakea kotitalousvähennystä: 40 % työn osuudesta, omavastuu 150 € henkilöltä. Mittauskäynti sisältyy asennukseen eikä sitä veloiteta erikseen.</p><p><a class="lk x-arr" href="#mittaus">Pyydä mittauskäynti</a></p></div>'
       + '</div>';
     two.parentNode.replaceChild(sp, two);
   }
@@ -7976,8 +7982,8 @@ var FOOT27 = [
   var tk = PV.querySelector('#t-takuu');
   if (tk && tk.nextElementSibling) {
     var tw = D.createElement('div'); tw.className = 'x-war';
-    tw.innerHTML = '<dl><div><dt>Ikkunan tuotetakuu</dt><dd>[Kasken takuuaika]</dd></div><div><dt>Asennustyön takuu, kun Kaski asentaa</dt><dd>[Kasken takuuaika]</dd></div></dl>'
-      + '<p>Asennustyön takuu ei koske itse tehtyä asennusta eikä asennusta Kaskipuun verkoston ulkopuolella. Tarkat takuuehdot saat tarjouksen mukana.</p>';
+    tw.innerHTML = '<dl><div><dt>Materiaali ja rakenne</dt><dd>2 vuotta, Kasken asentamana 6 vuotta</dd></div><div><dt>Lahoamattomuus</dt><dd>25 vuotta</dd></div><div><dt>Eristyslasien tiiveys</dt><dd>10 vuotta</dd></div><div><dt>Asennustyö, kun Kaski asentaa</dt><dd>12 vuotta</dd></div></dl>'
+      + '<p>Takuu alkaa toimituspäivästä, tai asennuspäivästä, kun Kaski asentaa. Asennustyön takuu ei koske itse tehtyä asennusta. <a class="lk" href="https://kaski.fi/aineistot/huolto-ja-takuuohjeet/" target="_blank" rel="noopener">Huolto- ja takuuohjeet</a></p>';
     tk.parentNode.replaceChild(tw, tk.nextElementSibling);
   }
 
@@ -8257,7 +8263,7 @@ var _roR28 = renderOffer; renderOffer = function () {
   var hd = TJ.querySelector('.x-tj-head'); if (hd) hd.textContent = pnoTx(hd.textContent);
   var own = TJ.querySelector('.x-tj-own'); if (own) { own.hidden = false; own.textContent = 'Kaski ei asenna postinumeroon ' + PNO28 + ', joten tarjouksessa ei ole asennusta. Voit asentaa tuotteet itse asennusohjeiden mukaan.'; }
   var all = allRows().filter(function (r) { return r.qty > 0; });
-  var tot = totAdd(hankeTotal(all), { known: true, ex: RAHTI, ph: [] });
+  var tot = totAdd(hankeTotal(all), { known: false });
   var tv = TJ.querySelector('.ysum .tot .v'); if (tv) putPrice(tv, tot);
 };
 
@@ -12280,7 +12286,7 @@ renderMm35();
 
 /* ---------- Rahti: ennen kassaa ei summissa. Kassalla postinumeron jälkeen ja sen jälkeen arvio 90 €, joka on summassa ---------- */
 /* Hinnat eivät ole hakasulkeissa (Ollin sääntö 10.11.2026): puuttuva hinta pyöreänä arviona. Kasken rajapinta laskee oikean rahdin. */
-var FR36 = '90 €', FR36WAIT = 'Tarkentuu postinumerolla', FRNOTE36 = 'Kaski laskee rahdin toimitusosoitteen mukaan.';
+var FR36 = '[Kasken hinta]', FR36WAIT = 'Tarkentuu postinumerolla', FRNOTE36 = 'Kaski laskee rahdin toimitusosoitteen mukaan.';
 var NOTEOUT36 = 'Sis. alv. Ei sisällä asennusta. Summaan lisätään rahti.', NOTEIN36 = 'Sis. alv. ja rahdin. Ei sisällä asennusta.';
 RAHTI = 9000;
 renderFreightTotal = function () { var r = WH ? WH.querySelector('.x-freight') : null; if (r) r.remove(); };
@@ -12310,7 +12316,7 @@ function renderFreight36() {
       });
       /* Summa: tuotteet, asennus (jos sen hinta on tiedossa) ja rahdin arvio kassalla */
       var tv = v.querySelector('.ysum-b .tot .v'); if (!tv) return;
-      putPrice(tv, totAdd(totAdd(hankeTotal(allRows()), { known: true, ex: instTotal(), ph: [] }), { known: true, ex: inc ? RAHTI : 0, ph: [] }));
+      putPrice(tv, totAdd(totAdd(hankeTotal(allRows()), { known: true, ex: instTotal(), ph: [] }), { known: !inc, ex: 0, ph: [] }));
       $$('a.btn', v).forEach(function (a) { if (/^Maksa\s/.test(txt(a))) a.textContent = 'Maksa ' + txt(tv); });
     });
     if (tplChanged) renderInstText();
@@ -12418,7 +12424,7 @@ var _roR36 = renderOffer; renderOffer = function () {
   if (!sepArea()) return;
   if (tjRows.asennus) tjRows.asennus.children[1].textContent = INSTSEP36;
   var all = allRows().filter(function (r) { return r.qty > 0; });
-  var tv = TJ.querySelector('.ysum .tot .v'); if (tv) putPrice(tv, totAdd(hankeTotal(all), { known: true, ex: RAHTI, ph: [] }));
+  var tv = TJ.querySelector('.ysum .tot .v'); if (tv) putPrice(tv, totAdd(hankeTotal(all), { known: false }));
   tjHead36();
 };
 /* Esimerkkialueella tarjouksen hinnassa ei ole asennusta, joten otsikko ei lupaa asennettua hintaa */
