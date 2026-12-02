@@ -8585,6 +8585,161 @@ renderGlass29(); renderK210();
    Tämä alue ajetaan ennen kierroksia 30 ja 32, jotka lukevat valitun määrittelyn. */
 var TALOTEHTAAT = {};
 function talotehdas(m) { if (m && m.tunnus) TALOTEHTAAT[String(m.tunnus).toLowerCase()] = m; }
+/* Talotehdas: Designtalo (DEN Finland Oy). Kasken stagingin tarjous 27771 (Kasken tarjous 61),
+   talomalli Ideal 90 (ID 27722), talotehdas Designtalo (ID 27721). Asiakkaana Olli Rimpiläinen.
+   Luettu stagingista 2.12.2026. Avautuu osoitteella ?tb=designtalo#ra-tarjous. */
+(function () {
+  /* ---------- brändi ----------
+     Kaskipuun hallinnan talotehdaskentät: pääväri #755a46 ja korostusväri #f4efeb.
+     Designtalon oma ilme (designtalo.fi): teksti lähes musta #1b1d1e, lämmin ruskea korostus,
+     beiget pinnat ja suorakulmaiset painikkeet. Typografia on Kasken. */
+  var LOGO = '<svg role="img" aria-label="Designtalo" focusable="false" viewBox="0 0 184 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M173.504 4.61935C174.507 4.61935 175.409 4.84468 176.217 5.29213C177.022 5.73958 177.655 6.37373 178.119 7.19137C178.58 8.00901 178.814 8.94576 178.814 9.99839C178.814 11.051 178.583 12.0103 178.119 12.8215C177.658 13.6295 177.022 14.2604 176.217 14.7079C175.412 15.1553 174.507 15.3807 173.504 15.3807C171.93 15.3807 170.654 14.8881 169.671 13.9031C168.688 12.9181 168.197 11.6176 168.197 9.99839C168.197 8.94576 168.425 8.00901 168.876 7.19137C169.327 6.37373 169.953 5.73958 170.748 5.29213C171.544 4.84468 172.462 4.61935 173.504 4.61935ZM173.475 0C171.57 0 169.814 0.437792 168.214 1.31659C166.61 2.19218 165.345 3.39932 164.41 4.92838C163.475 6.46065 163.011 8.15065 163.011 10.0016C163.011 11.8526 163.478 13.5683 164.41 15.0877C165.345 16.6071 166.61 17.8078 168.214 18.6834C169.814 19.559 171.57 20 173.475 20C175.38 20 177.139 19.5622 178.752 18.6834C180.362 17.8078 181.64 16.6071 182.585 15.0877C183.529 13.5683 184 11.8719 184 10.0016C184 8.13134 183.529 6.46065 182.585 4.92838C181.64 3.39932 180.365 2.1954 178.752 1.31659C177.139 0.437792 175.38 0 173.475 0ZM153.313 0.350877H148.244V19.6491H161.362V15.1167H153.313V0.350877ZM137.099 14.0061H133.707L135.417 9.53163L137.099 14.0061ZM139.604 19.6491H145.057L136.216 0H134.596L125.752 19.6491H131.205L131.912 18.0396H138.9L139.607 19.6491H139.604ZM127.722 0.350877H110.978V4.88331H116.817V19.6491H121.887V4.88331H127.725V0.350877H127.722ZM102.488 0.350877V10.0016L91.9335 0H90.3107V19.6491H95.3802V9.85353L105.935 20H107.558V0.350877H102.488ZM76.6924 0C74.7256 0 72.9373 0.437792 71.3275 1.31659C69.7144 2.19218 68.4422 3.39289 67.5107 4.91228C66.576 6.43168 66.1119 8.12812 66.1119 9.99839C66.1119 11.8687 66.5792 13.5651 67.5107 15.0845C68.4454 16.6039 69.7177 17.8046 71.3275 18.6802C72.9405 19.5558 74.7288 19.9968 76.6924 19.9968C78.7955 19.9968 80.6876 19.5043 82.3688 18.5192C84.05 17.5342 85.3418 16.2434 86.244 14.6435V8.7494H76.6339V13.0758H81.1745V13.8001C80.7039 14.3473 80.1034 14.769 79.3764 15.0716C78.6494 15.3742 77.8218 15.5255 76.9001 15.5255C75.1702 15.5255 73.8038 15.0201 72.8009 14.0061C71.7981 12.9921 71.2983 11.6562 71.2983 10.0016C71.2983 8.34701 71.7754 7.08192 72.7295 6.09689C73.6837 5.11186 74.9755 4.61935 76.6047 4.61935C77.666 4.61935 78.5943 4.84468 79.3894 5.29213C80.1846 5.73958 80.8986 6.4027 81.5282 7.28151L85.0659 4.30066C84.1214 2.91647 82.94 1.85418 81.5153 1.11379C80.0872 0.370192 78.4774 0 76.6924 0ZM45.6779 0C44.3602 0 43.1853 0.234991 42.1565 0.701754C41.1244 1.16852 40.3195 1.83808 39.7385 2.70401C39.1576 3.56993 38.8687 4.57106 38.8687 5.70095C38.8687 7.00789 39.2874 8.12812 40.1215 9.06486C40.9556 10.0016 42.1792 10.8193 43.7922 11.521L45.798 12.3966C46.5639 12.7281 47.0864 13.0018 47.3623 13.2142C47.6382 13.4299 47.7745 13.7518 47.7745 14.1799C47.7745 15.1167 47.1059 15.5835 45.7688 15.5835C44.7854 15.5835 43.961 15.3581 43.2924 14.9107C42.6238 14.4632 42.0039 13.858 41.4359 13.0983L38.0151 15.6704C38.7227 16.9966 39.7547 18.0493 41.1114 18.8283C42.468 19.6073 44.0194 19.9968 45.7688 19.9968C47.1059 19.9968 48.3198 19.7586 49.4103 19.2789C50.5008 18.8025 51.3543 18.104 51.9742 17.1898C52.5942 16.2723 52.9025 15.2004 52.9025 13.9739C52.9025 12.609 52.4935 11.4727 51.6789 10.5682C50.8643 9.66039 49.6115 8.85884 47.9206 8.15709L45.6811 7.22034C45.0515 6.96604 44.6133 6.72783 44.3699 6.50249C44.1233 6.27716 44.0032 5.99066 44.0032 5.63979C44.0032 5.23097 44.159 4.92194 44.4738 4.71914C44.7886 4.51312 45.2105 4.41333 45.7428 4.41333C46.4308 4.41333 47.0215 4.5775 47.5116 4.90906C48.0017 5.24062 48.4853 5.75567 48.9559 6.45743L52.3442 3.8854C51.7536 2.69757 50.9 1.75117 49.7803 1.04941C48.6541 0.350877 47.2909 0 45.6779 0ZM34.7793 0.350877H21.2778V19.6491H35.1331V15.1167H26.3474V11.7528H32.3614V7.54225H26.3474V4.88331H34.7793V0.350877ZM6.75075 4.91228C8.36378 4.91228 9.67499 5.34042 10.6876 6.1999C11.7002 7.05939 12.2065 8.30517 12.2065 9.94367C12.2065 11.5822 11.6937 12.8054 10.6746 13.7293C9.65227 14.6564 8.34431 15.1167 6.75399 15.1167H5.0728V4.91228H6.75399H6.75075ZM6.77996 0.350877H0V19.6491H6.77996C8.78571 19.6491 10.5935 19.2435 12.2033 18.4355C13.8163 17.6276 15.0821 16.488 16.0071 15.0137C16.932 13.5426 17.3929 11.8526 17.3929 9.94045C17.3929 8.02833 16.932 6.31901 16.0071 4.86721C15.0821 3.41542 13.8163 2.29841 12.2033 1.51939C10.5902 0.740383 8.78246 0.350877 6.77996 0.350877Z" fill="currentColor"/><path d="M59.504 14.2764L56.9692 16.2078V19.649H62.0388V16.2078L59.504 14.2764Z" fill="currentColor"/><path d="M62.0388 0.351074H56.9692V13.0792H62.0388V0.351074Z" fill="currentColor"/></svg>';
+  var brandi = {
+    nimi: 'Designtalo',
+    logo: { svg: LOGO, src: '' },
+    /* Painikkeet ja korostukset. */
+    paavari: '#755a46',
+    /* Neutraalit sävyt (teksti, viivat, pinnat) johdetaan tästä. */
+    tekstivari: '#1b1d1e',
+    /* Valitun kortin ja nostolaatikon pohja. */
+    korostus: '#f4efeb',
+    pyoristys: { painike: '0' },
+    yhteys: {
+      nimitys: 'Designtalon talomyyjä',
+      /* Sama linjaus kuin muilla: alaosan soittopainike ohjaa Kaskipuun ammattilaiselle. */
+      soitto: 'Soita Kaskipuun ammattilaiselle',
+      puh: 'tel:+358000000000'
+    },
+    galleria: {
+      /* Vain tämän talon kuvat: Designtalon havainnekuva ja pohjapiirros. */
+      otsikko: 'Ideal 90',
+      teksti: 'Designtalon havainnekuva talosta ja pohjapiirros. Ikkunat ja ovet ovat Kasken.',
+      kuvat: [
+        { src: 'img/ideal-90-julkisivu.jpg', alt: 'Ideal 90, havainnekuva: valkoinen yksikerroksinen talo ja terassi' },
+        { src: 'img/ideal-90-pohja.jpg', alt: 'Talosi pohjapiirros, Ideal 90', pohja: true }
+      ]
+    }
+  };
+
+  /* ---------- tarjous ----------
+     Huoneet ja aukot tarjoukselta 27771. hinta on tarjouksen rivihinta sentteinä sisältäen
+     alv:n (Kasken rajapinnasta). Leveydet ja jaot on luettu Designtalon pohjapiirroksesta:
+     pohjassa ei ole mittaa, joten mittakaava on laskettu kerrosalasta 90 m² (12,3 × 7,3 m,
+     tarkistettu makuuhuoneen 1 alasta 10,5 m²). Olohuoneen ja keittiön korkeudet on arvioitu
+     julkisivukuvan suhteista, muut korkeudet ovat oletuksia.
+     Makuuhuoneiden ikkunoissa on leveä ja kapea osa (Kasken mallit BO ja BV, sisältä katsoen).
+     Rajaukset tarjoukselta: ikkunoiden ulkopuoli lukittu valkoiseksi, olohuoneen suurilla
+     kiinteillä ikkunoilla myös tyyppi. Ovilla levike on lukittu pois. */
+  var R_AUKI = ['variUlkoValkoinen'];
+  var R_KIINTEA = ['tyyppiKiintea', 'variUlkoValkoinen'];
+  var BO = 'Kaksi osaa rinnakkain, kapeampi oikealla', BV = 'Kaksi osaa rinnakkain, kapeampi vasemmalla';
+  var OVI_OH = {
+    door: true, rajat: ['oviEiLeviketta'], w: 990, h: 2090, hinta: 442822,
+    nimi: 'Parvekeovi, alumiini', laji: 'parvekeovi', malli: 'Parvekeovi POAL kokolasinen',
+    kuva: 'img/ovi-poal-kokolasi.jpg', info: '990 × 2090 mm, valkoinen, kokolasinen, kirkas lasi',
+    ulkovari: 'S 0502-Y', lasi: 'kirkas', turva: false, karmi: 170,
+    valinnat: [['Rakenne', 'Lämpimämpi'], ['Lasi', 'Kirkas'],
+    ['Lukitus', 'Käyttölukko, ei turvalukkoa'], ['Väri', 'Valkoinen']]
+  };
+  var OVI_ET = {
+    door: true, rajat: ['oviEiLeviketta'], w: 990, h: 2090, hinta: 400378,
+    nimi: 'Ulko-ovi, Kaski Design', malli: 'Ofelia',
+    kuva: 'img/ovi-ofelia.jpg', info: '990 × 2090 mm, valkoinen, kirkas lasi',
+    ulkovari: 'S 0502-Y', lasi: 'kirkas', turva: true, karmi: 170,
+    valinnat: [['Rakenne', 'Lämpimämpi'], ['Lasi', 'Kirkas'],
+    ['Lukitus', 'Käyttölukko ja turvalukko'], ['Väri', 'Valkoinen']]
+  };
+  var huoneet = [
+    {
+      room: 'Olohuone ja keittiö', preset: 'Olohuone',
+      items: [{ w: 1290, h: 2090, hinta: 120588, kiintea: true, rajat: R_KIINTEA },
+      { w: 1290, h: 2090, hinta: 120588, kiintea: true, rajat: R_KIINTEA },
+      { w: 790, h: 2090, hinta: 101680, rajat: R_AUKI },
+      { w: 490, h: 1390, hinta: 67527, rajat: R_AUKI }, OVI_OH]
+    },
+    { room: 'Makuuhuone 1', preset: 'Makuuhuone', items: [{ w: 1090, h: 1390, jako: BO, hinta: 134910, rajat: R_AUKI }] },
+    { room: 'Makuuhuone 2', preset: 'Makuuhuone', items: [{ w: 1090, h: 1390, jako: BV, hinta: 134910, rajat: R_AUKI }] },
+    {
+      room: 'Makuuhuone 3', preset: 'Makuuhuone',
+      items: [{ w: 1090, h: 1390, jako: BO, hinta: 134910, rajat: R_AUKI }, { w: 490, h: 1390, hinta: 67527, rajat: R_AUKI }]
+    },
+    { room: 'Kodinhoitohuone', preset: 'Muu', items: [{ w: 490, h: 1390, hinta: 67527, rajat: R_AUKI }] },
+    { room: 'Pesuhuone', preset: 'Kylpyhuone', items: [{ w: 1090, h: 590, hinta: 64059, rajat: R_AUKI }] },
+    { room: 'Sauna', preset: 'Kylpyhuone', items: [{ w: 1090, h: 590, hinta: 64059, rajat: R_AUKI }] },
+    { room: 'Eteinen', preset: 'Eteinen', items: [OVI_ET] }
+  ];
+
+  /* ---------- aukkojen tiedot Kasken Valintojen yhteenvedosta ---------- */
+  var VALK = 'RAL 9010 Puhtaan valkoinen';
+  var ASENNUS = ['Asennus', [['Asennus', 'Ei asennusta']]];
+  var MSEA = [
+    ['Rakenne', [['Malli', 'MSEA, rakenne Loisto'], ['Tyyppi', 'Avattava ikkuna'], ['Karmisyvyys', '170 mm'],
+      ['Saranat', 'Vasemmalla, valkoiset'], ['Aukipitolaitteet', 'Ylhäällä ja alhaalla, Autolock']]],
+    ['Värit', [['Ulkoväri', VALK], ['Sisäväri, puuosat', VALK]]],
+    ['Lasit', [['Sisälasi', 'Selektiivi 4 mm'], ['Välilasi', 'Float F4'], ['Ulkolasi', 'Float F4'],
+      ['Välilista', 'TGI16 harmaa'], ['Suoritustaso', 'Uw 0,99, Rw 46 dB']]],
+    ['Varusteet ja lukitus', [['Lukitus ja varustelu', 'Sisäpuitteen lukko, peitekilpi Mira, läpällinen valkoinen']]],
+    ASENNUS
+  ];
+  function msea2(saranat) {
+    return [
+      ['Rakenne', [['Malli', 'MSEA, rakenne Loisto'], ['Tyyppi', 'Avattava ikkuna, kaksi osaa'], ['Karmisyvyys', '170 mm'],
+        ['Saranat', saranat], ['Aukipitolaitteet', 'Ylhäällä ja alhaalla, Autolock']]],
+      MSEA[1], MSEA[2], MSEA[3], ASENNUS
+    ];
+  }
+  var MEKA = [
+    ['Rakenne', [['Malli', 'A'], ['Tyyppi', 'Kiinteä ikkuna, MEKA'], ['Karmisyvyys', '170 mm']]],
+    ['Värit', [['Ulkoväri, karmialumiini', VALK], ['Sisäväri, puuosat', VALK]]],
+    ['Lasit', [['Sisälasi', 'Selektiivi 4 mm'], ['Välilasi', 'Float F4'], ['Ulkolasi', 'Float F4'],
+      ['Välilista', 'TGI20 harmaa'], ['Suoritustaso', 'Uw 0,99, Rw 44 dB']]],
+    ['Varusteet ja lukitus', [['Lukitus', 'Ei avattava, ei lukitusta']]],
+    ASENNUS
+  ];
+  var tiedot = {
+    'Olohuone ja keittiö|1|ikkuna': MEKA,
+    'Olohuone ja keittiö|2|ikkuna': MEKA,
+    'Olohuone ja keittiö|3|ikkuna': MSEA,
+    'Olohuone ja keittiö|4|ikkuna': MSEA,
+    'Makuuhuone 1|1|ikkuna': msea2('Leveä osa vasemmalla, kapea oikealla; valkoiset'),
+    'Makuuhuone 2|1|ikkuna': msea2('Kapea osa vasemmalla, leveä oikealla; valkoiset'),
+    'Makuuhuone 3|1|ikkuna': msea2('Leveä osa vasemmalla, kapea oikealla; valkoiset'),
+    'Makuuhuone 3|2|ikkuna': MSEA,
+    'Kodinhoitohuone|1|ikkuna': MSEA,
+    'Pesuhuone|1|ikkuna': MSEA,
+    'Sauna|1|ikkuna': MSEA,
+    'Olohuone ja keittiö|1|ovi': [
+      ['Rakenne', [['Malli', 'Parvekeovi POAL kokolasinen, Thermo-ovi'], ['Karmisyvyys', '170 mm'], ['Kynnys', 'Koivu'],
+        ['Saranat', 'Abloy N3248, sinkitty'], ['Kätisyys', 'Oikea']]],
+      ['Värit', [['Ulkoväri', VALK], ['Sisäväri', 'NCS S 0502-Y Valkoinen'], ['Tiivisteet', 'Harmaat']]],
+      ['Lasit', [['Lasi', 'Kirkas'], ['Suoritustaso', 'Ud 0,76, Rw 34 dB']]],
+      ['Varusteet ja lukitus', [['Lukitus', 'Pitkäsulkija FIX, ei turvalukkoa'], ['Lisävarusteet', 'Aukipitolaite FIX 150/4']]],
+      ASENNUS
+    ],
+    'Eteinen|1|ovi': [
+      ['Rakenne', [['Malli', 'Ulko-ovi Ofelia, Thermo-ovi'], ['Karmisyvyys', '170 mm'], ['Kynnys', 'Koivu'],
+        ['Helapaketti', 'Helapaketti 2, Easy'], ['Painike', 'Hoppe Amsterdam F1'], ['Kätisyys', 'Oikea']]],
+      ['Värit', [['Ulkoväri', 'NCS S 0502-Y Valkoinen'], ['Sisäväri', 'NCS S 0502-Y Valkoinen'], ['Tiivisteet', 'Harmaat']]],
+      ['Lasit', [['Lasi', 'Kirkas'], ['Suoritustaso', 'Ud 0,80, Rw 27 dB']]],
+      ['Varusteet ja lukitus', [['Lukitus', 'Käyttölukko Abloy LC102 ja turvalukko Abloy 4181'], ['Lisävarusteet', 'Ei']]],
+      ASENNUS
+    ]
+  };
+
+  talotehdas({
+    tunnus: 'designtalo',
+    brandi: brandi,
+    tarjous: {
+      malli: 'Ideal 90',
+      maaraaika: '18.12.2026',
+      /* Designtalon hinta riippuu rakennuspaikkakunnasta, eikä sitä ole asetettu stagingissa. */
+      talonHinta: 0,
+      ulkovari: 'RAL 9010',
+      huoneet: huoneet,
+      tiedot: tiedot
+    }
+  });
+})();
 /* Talotehdas: Kannustalo. Kasken stagingin tarjous 27632, talomalli Auma 100/114.
    Oletus: avautuu ilman ?tb-parametria, joten nykyinen linkki pysyy ennallaan.
    Tiedot siirretty kierroksella 42 sellaisinaan kierrosten 30 ja 32 koodista. */
