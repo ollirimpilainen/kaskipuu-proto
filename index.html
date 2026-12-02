@@ -9220,9 +9220,31 @@ if (TALOTEHDAS) {
     if (r.isDoor) { try { return doorCalc(door); } catch (e) { return null; } }
     return priceOf(draft);
   }
+  /* Ostajan hinta aukolle (Olli 2.12.2026, sovittu jo aiemmin): säästöä ei tule, vaikka ostaja
+     valitsisi halvemman vaihtoehdon. Jokainen muutos maksaa oman hintansa talotehtaan valinnan
+     päälle, ja halvempi muutos on nolla, joten se ei kuittaa muita lisiä. Muutokset ja niiden
+     hinnat tulevat samasta muutoslistasta, jonka ostaja näkee rivillä. */
+  function ostajanErotus(base, cfg) {
+    if (!base || !cfg) return { d: 0, ph: false, tuntematon: false };
+    var tot = diffRaw(priceOf(cfg), priceOf(base));
+    if (tot.tuntematon) return { d: 0, ph: false, tuntematon: true };
+    var pairs = [];
+    try { pairs = changeList({ base: base, cfg: cfg }); } catch (e) { pairs = []; }
+    var s = 0, sum = 0;
+    for (var i = 0; i < pairs.length; i++) {
+      var dd = pairs[i][2];
+      if (typeof dd !== 'number') continue;
+      sum += dd;
+      if (dd > 0) s += dd;
+    }
+    /* Muutos, jota lista ei erittele (esim. osien mitat), lasketaan mukaan sellaisenaan. */
+    var muu = tot.d - sum;
+    if (muu > 0) s += muu;
+    return { d: s, ph: false, tuntematon: false };
+  }
   function delta(r) {
     if (!changed(r)) return { d: 0, ph: false };
-    if (!r.isDoor) return diff(priceOf(r.cfg), priceOf(r.base));
+    if (!r.isDoor) return ostajanErotus(r.base, r.cfg);
     var x = diff(r.dsnap.price, r.dbase.price);
     if (!x.tuntematon) return x;
     /* Oven hintaa ei tunneta kokonaisuutena, koska koko ei ole proton
@@ -9478,7 +9500,7 @@ if (TALOTEHDAS) {
     massSnap.ids.forEach(function (id) {
       var i = -1; RW.forEach(function (r2, k) { if (r2.id === id) i = k; });
       var r = RW[i]; if (!r || r.isDoor) return;
-      var ennen = massSnap.rows[i] ? diff(priceOf(massSnap.rows[i]), priceOf(r.base)) : { d: 0 };
+      var ennen = massSnap.rows[i] ? ostajanErotus(r.base, massSnap.rows[i]) : { d: 0 };
       var nyt = delta(r);
       if (nyt.tuntematon || ennen.tuntematon) tunt = true; else ero += (nyt.d || 0) - (ennen.d || 0);
       /* Vain ikkunat, jotka oikeasti muuttuivat: lukittu valinta ei muutu. */
@@ -9840,16 +9862,16 @@ if (TALOTEHDAS) {
     /* Ostaja maksaa vain korotuksen, joten miinusmerkkistä hintaa ei näytetä
        missään. Jos jokin rivi olisi negatiivinen tai aukko ei maksa lisää,
        rivihinnat jätetään pois ja jäljelle jää pelkkä aukon summa. */
-    var cum = 0, ok = !tot.tuntematon && tot.d > 0, rivit = [];
+    /* Jokainen rivi kertoo oman hintansa. Halvempi muutos ei maksa eikä hyvitä mitään,
+       joten sillä ei ole hintaa, ja hinnalliset rivit summautuvat aukon lukuun. */
+    var sum = 0, ok = !tot.tuntematon && tot.d > 0, rivit = [];
     pairs.forEach(function (x) {
       if (x[2] === null || x[2] === undefined) { ok = false; rivit.push([x[0], x[1], '']); return; }
-      var edell = pyor(cum);
-      cum += x[2];
-      var dd = pyor(cum) - edell;
-      if (dd < 0) ok = false;
+      var dd = pyor(x[2]);
+      if (dd > 0) sum += dd;
       rivit.push([x[0], x[1], dd > 0 ? '+' + hinta(dd, arvio) : '']);
     });
-    if (ok && pyor(cum) !== tot.d) ok = false;
+    if (ok && sum !== tot.d) ok = false;
     var hinnallisia = rivit.filter(function (x) { return !!x[2]; }).length;
     if (!ok || hinnallisia < 2) rivit.forEach(function (x) { x[2] = ''; });
     return rivit;
@@ -10705,31 +10727,19 @@ if (TALOTEHDAS) {
       tc.forEach(function (c, j) { var t = c.querySelector('.pc-t'); if (bi < 0 && t && txt(t) === bn) bi = j; });
       if (bi >= 0) groups.push({ cards: tc, base: bi });
     }
-    /* Kierroksella 42 (Olli 2.12.2026: "hintojen päivitys ei toimi"): kortin hinta on se, minkä
-       ostaja maksaa tästä aukosta, jos valitsee kortin ja muut valinnat pysyvät. Ostaja ei
-       saa hyvitystä halvemmasta valinnasta, joten aukon muiden valintojen säästö (esim.
-       kiinteä ikkuna) kuluu ensin lisiin, ja vain sen ylittävä osa on lisähintaa. Ilman
-       säästöä tämä on sama kuin kortin hinta talotehtaan valintaan nähden. Näin kortti ja
-       sivupalkin luku kertovat saman asian. */
-    var nx = diff(nowPrice(r), basePrice(r)), net = (nx && !nx.tuntematon) ? nx.d : null;
+    /* Kortin hinta on vaihtoehdon hinta talotehtaan valintaan nähden. Halvempi vaihtoehto
+       ei tuo säästöä (Olli 2.12.2026), joten se ei vähennä muiden korttien hintoja. */
     groups.forEach(function (g) {
       var ps = g.cards.map(function (c) { return c.querySelector('.pc-p'); });
       if (!ps.length || !ps[g.base]) return;
       var vals = ps.map(function (p) { return p ? cents(parsePrice(p0(p))) : null; });
       var b = vals[g.base];
       if (b === null) return;
-      var cur = -1;
-      g.cards.forEach(function (c, j) {
-        if (c.getAttribute('aria-checked') === 'true' || c.getAttribute('aria-pressed') === 'true') cur = j;
-      });
-      /* Aukon erotus ilman tämän ryhmän valintaa eli ryhmä talotehtaan valinnassa. */
-      var muut = (net !== null && cur >= 0 && vals[cur] !== null) ? net - (vals[cur] - b) : null;
       var isPh = ps.some(function (p) { return p && parsePrice(p0(p)).kind === 'ph'; });
       ps.forEach(function (p, j) {
         if (!p || vals[j] === null) return;
-        var raw = vals[j] - b;
-        var d = muut === null ? raw : Math.max(0, muut + raw) - Math.max(0, muut);
-        pset(p, d > 0 ? '+' + (isPh ? phFmt(d / 100) : eur(d)) : (raw === 0 ? 'Sisältyy' : 'Ei lisähintaa'));
+        var d = vals[j] - b;
+        pset(p, d > 0 ? '+' + (isPh ? phFmt(d / 100) : eur(d)) : (d < 0 ? 'Ei lisähintaa' : 'Sisältyy'));
       });
     });
   }
@@ -11288,7 +11298,7 @@ if (TALOTEHDAS) {
     var big = side.querySelector('p.big'); if (!big) return;
     var p = side.querySelector('.x-radelta');
     if (!p) { p = D.createElement('p'); p.className = 'sm x-radelta'; big.parentNode.insertBefore(p, big.nextSibling); }
-    var x = diff(nowPrice(r), basePrice(r));
+    var x = r.isDoor ? diff(nowPrice(r), basePrice(r)) : ostajanErotus(r.base, draft);
     /* Ovella kokonaishintaa ei tunneta, koska koko ei ole proton vakiokoko.
        Arvio lasketaan mallien hinnoista tarjouksen oven hintaan nähden. */
     if (r.isDoor && x.tuntematon && typeof door !== 'undefined' && door) {
