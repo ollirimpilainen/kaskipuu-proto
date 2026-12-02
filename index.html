@@ -2013,6 +2013,21 @@ body.x-tbon.x-tbr .x-mbar .btn, body.x-tbon.x-tbr .x-mbar .btn2 { border-radius:
    ja rajattu, ja hover täyttää sen tekstivärillä kuten muutkin toissijaiset painikkeet. */
 .x-tb .x-rahelp .btn2 { background:var(--tb-sivu,#fff);border:1px solid var(--tb-viiva);color:var(--tb-ink) }
 .x-tb .x-rahelp .btn2:hover, .x-tb .x-rahelp .btn2:focus-visible { background:var(--tb-ink);border-color:var(--tb-ink);color:#fff }
+/* Kierros 43: massamuokkauksessa ikkunat, joihin valinta ei sovi tai joissa se on lukossa, näytetään
+   korostettuna huomioruutuna eikä pienenä harmaana rivinä (Olli 2.12.2026). Sama tyyli kuluttajalle ja
+   räätälöintialustalle. */
+:root { --x43-bg:#fff4dc; --x43-line:#e0a43a; --x43-ink:#5c3b00; --x43-mark:#b26b00 }
+.x-eisovi43, #v-muokkaa .pc-sub > span:first-child:has(> span.b) {
+  display:block;position:relative;max-width:64ch;margin:8px 0 14px;padding:10px 14px 10px 42px;
+  background:var(--x43-bg);border:1px solid var(--x43-line);border-radius:6px;
+  color:var(--x43-ink);font-size:14px;line-height:1.45
+}
+.x-eisovi43::before, #v-muokkaa .pc-sub > span:first-child:has(> span.b)::before {
+  content:'!';position:absolute;left:12px;top:10px;width:20px;height:20px;border-radius:50%;
+  background:var(--x43-mark);color:#fff;font-weight:700;font-size:13px;line-height:20px;text-align:center
+}
+.x-eisovi43 .b, #v-muokkaa .pc-sub > span:first-child:has(> span.b) > .b { font-weight:700;color:var(--x43-ink) }
+.x-eisovi43 .x-lok-i { display:none }
 
 /* mobiili */
 .x-mbar { display:none }
@@ -4225,7 +4240,7 @@ function renderEdit() {
     if (nb) {
       var tn = CFG.tuulNote.replace('{n}', nb);
       if (nb === 1) tn = tn.replace(/ikkunaa/, 'ikkuna').replace(/niihin/, 'siihen');
-      note(tn);
+      note(tn); M.notes[M.notes.length - 1].classList.add('x-eisovi43');
     }
   }
   if (M.anchor) { M.anchor.hidden = !nCh; if (M.anchorNode && M.anchorTpl) M.anchorNode.data = M.anchorTpl.replace('{n}', ikkunaa(nCh)); }
@@ -11210,10 +11225,18 @@ if (TALOTEHDAS) {
       var lukossa = rows.filter(function (r) { return (r.rajat || []).indexOf(key) >= 0; }).length;
       if (!lukossa || lukossa === rows.length) return;
       var vapaita = rows.length - lukossa;
+      /* Korostettu huomio (kierros 43): montako muuttuu ja mitkä ikkunat jäävät ennalleen nimeltä. */
+      var nimet = rows.filter(function (r) { return (r.rajat || []).indexOf(key) >= 0; }).map(label);
       groupsByTitle(v, L.otsikko).forEach(function (g) {
         if (g.classList.contains('x-ralocked')) return;
-        limNote(g, 'x-raosa-s', 'Muuttuu ' + vapaita + (vapaita === 1 ? ' ikkunassa.' : ' ikkunassa.')
-          + ' Muissa se kuuluu talopakettiin.', false);
+        limNote(g, 'x-raosa-s', '', false);
+        var p = g.querySelector('.x-raosa-s'); if (!p) return;
+        p.classList.add('x-eisovi43');
+        p.textContent = '';
+        var bb = D.createElement('span'); bb.className = 'b';
+        bb.textContent = 'Muuttuu vain ' + vapaita + ' ikkunassa ' + rows.length + ':' + elat(rows.length) + '.';
+        p.appendChild(bb);
+        p.appendChild(D.createTextNode(' Ennallaan, koska valinta kuuluu talopakettiin: ' + nimet.join('; ') + '.'));
       });
     });
   }
@@ -13824,6 +13847,7 @@ var _re38 = renderEdit; renderEdit = function () {
     c.appendChild(s);
   });
 })();
+/* Kierros 43: massamuokkauksen korostettu huomio; logiikka r30.js:n massOsittain-funktiossa ja html_patches.py:ssä, tyylit r43.css:ssä. */
 })();
 
 route();
