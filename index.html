@@ -2008,6 +2008,11 @@ body > .x-view:not([hidden]) main { animation:x40fade .3s cubic-bezier(.33,1,.68
 body.x-tbon .x-mbar .btn { background:var(--tb-act,var(--tb-ink,#262626));border-color:var(--tb-act,var(--tb-ink,#262626)) }
 .x-tb.x-tbr .btn, .x-tb.x-tbr .btn2,
 body.x-tbon.x-tbr .x-mbar .btn, body.x-tbon.x-tbr .x-mbar .btn2 { border-radius:var(--tb-rad) }
+/* Olli 2.12.2026 ("nappi on huonon värinen"): Kysyttävää valinnoista -laatikko on korostusvärin
+   pohjalla, jolla proton harmaa toissijainen painike näytti likaiselta. Siinä painike on valkoinen
+   ja rajattu, ja hover täyttää sen tekstivärillä kuten muutkin toissijaiset painikkeet. */
+.x-tb .x-rahelp .btn2 { background:var(--tb-sivu,#fff);border:1px solid var(--tb-viiva);color:var(--tb-ink) }
+.x-tb .x-rahelp .btn2:hover, .x-tb .x-rahelp .btn2:focus-visible { background:var(--tb-ink);border-color:var(--tb-ink);color:#fff }
 
 /* mobiili */
 .x-mbar { display:none }
