@@ -8838,16 +8838,20 @@ function talotehdas(m) { if (m && m.tunnus) TALOTEHTAAT[String(m.tunnus).toLower
   /* ---------- tarjous ----------
      Huoneet ja aukot tarjoukselta 27694. hinta on tarjouksen rivihinta sentteinä
      sisältäen alv:n (Kasken rajapinnasta). Ostaja näkee vain muutosten erotukset.
-     Leveydet on luettu Mammutin pohjapiirroksen mittakaavasta, korkeudet ovat
-     oletuksia; saunan ikkuna 12×5 on Mammutin oma lisävaruste.
+     Leveydet ja jaot on luettu Mammutin pohjapiirroksesta (mittakaava 12 600 mm):
+     makuuhuoneiden ikkunoissa on leveä ja kapea osa (Kasken mallit BO ja BV, kapea osa
+     Kasken vakio 400 mm). Korkeudet ovat oletuksia, koska pohjassa niitä ei ole.
+     Saunan ikkuna 12×5 on Mammutin oma lisävaruste.
      Rajaukset tarjoukselta: kaikilla ikkunoilla ulkopuoli lukittu valkoiseksi,
      olohuoneen kiinteillä ikkunoilla myös tyyppi. Ovilla levike on lukittu pois. */
   var R_AUKI = ['variUlkoValkoinen'];
   var R_KIINTEA = ['tyyppiKiintea', 'variUlkoValkoinen'];
+  /* Jaot sisältä katsoen: pohjoisseinällä (Mh1, Mh2) leveä osa vasemmalla, eteläseinällä (Mh3) oikealla. */
+  var BO = 'Kaksi osaa rinnakkain, kapeampi oikealla', BV = 'Kaksi osaa rinnakkain, kapeampi vasemmalla';
   var OVI_OH = {
-    door: true, rajat: ['oviEiLeviketta'], w: 890, h: 2090, hinta: 442821,
+    door: true, rajat: ['oviEiLeviketta'], w: 890, h: 2090, hinta: 442822,
     nimi: 'Parvekeovi, alumiini', laji: 'parvekeovi', malli: 'Parvekeovi POAL kokolasinen',
-    kuva: 'img/ovi-alumiini.jpg', info: '890 × 2090 mm, valkoinen, kirkas lasi',
+    kuva: 'img/ovi-poal-kokolasi.jpg', info: '890 × 2090 mm, valkoinen, kokolasinen, kirkas lasi',
     ulkovari: 'S 0502-Y', lasi: 'kirkas', turva: false, karmi: 170,
     valinnat: [['Rakenne', 'Lämpimämpi'], ['Lasi', 'Kirkas'],
     ['Lukitus', 'Käyttölukko, ei turvalukkoa'], ['Väri', 'Valkoinen']]
@@ -8855,22 +8859,22 @@ function talotehdas(m) { if (m && m.tunnus) TALOTEHTAAT[String(m.tunnus).toLower
   var OVI_ET = {
     door: true, rajat: ['oviEiLeviketta'], w: 990, h: 2090, hinta: 400378,
     nimi: 'Ulko-ovi, Kaski Design', malli: 'Ofelia',
-    kuva: 'img/ovi-design.jpg', info: '990 × 2090 mm, valkoinen, kirkas lasi',
+    kuva: 'img/ovi-ofelia.jpg', info: '990 × 2090 mm, valkoinen, kirkas lasi',
     ulkovari: 'S 0502-Y', lasi: 'kirkas', turva: true, karmi: 170,
     valinnat: [['Rakenne', 'Lämpimämpi'], ['Lasi', 'Kirkas'],
     ['Lukitus', 'Käyttölukko ja turvalukko'], ['Väri', 'Valkoinen']]
   };
   var huoneet = [
-    { room: 'Makuuhuone 1', preset: 'Makuuhuone', items: [{ w: 1790, h: 1190, hinta: 113330, rajat: R_AUKI }] },
-    { room: 'Makuuhuone 2', preset: 'Makuuhuone', items: [{ w: 1790, h: 1190, hinta: 113330, rajat: R_AUKI }] },
-    { room: 'Makuuhuone 3', preset: 'Makuuhuone', items: [{ w: 1790, h: 1190, hinta: 113330, rajat: R_AUKI }] },
+    { room: 'Makuuhuone 1', preset: 'Makuuhuone', items: [{ w: 1790, h: 1190, jako: BO, hinta: 152140, rajat: R_AUKI }] },
+    { room: 'Makuuhuone 2', preset: 'Makuuhuone', items: [{ w: 1790, h: 1190, jako: BO, hinta: 152140, rajat: R_AUKI }] },
+    { room: 'Makuuhuone 3', preset: 'Makuuhuone', items: [{ w: 1790, h: 1190, jako: BV, hinta: 152140, rajat: R_AUKI }] },
     {
       room: 'Olohuone', preset: 'Olohuone',
-      items: [{ w: 890, h: 2090, hinta: 97877, kiintea: true, rajat: R_KIINTEA },
-      { w: 890, h: 2090, hinta: 97877, kiintea: true, rajat: R_KIINTEA }, OVI_OH]
+      items: [{ w: 890, h: 2090, hinta: 97876, kiintea: true, rajat: R_KIINTEA },
+      { w: 890, h: 2090, hinta: 97876, kiintea: true, rajat: R_KIINTEA }, OVI_OH]
     },
     { room: 'Keittiö', preset: 'Keittiö', items: [{ w: 1790, h: 1190, hinta: 113330, rajat: R_AUKI }] },
-    { room: 'Kodinhoitohuone', preset: 'Muu', items: [{ w: 890, h: 1190, hinta: 78324, rajat: R_AUKI }] },
+    { room: 'Kodinhoitohuone', preset: 'Muu', items: [{ w: 890, h: 1190, hinta: 78325, rajat: R_AUKI }] },
     { room: 'Sauna', preset: 'Kylpyhuone', items: [{ w: 1190, h: 490, hinta: 62766, rajat: R_AUKI }] },
     { room: 'Eteinen', preset: 'Eteinen', items: [OVI_ET] }
   ];
@@ -8887,6 +8891,13 @@ function talotehdas(m) { if (m && m.tunnus) TALOTEHTAAT[String(m.tunnus).toLower
     ['Varusteet ja lukitus', [['Lukitus ja varustelu', 'Sisäpuitteen lukko, peitekilpi Mira, läpällinen valkoinen']]],
     ASENNUS
   ];
+  function msea2(saranat) {
+    return [
+      ['Rakenne', [['Malli', 'MSEA, rakenne Loisto'], ['Tyyppi', 'Avattava ikkuna, kaksi osaa'], ['Karmisyvyys', '170 mm'],
+        ['Saranat', saranat], ['Aukipitolaitteet', 'Ylhäällä ja alhaalla, Autolock']]],
+      MSEA[1], MSEA[2], MSEA[3], ASENNUS
+    ];
+  }
   var MEKA = [
     ['Rakenne', [['Malli', 'A'], ['Tyyppi', 'Kiinteä ikkuna, MEKA'], ['Karmisyvyys', '170 mm']]],
     ['Värit', [['Ulkoväri, karmialumiini', VALK], ['Sisäväri, puuosat', VALK]]],
@@ -8896,9 +8907,9 @@ function talotehdas(m) { if (m && m.tunnus) TALOTEHTAAT[String(m.tunnus).toLower
     ASENNUS
   ];
   var tiedot = {
-    'Makuuhuone 1|1|ikkuna': MSEA,
-    'Makuuhuone 2|1|ikkuna': MSEA,
-    'Makuuhuone 3|1|ikkuna': MSEA,
+    'Makuuhuone 1|1|ikkuna': msea2('Leveä osa vasemmalla, kapea oikealla; valkoiset'),
+    'Makuuhuone 2|1|ikkuna': msea2('Leveä osa vasemmalla, kapea oikealla; valkoiset'),
+    'Makuuhuone 3|1|ikkuna': msea2('Kapea osa vasemmalla, leveä oikealla; valkoiset'),
     'Olohuone|1|ikkuna': MEKA,
     'Olohuone|2|ikkuna': MEKA,
     'Keittiö|1|ikkuna': MSEA,
@@ -9048,6 +9059,11 @@ if (TALOTEHDAS) {
     var c = copy(draft0);
     c.room = ri; c.w = String(x.w); c.h = String(x.h); c.exact = true;
     c.type = refType; c.jako = jako0;
+    /* Aukon jako tarjoukselta proton jakojen nimellä, esim. 'Kaksi osaa rinnakkain, kapeampi oikealla'
+       (Kasken malli BO). Ilman jakoa aukko on yksiosainen. (Kierros 42) */
+    if (x.jako && typeof jakos !== 'undefined' && jakos) {
+      for (var ji = 0; ji < jakos.length; ji++) if (jakos[ji] && jakos[ji].name === x.jako) { c.jako = ji; break; }
+    }
     c.sel = needs.map(function () { return 0; });
     if (iH >= 0) c.sel[iH] = x.lampo ? needs[iH].n - 1 : 0;
     if (iT >= 0) c.sel[iT] = x.turva ? needs[iT].n - 1 : 0;
