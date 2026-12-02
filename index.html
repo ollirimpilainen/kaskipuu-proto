@@ -10705,17 +10705,31 @@ if (TALOTEHDAS) {
       tc.forEach(function (c, j) { var t = c.querySelector('.pc-t'); if (bi < 0 && t && txt(t) === bn) bi = j; });
       if (bi >= 0) groups.push({ cards: tc, base: bi });
     }
+    /* Kierroksella 42 (Olli 2.12.2026: "hintojen päivitys ei toimi"): kortin hinta on se, minkä
+       ostaja maksaa tästä aukosta, jos valitsee kortin ja muut valinnat pysyvät. Ostaja ei
+       saa hyvitystä halvemmasta valinnasta, joten aukon muiden valintojen säästö (esim.
+       kiinteä ikkuna) kuluu ensin lisiin, ja vain sen ylittävä osa on lisähintaa. Ilman
+       säästöä tämä on sama kuin kortin hinta talotehtaan valintaan nähden. Näin kortti ja
+       sivupalkin luku kertovat saman asian. */
+    var nx = diff(nowPrice(r), basePrice(r)), net = (nx && !nx.tuntematon) ? nx.d : null;
     groups.forEach(function (g) {
       var ps = g.cards.map(function (c) { return c.querySelector('.pc-p'); });
       if (!ps.length || !ps[g.base]) return;
       var vals = ps.map(function (p) { return p ? cents(parsePrice(p0(p))) : null; });
       var b = vals[g.base];
       if (b === null) return;
+      var cur = -1;
+      g.cards.forEach(function (c, j) {
+        if (c.getAttribute('aria-checked') === 'true' || c.getAttribute('aria-pressed') === 'true') cur = j;
+      });
+      /* Aukon erotus ilman tämän ryhmän valintaa eli ryhmä talotehtaan valinnassa. */
+      var muut = (net !== null && cur >= 0 && vals[cur] !== null) ? net - (vals[cur] - b) : null;
       var isPh = ps.some(function (p) { return p && parsePrice(p0(p)).kind === 'ph'; });
       ps.forEach(function (p, j) {
         if (!p || vals[j] === null) return;
-        var d = vals[j] - b;
-        pset(p, d > 0 ? '+' + (isPh ? phFmt(d / 100) : eur(d)) : (d < 0 ? 'Ei lisähintaa' : 'Sisältyy'));
+        var raw = vals[j] - b;
+        var d = muut === null ? raw : Math.max(0, muut + raw) - Math.max(0, muut);
+        pset(p, d > 0 ? '+' + (isPh ? phFmt(d / 100) : eur(d)) : (raw === 0 ? 'Sisältyy' : 'Ei lisähintaa'));
       });
     });
   }
