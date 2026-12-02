@@ -10717,7 +10717,12 @@ if (TALOTEHDAS) {
   function reprice(v, r) {
     if (r.isDoor) return;
     var groups = [];
-    needs.forEach(function (nd, i) { if (nd.el && v.contains(nd.el)) groups.push({ cards: nd.cards, base: r.base.sel[i] }); });
+    needs.forEach(function (nd, i) {
+      if (nd.el && v.contains(nd.el)) groups.push({
+        cards: nd.cards, base: r.base.sel[i], rivi: needNimi(i),
+        aseta: function (c, j) { c.sel[i] = j; }
+      });
+    });
     /* Lasitason kortit: Loisto on poistettu sivulta mutta ei TIERS-taulukosta,
        joten perustaso haetaan nimellä eikä indeksillä. */
     var tier = v.querySelector('.x-tier');
@@ -10725,10 +10730,21 @@ if (TALOTEHDAS) {
       var tc = $$('.pc', tier), bn = (typeof TIERS !== 'undefined' && TIERS[r.base.tier]) ? String(TIERS[r.base.tier].n) : '';
       var bi = -1;
       tc.forEach(function (c, j) { var t = c.querySelector('.pc-t'); if (bi < 0 && t && txt(t) === bn) bi = j; });
-      if (bi >= 0) groups.push({ cards: tc, base: bi });
+      if (bi >= 0) groups.push({
+        cards: tc, base: bi, rivi: 'Lasitaso',
+        aseta: function (c, j) {
+          var t = tc[j] && tc[j].querySelector('.pc-t'), nimi = t ? txt(t) : '', k = -1;
+          TIERS.forEach(function (x, n) { if (k < 0 && String(x.n) === nimi) k = n; });
+          if (k < 0) throw new Error('taso');
+          setTier(c, k);
+        }
+      });
     }
-    /* Kortin hinta on vaihtoehdon hinta talotehtaan valintaan nähden. Halvempi vaihtoehto
-       ei tuo säästöä (Olli 2.12.2026), joten se ei vähennä muiden korttien hintoja. */
+    /* Kortin hinta on se, minkä vaihtoehto lisää sivupalkin summaan, kun muut valinnat pysyvät
+       (Olli 2.12.2026). Hinta lasketaan samassa järjestyksessä kuin muutosrivit, joten
+       valittujen korttien hinnat summautuvat sivupalkin lukuun ja rivien hintoihin.
+       Halvempi vaihtoehto ei tuo säästöä, joten se ei vähennä muiden korttien hintoja. */
+    var elo = (typeof draft !== 'undefined' && draft) ? draft : (r.cfg || r.base);
     groups.forEach(function (g) {
       var ps = g.cards.map(function (c) { return c.querySelector('.pc-p'); });
       if (!ps.length || !ps[g.base]) return;
@@ -10739,6 +10755,16 @@ if (TALOTEHDAS) {
       ps.forEach(function (p, j) {
         if (!p || vals[j] === null) return;
         var d = vals[j] - b;
+        if (j === g.base) d = 0;
+        else {
+          try {
+            var c = copy(elo);
+            g.aseta(c, j);
+            var rivit = changeList({ base: r.base, cfg: c }), osui = null;
+            for (var q = 0; q < rivit.length; q++) if (rivit[q][0] === g.rivi) { osui = rivit[q]; break; }
+            if (osui && typeof osui[2] === 'number') d = osui[2];
+          } catch (e) { }
+        }
         pset(p, d > 0 ? '+' + (isPh ? phFmt(d / 100) : eur(d)) : (d < 0 ? 'Ei lisähintaa' : 'Sisältyy'));
       });
     });
