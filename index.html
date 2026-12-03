@@ -2034,6 +2034,27 @@ body.x-tbon.x-tbr .x-mbar .btn, body.x-tbon.x-tbr .x-mbar .btn2 { border-radius:
 .oh .x-mo43 ul { margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px }
 .oh .x-mo43 p { margin:8px 0 0 }
 /* Kierros 44: varmistuskierroksen korjaukset (tyylejä ei tarvita). */
+/* Olli 3.12.2026: ei Lähetä ohje sähköpostiin -painiketta. Piilotettu tyylillä, koska skripti kiinnittää siihen tapahtumat. */
+.x-take .x-take-mail, .x-take .x-take-f { display:none !important }
+
+/* Olli 3.12.2026 "surkea kuva": karmisyvyyden kuvana Kasken oma ohjekuva, teksti kuvan vieressä. */
+.x-whatp:not([hidden]):has(.x-karmikuva) { display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;align-items:start }
+.x-whatp:has(.x-karmikuva) > p { margin:0 }
+.x-whatsv img.x-karmikuva { display:block;width:140px;height:auto;border-radius:4px;mix-blend-mode:multiply }
+
+/* Olli 3.12.2026 "hölmösti muotoiltu": kun vapaita aikoja ei näytetä (Mittaan itse), ohje tulee vasempaan reunaan tekstin alle eikä tyhjän sarakkeen viereen. */
+.mgrid:has(> div:first-child > .dl[hidden]) { grid-template-columns:minmax(0, 560px) }
+.mgrid:has(> div:first-child > .dl[hidden]) > div:first-child { display:none }
+/* Kierros 45: kuluttajan maksutavat (simulaatio), samat tyylit kuin räätälöintialustan maksussa. */
+#v-maksa .x-mt45 { border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px }
+#v-maksa .x-mt45t { display:grid;grid-template-columns:24px 1fr;align-items:start;gap:12px;padding:16px;border:1px solid var(--ln2,#d9d9d9);border-radius:8px;background:#fff;cursor:pointer }
+#v-maksa .x-mt45t:has(input:checked) { box-shadow:inset 0 0 0 2px var(--ink,#262626);border-color:var(--ink,#262626) }
+#v-maksa .x-mt45t input { width:20px;height:20px;margin:2px 0 0;accent-color:var(--ink,#262626) }
+#v-maksa .x-mt45tt { display:flex;flex-direction:column;gap:2px }
+#v-maksa .x-mt45p { display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:0 0 8px }
+#v-maksa .x-mt45b { min-height:48px;padding:8px 12px;border:1px solid var(--ln2,#d9d9d9);border-radius:8px;background:#fff;font:inherit;font-weight:500;cursor:pointer;color:var(--ink,#262626) }
+#v-maksa .x-mt45b[aria-checked="true"] { box-shadow:inset 0 0 0 2px var(--ink,#262626);border-color:var(--ink,#262626) }
+#v-maksa a.btn[aria-disabled="true"] { opacity:.7;pointer-events:none }
 
 /* mobiili */
 .x-mbar { display:none }
@@ -5451,7 +5472,7 @@ var SV = {
   jako: '<svg viewBox="0 0 220 90" aria-hidden="true"><rect x="5" y="5" width="90" height="80" rx="2"/><rect x="125" y="5" width="90" height="80" rx="2"/><line x1="185" y1="5" x2="185" y2="85"/><text x="50" y="100" text-anchor="middle">yksi osa</text><text x="170" y="100" text-anchor="middle">kaksi osaa, kapeampi oikealla</text></svg>',
   nako: '<svg viewBox="0 0 220 90" aria-hidden="true"><rect x="60" y="5" width="100" height="80" rx="2"/><g class="x-dots"><circle cx="75" cy="20" r="2"/><circle cx="95" cy="30" r="2"/><circle cx="115" cy="18" r="2"/><circle cx="135" cy="35" r="2"/><circle cx="85" cy="50" r="2"/><circle cx="110" cy="60" r="2"/><circle cx="145" cy="55" r="2"/><circle cx="125" cy="72" r="2"/><circle cx="80" cy="72" r="2"/></g></svg>',
   pesu: '<svg viewBox="0 0 220 90" aria-hidden="true"><rect x="40" y="5" width="70" height="80" rx="2"/><polygon points="110,5 170,20 170,95 110,85"/><line x1="110" y1="60" x2="160" y2="70" class="x-arm"/></svg>',
-  karmi: '<svg viewBox="0 0 220 90" aria-hidden="true"><rect x="20" y="10" width="180" height="70" class="x-wall"/><rect x="90" y="10" width="40" height="70"/><line x1="90" y1="88" x2="130" y2="88"/><text x="110" y="100" text-anchor="middle">karmisyvyys</text></svg>',
+  karmi: '<img src="img/karmisyvyys.jpg" class="x-karmikuva" width="250" height="399" alt="Leikattu ikkunan nurkka. Karmin syvyys mitataan karmin sisäreunasta ulkoreunaan.">',
   levike: '<svg viewBox="0 0 220 90" aria-hidden="true"><rect x="60" y="5" width="60" height="85" rx="2"/><circle cx="110" cy="50" r="2.5"/><rect x="120" y="5" width="34" height="85" rx="2"/><rect x="126" y="12" width="22" height="70" rx="1" class="x-glass"/><text x="90" y="100" text-anchor="middle">ovi</text><text x="137" y="100" text-anchor="middle">levike</text></svg>'
 };
 var WHAT = {
@@ -14081,6 +14102,73 @@ var _re38 = renderEdit; renderEdit = function () {
     ilmanNoin44(sec);
     new MutationObserver(function () { ilmanNoin44(sec); }).observe(sec, { subtree: true, childList: true, characterData: true });
   });
+})();
+/* Kierros 45: kuluttajan maksu simuloituna (Olli 3.12.2026). Tarkistetun tilauksen maksunäkymässä ostaja valitsee
+   maksutavan ja pankin kuten räätälöintialustalla. Maksa-painike näyttää hetken käsittelyn ja vie vahvistukseen.
+   Mitään ei veloiteta. */
+(function () {
+  var D45 = document, VM45 = D45.getElementById('v-maksa');
+  if (!VM45) return;
+  var TAVAT45 = [
+    { k: 'pankki', t: 'Verkkopankki', d: 'Maksat oman pankkisi tunnuksilla.',
+      pankit: ['OP', 'Nordea', 'Danske Bank', 'S-Pankki', 'Aktia', 'POP Pankki', 'Säästöpankki', 'Handelsbanken', 'Ålandsbanken', 'Oma Säästöpankki'] },
+    { k: 'kortti', t: 'Korttimaksu', d: 'Visa, Mastercard tai American Express.' },
+    { k: 'mobiili', t: 'Mobiilimaksu', d: 'MobilePay, Apple Pay tai Google Pay.' },
+    { k: 'lasku', t: 'Lasku tai osamaksu', d: 'Maksat laskulla 14 päivän maksuajalla tai erissä.' }
+  ];
+  var ph = VM45.querySelector('section[aria-labelledby="s-mt"] .payph');
+  if (!ph) return;
+  var fs = D45.createElement('fieldset');
+  fs.className = 'x-mt45';
+  fs.setAttribute('aria-labelledby', 's-mt');
+  fs.innerHTML = TAVAT45.map(function (m, i) {
+    return '<label class="x-mt45t"><input type="radio" name="mt45" value="' + m.k + '"' + (i === 0 ? ' checked' : '') + '>'
+      + '<span class="x-mt45tt"><span class="b">' + m.t + '</span><span class="sm mu">' + m.d + '</span></span></label>'
+      + (m.pankit ? '<div class="x-mt45p" role="radiogroup" aria-label="Valitse pankki">' + m.pankit.map(function (b, j) {
+        return '<button type="button" class="x-mt45b" role="radio" aria-checked="' + (j === 0 ? 'true' : 'false') + '">' + b + '</button>';
+      }).join('') + '</div>' : '');
+  }).join('');
+  ph.parentNode.replaceChild(fs, ph);
+
+  function tapa45() {
+    var r = fs.querySelector('input:checked'), k = r ? r.value : 'pankki', t = '';
+    TAVAT45.forEach(function (m) { if (m.k === k) t = m.t.toLowerCase(); });
+    if (k === 'pankki') { var b = fs.querySelector('.x-mt45b[aria-checked="true"]'); if (b) t += ', ' + b.textContent; }
+    return t;
+  }
+  function pankit45() {
+    var r = fs.querySelector('input:checked'), p = fs.querySelector('.x-mt45p');
+    if (p) p.hidden = !r || r.value !== 'pankki';
+  }
+  fs.addEventListener('change', pankit45);
+  fs.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.x-mt45b') : null;
+    if (!b) return;
+    Array.prototype.forEach.call(fs.querySelectorAll('.x-mt45b'), function (x) { x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
+  });
+  pankit45();
+
+  /* Maksa-painike: käsittely ensin, sitten alkuperäinen siirtymä vahvistukseen. */
+  var ohi45 = false;
+  VM45.addEventListener('click', function (e) {
+    var go = e.target.closest ? e.target.closest('a.btn[href="#vahvistus"]') : null;
+    if (!go || ohi45) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (go.hasAttribute('data-busy')) return;
+    go.setAttribute('data-busy', '1'); go.setAttribute('aria-disabled', 'true');
+    var t0 = go.textContent; go.textContent = 'Maksetaan…';
+    var w = VM45.querySelector('.x-mt45w');
+    if (!w) { w = D45.createElement('p'); w.className = 'sm mu x-mt45w'; w.setAttribute('role', 'status'); go.parentNode.parentNode.insertBefore(w, go.parentNode.nextSibling); }
+    var tapa = tapa45();
+    w.textContent = 'Käsitellään maksua (' + tapa + ').';
+    setTimeout(function () {
+      go.removeAttribute('data-busy'); go.removeAttribute('aria-disabled'); go.textContent = t0; w.textContent = '';
+      Array.prototype.forEach.call(D45.querySelectorAll('#v-vahvistus p'), function (vp) {
+        if (!vp.children.length && /^(Saimme maksusi|Lasku ja tilausvahvistus)/.test(vp.textContent.trim())) vp.textContent = /^lasku/.test(tapa) ? 'Lasku ja tilausvahvistus ovat sähköpostissasi.' : 'Saimme maksusi (' + tapa + '). Vahvistus on sähköpostissasi.';
+      });
+      ohi45 = true; go.click(); ohi45 = false;
+    }, 1200);
+  }, true);
 })();
 })();
 
