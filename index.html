@@ -14251,7 +14251,25 @@ var _re38 = renderEdit; renderEdit = function () {
       if (typeof current !== 'undefined' && current === cv.key && D45.title !== cv.title) D45.title = cv.title;
     });
   }
-  function kaikki45() { tilaa45(); maksa45(); vahv45(); otsikot45(); }
+  /* Kasken asennus maksetaan samassa maksussa (Olli 3.12.2026: "hänellä pitää olla mahdollisuus maksaa se heti").
+     Asennuksen hinta on jo summassa, joten tekstit eivät saa luvata yhteydenottoa ennen maksua. */
+  var ASP45 = [
+    ['Kaski on yhteydessä ennen maksua ja sopii asennuksen kanssasi.', 'Maksat asennuksen tilauksen mukana, ja Kaski sopii asennuspäivän kanssasi maksun jälkeen.'],
+    ['Asennus on vahvistettu. Asennuspäivä sovitaan kanssasi maksun jälkeen.', 'Maksat asennuksen nyt tilauksen mukana. Asennuspäivä sovitaan kanssasi maksun jälkeen.'],
+    ['Asennus: alueellasi asennuksen hinta sovitaan erikseen. Asiantuntija on sinuun yhteydessä ennen maksua.', 'Asennus: alueellasi asennuksen hinta sovitaan erikseen. Maksat nyt tuotteet, ja asiantuntija sopii asennuksen kanssasi.']
+  ];
+  function asennus45() {
+    var s = suora45();
+    ['tilaa', 'maksa'].forEach(function (k) {
+      var v = D45.getElementById('v-' + k); if (!v) return;
+      Array.prototype.forEach.call(v.querySelectorAll('.x-instnote, .x-instnote2'), function (p) {
+        var t = p.textContent;
+        ASP45.forEach(function (x) { t = s ? t.split(x[0]).join(x[1]) : t.split(x[1]).join(x[0]); });
+        if (t !== p.textContent) p.textContent = t;
+      });
+    });
+  }
+  function kaikki45() { tilaa45(); maksa45(); vahv45(); otsikot45(); asennus45(); }
   if (typeof applyMode === 'function') { var _am45 = applyMode; applyMode = function () { _am45(); kaikki45(); }; }
   if (typeof render === 'function') { var _rn45 = render; render = function () { _rn45(); kaikki45(); }; }
   kaikki45();
