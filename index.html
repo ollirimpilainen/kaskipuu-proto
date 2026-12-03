@@ -3540,6 +3540,10 @@ function partsOf(j) {
   return 1;
 }
 function estBase(c, t, l, w, h, k) {
+  /* Olli 3.12.2026: hinnat vain rajapinnasta. Rajapinta ei hinnoittele kokoa ilman konfiguraatiota,
+     joten kuluttajan polussa muille kuin mitatuille koille hinta on [Kasken hinta] eikä kaavalla laskettu arvio.
+     Räätälöintialustalla (body.x-tbon) kaava jää toistaiseksi, kunnes Olli päättää sen hinnoista. */
+  if (!(D.body && D.body.classList.contains('x-tbon'))) return null;
   var ref = CFG.prices['120x140'], r = ref && ref[t] ? ref[t][l] : null;
   if (r == null && ref && ref[t]) r = ref[t][0];
   if (r == null || w === null || h === null || !w || !h) return null;
