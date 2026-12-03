@@ -2323,7 +2323,7 @@ body.x-tbon.x-tbr .x-mbar .btn, body.x-tbon.x-tbr .x-mbar .btn2 { border-radius:
         <div class="tot"><span class="sm b">Yhteensä</span><span class="v num">1 018,74 €</span><span class="sm">Sis. alv. Ei sisällä asennusta. Rahti lasketaan kassalla toimitusosoitteen mukaan.</span></div>
         <div class="routes" role="group" aria-labelledby="mj">
           <h3 id="mj" class="sm b">Miten jatketaan?</h3>
-          <div class="jr"><a class="btn x-pri" href="#tilaa">Tilaa itse</a><ol class="x-next"><li>Mittaat itse tai asiantuntijan opastamana verkkotapaamisessa.</li><li>Maksat vasta, kun mitat on tarkistettu.</li><li>Toimitus 6-8 viikossa.</li></ol></div>
+          <div class="jr"><a class="btn x-pri" href="#tilaa">Tilaa itse</a><ol class="x-next"><li>Mittaat itse tai asiantuntijan opastamana verkkotapaamisessa.</li><li>Maksat, kun tarkat mitat ovat valmiit.</li><li>Toimitus 6-8 viikossa.</li></ol></div>
           <div class="jr"><a class="btn2" href="#mittaus">Kaski mittaa ja asentaa</a><ol class="x-next"><li>Asiantuntija soittaa ja sopii mittauskäynnin. Käynti sisältyy asennukseen.</li><li>Saat tarjouksen asennuksineen.</li><li>Asennus sovittuna päivänä.</li></ol></div>
         </div>
         <div style="border-top:1px solid var(--ln);padding-top:12px;display:flex;flex-direction:column;gap:8px"><p class="sm b" style="margin:0">Lähetä itsellesi</p><p class="xs" style="margin:0">Saat suunnitelman ja hinnan linkkinä. Tiliä ei tarvita.</p><div class="x-send"><div class="f"><label class="xs b" for="lis">Sähköposti</label><input id="lis" class="in" type="email" autocomplete="email"></div><div class="f"><label class="xs b" for="lis-p">Puhelin <span class="mu">(jos haluat soiton)</span></label><input id="lis-p" class="in" type="tel" autocomplete="tel"></div><div class="f"><label class="xs b" for="lis-n">Postinumero <span class="mu">(valinnainen)</span></label><input id="lis-n" class="in" inputmode="numeric" maxlength="5" autocomplete="postal-code"></div><label class="x-lupa"><input type="checkbox"><span class="xs">Kaski saa olla minuun yhteydessä tästä suunnitelmasta.</span></label></div><button type="button" class="btn2 bs" style="align-self:flex-start">Lähetä</button><p class="xs" style="margin:0">Voit myös <a class="lk" href="#">kopioida linkin</a> ja jakaa sen esimerkiksi puolisolle.</p></div>
@@ -2655,7 +2655,7 @@ body.x-tbon.x-tbr .x-mbar .btn, body.x-tbon.x-tbr .x-mbar .btn2 { border-radius:
       <div class="s8" style="margin-bottom:24px"><h1>Tilaa itse</h1><p class="mu">Tarvitsemme vielä tarkat tiedot jokaisesta ikkunasta ja ovesta. Maksat vasta, kun Kaski on tarkistanut tiedot.</p></div>
       <section class="sec" aria-labelledby="s-kuka">
         <div class="lab"><h2 id="s-kuka" class="t3">Kuka mittaa?</h2></div>
-        <div class="g3k" role="radiogroup" aria-labelledby="s-kuka"><div class="pc" role="radio" tabindex="0" aria-checked="false"><span class="pc-t">Mittaan itse</span><span class="pc-d">Tarkistat mitat suunnitelmassa ja vastaat niistä itse. Kaski käy ne läpi ennen maksua. Sopii, jos olet mitannut ikkunoita ennenkin.</span><span class="pc-p">Maksuton</span></div><div class="pc" role="radio" tabindex="0" aria-checked="true"><span class="pc-t">Mittaan asiantuntijan opastamana</span><span class="pc-d">Asiantuntija opastaa sinua mittaamisessa videopuhelussa ja kirjaa mitat puolestasi. Vastaat mitoista itse. Sopii, jos et ole varma, mistä mitataan.</span><span class="pc-p">Maksuton</span></div><div class="pc" role="radio" tabindex="0" aria-checked="false"><span class="pc-t">Kaski mittaa puolestani</span><span class="pc-d">Kun Kaski asentaa, asiantuntija mittaa ikkunat ja oven kotonasi, ja Kaski vastaa mitoista. Hän soittaa ja sopii käynnin.</span><span class="pc-p">Sisältyy asennukseen</span></div></div>
+        <div class="g3k" role="radiogroup" aria-labelledby="s-kuka"><div class="pc" role="radio" tabindex="0" aria-checked="false"><span class="pc-t">Mittaan itse</span><span class="pc-d">Tarkistat mitat suunnitelmassa ja vastaat niistä itse. Maksat heti, ja Kaski käy mitat läpi maksun jälkeen. Sopii, jos olet mitannut ikkunoita ennenkin.</span><span class="pc-p">Maksuton</span></div><div class="pc" role="radio" tabindex="0" aria-checked="true"><span class="pc-t">Mittaan asiantuntijan opastamana</span><span class="pc-d">Asiantuntija opastaa sinua mittaamisessa videopuhelussa ja kirjaa mitat puolestasi. Vastaat mitoista itse. Sopii, jos et ole varma, mistä mitataan.</span><span class="pc-p">Maksuton</span></div><div class="pc" role="radio" tabindex="0" aria-checked="false"><span class="pc-t">Kaski mittaa puolestani</span><span class="pc-d">Kun Kaski asentaa, asiantuntija mittaa ikkunat ja oven kotonasi, ja Kaski vastaa mitoista. Hän soittaa ja sopii käynnin.</span><span class="pc-p">Sisältyy asennukseen</span></div></div>
       </section>
       <section class="qsec" aria-labelledby="s-aika-tilaa">
         <h2 id="s-aika-tilaa" class="t3">Valitse aika verkkotapaamiselle</h2>
@@ -14103,9 +14103,11 @@ var _re38 = renderEdit; renderEdit = function () {
     new MutationObserver(function () { ilmanNoin44(sec); }).observe(sec, { subtree: true, childList: true, characterData: true });
   });
 })();
-/* Kierros 45: kuluttajan maksu simuloituna (Olli 3.12.2026). Tarkistetun tilauksen maksunäkymässä ostaja valitsee
-   maksutavan ja pankin kuten räätälöintialustalla. Maksa-painike näyttää hetken käsittelyn ja vie vahvistukseen.
-   Mitään ei veloiteta. */
+/* Kierros 45: kuluttajan maksu (Olli 3.12.2026).
+   1 Maksunäkymässä ostaja valitsee maksutavan ja pankin kuten räätälöintialustalla. Maksa-painike näyttää hetken
+     käsittelyn ja vie vahvistukseen. Mitään ei veloiteta.
+   2 Mittaan itse: ostaja on ilmoittanut tarkat mitat, joten hän maksaa heti. Maksu ei odota Kasken tarkistusta,
+     vaan Kaski käy mitat läpi maksun jälkeen ennen tilausvahvistusta. */
 (function () {
   var D45 = document, VM45 = D45.getElementById('v-maksa');
   if (!VM45) return;
@@ -14148,6 +14150,112 @@ var _re38 = renderEdit; renderEdit = function () {
   });
   pankit45();
 
+  /* Vahvistuksen ensimmäinen kappale kertoo maksutavan ja sen, mitä seuraavaksi tapahtuu. */
+  var maksettu45 = '';
+  function vahvTeksti45() {
+    if (!maksettu45) return;
+    var suora = suora45(), t;
+    if (/^lasku/.test(maksettu45)) t = suora ? 'Lasku on sähköpostissasi. Kaski käy tilauksen läpi ja lähettää tilausvahvistuksen.' : 'Lasku ja tilausvahvistus ovat sähköpostissasi.';
+    else t = 'Saimme maksusi (' + maksettu45 + '). ' + (suora ? 'Kaski käy tilauksen läpi ja lähettää tilausvahvistuksen sähköpostiisi.' : 'Vahvistus on sähköpostissasi.');
+    Array.prototype.forEach.call(D45.querySelectorAll('#v-vahvistus p'), function (vp) {
+      if (!vp.children.length && /^(Saimme maksusi|Lasku )/.test(vp.textContent.trim()) && vp.textContent !== t) vp.textContent = t;
+    });
+  }
+
+  /* 2 Suora maksu Mittaan itse -reitillä */
+  function suora45() { return typeof modeOf === 'function' && modeOf().key === 'itse'; }
+  if (typeof MODES !== 'undefined' && MODES[0] && MODES[0].key === 'itse') {
+    MODES[0].d = 'Tarkat millimitat, saranapuolet ja karmisyvyydet ovat suunnitelmassasi. Kaski käy ne läpi maksun jälkeen.';
+    MODES[0].o1 = 'Maksun jälkeen Kaski käy jokaisen mitan läpi ja soittaa, jos jokin näyttää oudolta.';
+    MODES[0].o2 = 'Voit muuttaa mittoja suunnitelmassa ennen maksua ja vielä 3 työpäivän ajan tilausvahvistuksen päiväyksestä.';
+    MODES[0].cta = 'Siirry maksamaan';
+    MODES[0].routes = 'Maksun jälkeen Kaski käy mitat läpi ja soittaa, jos jokin näyttää oudolta.';
+  }
+  var ALKU45 = new WeakMap();
+  function muista45(el, v) { if (!ALKU45.has(el)) ALKU45.set(el, v); return ALKU45.get(el); }
+  function teksti45(el, t) { if (!el) return; muista45(el, el.textContent); var u = t == null ? ALKU45.get(el) : t; if (el.textContent !== u) el.textContent = u; }
+  /* Vaihepalkki: li, jossa .k-numero tai valmis-merkki ja nimi tekstisolmuna. */
+  var OK45 = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>';
+  function vaiheet45(ol, rivit) {
+    if (!ol) return;
+    var html = rivit ? rivit.map(function (r, i) {
+      return '<li' + (r[1] === 'done' ? ' class="done"' : '') + (r[1] === 'cur' ? ' aria-current="step"' : '') + '><span class="k">' + (r[1] === 'done' ? OK45 : (i + 1)) + '</span>' + r[0] + '</li>';
+    }).join('') : null;
+    var a = muista45(ol, ol.innerHTML), u = html || a;
+    if (ol.innerHTML !== u) ol.innerHTML = u;
+  }
+  function tilaa45() {
+    var TV45 = D45.getElementById('v-tilaa'); if (!TV45) return;
+    var s = suora45(), c = Array.prototype.slice.call(TV45.querySelectorAll('.navb a.btn')).pop();
+    if (c) { muista45(c, c.getAttribute('href')); var h = s ? '#maksa' : ALKU45.get(c); if (c.getAttribute('href') !== h) c.setAttribute('href', h); }
+    var lead = TV45.querySelector('h1 ~ p.mu');
+    teksti45(lead, s ? 'Tarvitsemme vielä tarkat tiedot jokaisesta ikkunasta ja ovesta. Sen jälkeen maksat tilauksen.' : null);
+    vaiheet45(TV45.querySelector('ol'), s ? [['Tarkat tiedot', 'cur'], ['Maksu'], ['Tilausvahvistus']] : null);
+    /* Keskeneräiset saranapuolet tai karmisyvyydet (kierros 18) tarkistetaan nekin maksun jälkeen. */
+    var dd = TV45.querySelector('[aria-labelledby="s-aika-tilaa"] h2 + p');
+    if (s && dd && / ennen kuin maksat\.$/.test(dd.textContent)) dd.textContent = dd.textContent.replace(/ ennen kuin maksat\.$/, ' maksun jälkeen.');
+    var yo = TV45.querySelector('aside.oh[aria-label="Ohje: yhteystiedot"] .oh-txt');
+    if (yo && /maksulinkin/.test(ALKU45.has(yo) ? ALKU45.get(yo) : yo.textContent)) teksti45(yo, s ? 'Lähetämme kuitin ja tilausvahvistuksen sähköpostiisi.' : null);
+    var rh = TV45.querySelector('.ysum .routes .b, .ysum .routes p.b');
+    if (rh && /maksa/i.test(ALKU45.get(rh) || rh.textContent)) teksti45(rh, s ? 'Maksat heti' : null);
+  }
+  function maksa45() {
+    var s = suora45();
+    teksti45(VM45.querySelector('h1'), s ? 'Maksa tilaus' : null);
+    teksti45(VM45.querySelector('h1 ~ p.mu'), s ? 'Tarkista tilaus vielä kerran ja maksa. Maksun jälkeen Kaski käy jokaisen mitan ja valinnan läpi ja soittaa, jos jokin näyttää oudolta.' : null);
+    teksti45(VM45.querySelector('#s-tt'), s ? 'Tilauksesi' : null);
+    var mn = VM45.querySelector('#s-tt + p.sm');
+    teksti45(mn, s ? 'Mitat ovat millimetreinä niin kuin annoit ne.' : null);
+    vaiheet45(VM45.querySelector('ol'), s ? [['Tarkat tiedot', 'done'], ['Maksu', 'cur'], ['Tilausvahvistus']] : null);
+  }
+  function vahv45() {
+    var VV = D45.getElementById('v-vahvistus'); if (!VV) return;
+    var s = suora45(), lis = Array.prototype.slice.call(VV.querySelectorAll('ol.steps > li'));
+    var lasku = /^lasku/.test(maksettu45);
+    teksti45(VV.querySelector('h1'), s ? (lasku ? 'Kiitos, tilauksesi on lähetetty' : 'Kiitos, tilauksesi on maksettu') : null);
+    vahvTeksti45();
+    function li(re) { return lis.filter(function (l) { var b = l.querySelector('.s4 > p.b'); return b && re.test(ALKU45.has(b) ? ALKU45.get(b) : b.textContent); })[0]; }
+    var lT = li(/^Tilaus lähetetty$/), lK = li(/^Tarkistus$/), lM = li(/^Maksu$/);
+    if (!lT || !lK || !lM) return;
+    teksti45(lT.querySelector('p.b'), s && !lasku ? 'Tilaus ja maksu' : null);
+    muista45(lM, lM.hidden); lM.hidden = s ? true : ALKU45.get(lM);
+    /* Tarkistus on maksun jälkeen kesken: nykyinen vaihe ja kuvaus. */
+    muista45(lK, lK.className);
+    var kn = lK.querySelector('.n'); if (kn) muista45(kn, kn.innerHTML);
+    var kd = lK.querySelector('.s4 > p.sm');
+    if (s) {
+      if (lK.className !== 'cur') lK.className = 'cur';
+      if (kn && kn.innerHTML !== '2') kn.innerHTML = '2';
+      teksti45(kd, 'Kaski käy jokaisen mitan ja valinnan läpi ja soittaa, jos jokin näyttää oudolta.');
+    } else {
+      if (lK.className !== ALKU45.get(lK)) lK.className = ALKU45.get(lK);
+      if (kn && kn.innerHTML !== ALKU45.get(kn)) kn.innerHTML = ALKU45.get(kn);
+      teksti45(kd, null);
+    }
+    var lV = li(/^Tilausvahvistus$/);
+    if (lV) {
+      muista45(lV, lV.className); var vn = lV.querySelector('.n'); if (vn) muista45(vn, vn.innerHTML);
+      if (s) { if (lV.className) lV.className = ''; if (vn && vn.innerHTML !== '3') vn.innerHTML = '3'; }
+      else { if (lV.className !== ALKU45.get(lV)) lV.className = ALKU45.get(lV); if (vn && vn.innerHTML !== ALKU45.get(vn)) vn.innerHTML = ALKU45.get(vn); }
+    }
+  }
+  /* Välilehden otsikko seuraa näkymän otsikkoa. */
+  var OTS45 = { maksa: 'Maksa tilaus', vahvistus: 'Kiitos, tilauksesi on maksettu' }, OTSA45 = {};
+  function otsikot45() {
+    if (typeof CFG === 'undefined' || !CFG.views) return;
+    var s = suora45();
+    CFG.views.forEach(function (cv) {
+      if (!OTS45[cv.key]) return;
+      if (!(cv.key in OTSA45)) OTSA45[cv.key] = cv.title;
+      cv.title = s ? (cv.key === 'vahvistus' && /^lasku/.test(maksettu45) ? 'Kiitos, tilauksesi on lähetetty' : OTS45[cv.key]) : OTSA45[cv.key];
+      if (typeof current !== 'undefined' && current === cv.key && D45.title !== cv.title) D45.title = cv.title;
+    });
+  }
+  function kaikki45() { tilaa45(); maksa45(); vahv45(); otsikot45(); }
+  if (typeof applyMode === 'function') { var _am45 = applyMode; applyMode = function () { _am45(); kaikki45(); }; }
+  if (typeof render === 'function') { var _rn45 = render; render = function () { _rn45(); kaikki45(); }; }
+  kaikki45();
+
   /* Maksa-painike: käsittely ensin, sitten alkuperäinen siirtymä vahvistukseen. */
   var ohi45 = false;
   VM45.addEventListener('click', function (e) {
@@ -14163,9 +14271,8 @@ var _re38 = renderEdit; renderEdit = function () {
     w.textContent = 'Käsitellään maksua (' + tapa + ').';
     setTimeout(function () {
       go.removeAttribute('data-busy'); go.removeAttribute('aria-disabled'); go.textContent = t0; w.textContent = '';
-      Array.prototype.forEach.call(D45.querySelectorAll('#v-vahvistus p'), function (vp) {
-        if (!vp.children.length && /^(Saimme maksusi|Lasku ja tilausvahvistus)/.test(vp.textContent.trim())) vp.textContent = /^lasku/.test(tapa) ? 'Lasku ja tilausvahvistus ovat sähköpostissasi.' : 'Saimme maksusi (' + tapa + '). Vahvistus on sähköpostissasi.';
-      });
+      maksettu45 = tapa;
+      kaikki45();
       ohi45 = true; go.click(); ohi45 = false;
     }, 1200);
   }, true);
